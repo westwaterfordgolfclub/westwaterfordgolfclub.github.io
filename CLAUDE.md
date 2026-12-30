@@ -73,6 +73,10 @@ How it works, and what is changed by hand, is in `README.md`.
   The names are bold and the gold words beside them lighter, both 17px (18 before; the small line 15px): with the arrows
   the list looked crowded on the owner's Samsung S25, which is 360px wide (the owner's idea, 30 Dec 2026; one size smaller
   again was shown and not chosen). At 360px the words now have 25px or more between them. Check a new line at 360px.
+- Trackman's logo (`TM`, `icons/trackman.webp`, from the owner's file): the orange and white one, as both places on Home are
+  dark. It is over "Driving Range" on the tile, and on the list line in place of the word, with "Range" after it ("Driving"
+  taken out so it isn't crowded; the owner, 30 Dec 2026). Smaller under 360px wide. If it can't load, the line says
+  "Trackman" in words. The line may wrap: at double-size text it would otherwise run into "Open Until 9pm".
 - Home screen tip (the owner, 30 Dec 2026, as on the Munster GAA Fixtures app): a white strip above the bottom bar says how
   to add the app, 2.5 seconds after it opens, until its X is tapped or the app is added (`ww-tip`). Android phones that
   offer their own "add" box get an Add button (`beforeinstallprompt`); others, "from your browser's menu". iPhones are told
