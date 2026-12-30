@@ -81,6 +81,9 @@ How it works, and what is changed by hand, is in `README.md`.
   leaves 25px or so before "Open Until 9pm" at 360px. On the driving range page it is the heading, in place of "Trackman
   driving range" (the owner, 30 Dec 2026): that page is white, so it is the orange and grey one there
   (`icons/trackman-range-grey.webp`, made the same way from the owner's orange and grey file). `icons/trackman.webp` is the logo alone, as the owner sent it: not used now.
+- Designer credit (the owner, 30 Dec 2026): one line at the foot of More, under the club's copyright line. The name only, as
+  the owner approved it: no email, phone number or link.
+- Home's list keeps the club's own font: the names in lettering like Trackman's were shown and not chosen (30 Dec 2026).
 - Home screen tip (the owner, 30 Dec 2026, as on the Munster GAA Fixtures app): a white strip above the bottom bar says how
   to add the app, 2.5 seconds after it opens, until its X is tapped or the app is added (`ww-tip`). Android phones that
   offer their own "add" box get an Add button (`beforeinstallprompt`); others, "from your browser's menu". iPhones are told

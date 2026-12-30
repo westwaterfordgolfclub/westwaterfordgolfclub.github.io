@@ -578,7 +578,7 @@ more:{tab:'more',title:'Everything at the club',html(){
 <section><h2>Members</h2><div class="list">${L('membership','Become a member')}${ext(LOGIN,'Members’ login<span>BRS Golf</span>'+arw('out'))}${L('fixtures','Fixtures')}${L('officers',OFFICERS.y+' Officers')}${L('members','Member spotlights')}${L('news','Club notes')}</div></section>
 <section><h2>Follow the club</h2>${social()}</section>
 ${added()?'':`<section class="box" id="inst"><h3>Keep the app on your phone</h3>${installEv?`<button class="btn" data-install>Add to home screen</button>`:IOS?`<p>In Safari, tap ${DOTS?'•••, then ':''}the Share button, then “Add to Home Screen”.</p>`:'<p>Open your browser’s menu and choose “Add to Home screen” or “Install app”.</p>'}</section>`}
-<p class="note">© ${today().slice(0,4)} West Waterford Golf Club. ${ext(SITE+'privacy-policy/','Privacy policy')}</p></div>`}},
+<p class="note">© ${today().slice(0,4)} West Waterford Golf Club. ${ext(SITE+'privacy-policy/','Privacy policy')}<br>App designed by Richard Tobin</p></div>`}},
 
 membership:{title:'Membership',html(){const r=read(7954);
  return`${gal('approach','reeds','clubhouse','range-bays','hills')}<div class="pg"><section><h1>Join West Waterford</h1><p class="lead">An 18-hole Eddie Hackett course in the Brickey Valley, a new Trackman driving range and a friendly club. No joining fee, and golfers of every level are welcome.</p>
