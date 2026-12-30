@@ -37,6 +37,9 @@ How it works, and what is changed by hand, is in `README.md`.
 - The phone's Back closes a photo or the booking box: `pop()` gives each its own history entry, and `depth` (kept in
   `history.state.d`) tells the app's own arrow whether there's a page to go back to. Taps within 0.35 seconds of a pop-up
   opening or closing are ignored: a double tap on Book used to ring the club.
+- The home-screen icon is the club's whole logo, exactly as the club has it (gold swan and lines, brown words) on white:
+  the owner's choice (30 Dec 2026), over a green background and over gold words. The browser-tab icon is the swan alone.
+  A new icon needs a new file name, and people see it only once they delete the app from the phone and add it again.
 - A phone set to bigger text gets smaller words in the bottom bar (`fit()`).
 - `redraw()` keeps the reader's place (scroll, open questions, galleries) and waits until a pop-up is closed.
 - `westwaterfordgolf.com` refuses requests that claim to be a browser but aren't: use plain `curl` to read it.
