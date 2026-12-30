@@ -66,8 +66,10 @@ How it works, and what is changed by hand, is in `README.md`.
   (`ONNOW`; `home` is a shorter wording for this list). The club website gives no opening hours for the Pro Shop: they go
   in place of "Book A Lesson" if the owner sends them. All five lines fit above the bottom bar on the owner's phone
   (360 x 697), so keep that when changing the photo's height. Each line ends in a small arrow, to show it can be tapped
-  (the owner, 30 Dec 2026): slimmer from 360 to 374px wide, none under 360, so the arrow never pushes a line onto two
-  (on a 360px phone "The Albatross Restaurant / Open From 10am" has about 9px to spare). Check a new line at 360px.
+  (the owner, 30 Dec 2026): slimmer from 360 to 374px wide, none under 360, so the arrow never pushes a line onto two.
+  The names are bold and the gold words beside them lighter, both 17px (18 before; the small line 15px): with the arrows
+  the list looked crowded on the owner's Samsung S25, which is 360px wide (the owner's idea, 30 Dec 2026; one size smaller
+  again was shown and not chosen). At 360px the words now have 25px or more between them. Check a new line at 360px.
 - `EVENTS`: special events typed in from a poster the owner sends (first one: Dungarvan Lions Club Charity Golf Weekend,
   7 to 10 January 2027). Top of the Fixtures page from `fx`, and a line in Home's list from `hm`; on the day(s) that line is
   the day's competition. They go by themselves after the last day. On Fixtures the days and competitions come first, with
