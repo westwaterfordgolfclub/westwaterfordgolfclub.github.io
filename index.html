@@ -63,7 +63,7 @@ img{display:block;max-width:100%}
 .today .tl{margin:12px 0 0;border:solid var(--gold);border-width:2px 0}
 .today .tl>a{display:flex;gap:14px;align-items:baseline;justify-content:space-between;padding:11px 0;color:inherit;text-decoration:none}
 .today .tl>a+a{border-top:1px solid #ffffff26}
-.today span{font-weight:500}.today b{font-weight:700;color:var(--goldpale);text-align:right}
+.today span{font-weight:500}.today b{flex:none;max-width:62%;font-weight:700;color:var(--goldpale);text-align:right}
 
 .wall{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--paper);padding:3px 0}
 .tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:172px;padding:14px 14px 13px;color:#fff;text-decoration:none;overflow:hidden;isolation:isolate;background:var(--green)}
@@ -396,8 +396,9 @@ const rows=a=>`<dl class="rows">${a.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${[
 const faq=a=>`<section><h2>Questions people ask</h2><div>${a.map(([q,t])=>`<details><summary>${q}</summary><p>${t}</p></details>`).join('')}</div></section>`;
 const WEB={8120:'green-fees/',7954:'membership/',49823:'fixtures/'};
 const since=id=>{const m=D.pages[id]?.m;return(isDate(m)?` Club website updated ${day(m)}.`:'')+(off.pages||miss[id]?` The latest couldn’t be read just now: ${ext(SITE+WEB[id],'check the club website')}.`:'')};
+const caps=s=>s.replace(/(^|[\s-])([a-z])/g,(m,a,b)=>a+b.toUpperCase()); // a capital on each word, as the owner likes in Home's list for today and the names on its photos
 const onNow=()=>ONNOW.filter(inRange);
-const tile=(h,p,t,s,w)=>`<a class="tile${w?' w':''}" href="#/${h}"><img src="${w?P[p].b:P[p].s}" alt="" loading="lazy" decoding="async"><b>${t}</b><span>${esc(s)}</span></a>`;
+const tile=(h,p,t,s,w)=>`<a class="tile${w?' w':''}" href="#/${h}"><img src="${w?P[p].b:P[p].s}" alt="" loading="lazy" decoding="async"><b>${caps(t)}</b><span>${esc(s)}</span></a>`;
 const nrow=n=>`<a class="nrow" href="#/story/${n.id}"><div><span class="when">${day(n.date)}</span><h3>${esc(n.head)}</h3></div>${n.imgs[0]?`<img src="${esc(small(n.imgs[0]))}" alt="" loading="lazy">`:''}</a>`;
 const first=n=>`<a class="n1" href="#/story/${n.id}">${n.imgs[0]?`<img src="${esc(n.imgs[0])}" alt="">`:''}<span class="when">${day(n.date)}</span><h2>${esc(n.head)}</h2><ul class="also">${n.also.slice(0,4).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></a>`;
 const social=()=>`<div class="list">${[['https://www.facebook.com/wwgolfclub/','Facebook'],['https://www.instagram.com/west_waterford_golf_club','Instagram'],['https://twitter.com/westwaterfordgc','X (Twitter)'],[SITE,'Club website']].map(([u,t])=>ext(u,t+'<span>Open</span>')).join('')}</div>`;
@@ -409,8 +410,8 @@ home:{tab:'home',html(){
  return`<section class="hero"><img class="bg" src="${P.aerial.b}" alt="" fetchpriority="high"><div class="lock"><img src="${window.PREVIEW?window.PREVIEW.swan:'icons/swan-white.png'}" alt="" width="76" height="104"><h1>West Waterford<br>Golf Club</h1><p>EST. 1993</p></div>
 <div class="acts">${bookb('gold')}<a class="btn line" href="${LOGIN}" target="_blank" rel="noopener">${ic('user')}Members’ login</a></div></section>
 <section class="today"><h2>${day(today(),{weekday:'long',day:'numeric',month:'long'})}</h2><div class="tl">
-<a href="#/range"><span>Trackman driving range</span><b>Open until 9pm</b></a><a href="#/food"><span>The Albatross restaurant</span><b>${esc(food())}</b></a>
-${onNow().map(x=>`<a href="#/fixtures"><span>${x.t}</span><b>${x.until}</b></a>`).join('')}</div></section>
+<a href="#/range"><span>Trackman Driving Range</span><b>Open Until 9pm</b></a><a href="#/food"><span>The Albatross Restaurant</span><b>${esc(caps(food()))}</b></a>
+${onNow().map(x=>`<a href="#/fixtures"><span>${caps(x.t)}</span><b>${caps(x.until)}</b></a>`).join('')}</div></section>
 <nav class="wall" aria-label="Sections">
 ${tile('membership','clubhouse-air','Membership',mb?.nw&&!(mb.y&&mb.y<thisYear())?`New members ${mb.nw} for year 1`:'Join the club',1)}
 ${tile('course','hills','Golf course','18 holes, par 73')}

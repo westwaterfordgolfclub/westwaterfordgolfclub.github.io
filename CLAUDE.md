@@ -43,6 +43,7 @@ How it works, and what is changed by hand, is in `README.md`.
   new picture): a phone with an older copy of the app still asks for them, and can't add the app if they're gone. People see it only once they delete the app from the phone and add it again.
 - Home's top photo takes about half the screen, so today's times show without scrolling on most phones, and Book in the
   bottom bar has its flag above the word, in line with the other buttons (the owner, 30 Dec 2026).
+- Home's list for today and the names on its photos have a capital on each word (`caps()`; the owner, 30 Dec 2026).
 - A phone set to bigger text gets smaller words in the bottom bar (`fit()`).
 - `redraw()` keeps the reader's place (scroll, open questions, galleries) and waits until a pop-up is closed.
 - `westwaterfordgolf.com` refuses requests that claim to be a browser but aren't: use plain `curl` to read it.
