@@ -243,6 +243,11 @@ const ONNOW=[
  {from:'2026-12-26',to:'2026-12-28',t:'Open 4-person Champagne Scramble',d:'€6 members, €20 visitors',until:'Until 28 December'},
  {from:'2026-12-30',to:'2027-01-01',t:'Open 3-person Scramble',d:'€6 members, €20 visitors',until:'Until 1 January'},
  {from:'2026-12-20',to:'2027-03-14',t:'Race to St Patrick’s Day',d:'€6 members, €25 visitors',until:'Open singles, any day',home:'Open singles'}];
+// special events, typed in from a poster. fx, hm: the first day on the Fixtures page and in Home's list; they go by themselves after the last day.
+// On the day(s) Home shows that day's competition (home, r) in place of the event's (home, when)
+const EVENTS=[{fx:'2026-12-30',hm:'2027-01-02',t:'Dungarvan Lions Club Charity Golf Weekend',home:'Lions Club Golf Weekend',when:'7 to 10 January',d:'€10 per entry. All proceeds go to Dungarvan Lions Club. Book on BRS Golf, or call the Pro Shop.',img:'photos/lions-2027.webp',w:900,h:1137,days:[
+ {from:'2027-01-07',to:'2027-01-09',w:'Thursday 7, Friday 8 and Saturday 9 January',t:'13-hole singles',home:'Lions Club 13-Hole Singles',r:'€10 entry'},
+ {from:'2027-01-10',to:'2027-01-10',w:'Sunday 10 January',t:'Team scramble, with a draw for partners and a shotgun start',home:'Lions Club Team Scramble',r:'€10 entry'}]}];
 /* ---------- photos: name, group, caption, width, height ---------- */
 const PH=[
  ["aerial","course","Sunset over the course and the Brickey Valley",1200,674],
@@ -397,6 +402,7 @@ const faq=a=>`<section><h2>Questions people ask</h2><div>${a.map(([q,t])=>`<deta
 const WEB={8120:'green-fees/',7954:'membership/',49823:'fixtures/'};
 const since=id=>{const m=D.pages[id]?.m;return(isDate(m)?` Club website updated ${day(m)}.`:'')+(off.pages||miss[id]?` The latest couldn’t be read just now: ${ext(SITE+WEB[id],'check the club website')}.`:'')};
 const caps=s=>s.replace(/(^|[\s-])([a-z])/g,(m,a,b)=>a+b.toUpperCase()); // a capital on each word, as the owner likes in Home's list for today and the names on its photos
+const events=k=>EVENTS.filter(e=>today()>=e[k]&&today()<=e.days[e.days.length-1].to);
 const onNow=()=>ONNOW.filter(inRange);
 const tile=(h,p,t,s,w)=>`<a class="tile${w?' w':''}" href="#/${h}"><img src="${w?P[p].b:P[p].s}" alt="" loading="lazy" decoding="async"><b>${caps(t)}</b><span>${esc(s)}</span></a>`;
 const nrow=n=>`<a class="nrow" href="#/story/${n.id}"><div><span class="when">${day(n.date)}</span><h3>${esc(n.head)}</h3></div>${n.imgs[0]?`<img src="${esc(small(n.imgs[0]))}" alt="" loading="lazy">`:''}</a>`;
@@ -411,7 +417,7 @@ home:{tab:'home',html(){
 <div class="acts">${bookb('gold')}<a class="btn line" href="${LOGIN}" target="_blank" rel="noopener">Members’ login</a></div></section>
 <section class="today"><h2>${day(today(),{weekday:'long',day:'numeric',month:'long'})}</h2><div class="tl">
 <a href="#/range"><span>Trackman Driving Range</span><b>Open Until 9pm</b></a><a href="#/food"><span>The Albatross Restaurant</span><b>${esc(caps(food()))}</b></a><a class="two" href="#/proshop"><span>Pro Shop And Lessons</span><b>Book A Lesson</b><small>Colin O’Gorman, PGA Professional</small></a>
-${onNow().map(x=>`<a href="#/fixtures"><span>${caps(x.t)}</span><b>${caps(x.home||x.until)}</b></a>`).join('')}</div></section>
+${onNow().map(x=>`<a href="#/fixtures"><span>${caps(x.t)}</span><b>${caps(x.home||x.until)}</b></a>`).join('')}${events('hm').map(e=>{const x=e.days.find(inRange);return`<a href="#/fixtures"><span>${caps(x?x.home:e.home)}</span><b>${caps(x?x.r:e.when)}</b></a>`}).join('')}</div></section>
 <nav class="wall" aria-label="Sections">
 ${tile('membership','clubhouse-air','Membership',mb?.nw&&!(mb.y&&mb.y<thisYear())?`New members ${mb.nw} for year 1`:'Join the club',1)}
 ${tile('course','hills','Golf course','18 holes, par 73')}
@@ -509,7 +515,7 @@ members:{title:'Members’ area',html(){
 
 fixtures:{title:'Fixtures',html(){
  const f=read(49823)||[],t=today(),i=Math.min(PAGES.fixtures.i??Math.max(0,f.findIndex(x=>x.ev.some(e=>e.to>=t))),Math.max(0,f.length-1)),ev=f[i]?.ev||[],up=ev.filter(e=>e.to>=t),old=PAGES.fixtures.old,show=old?ev:up,yr=(up[0]||ev[ev.length-1])?.from.slice(0,4);let mk='';
- return`<div class="pg">${onNow().length?`<section><h2>On now</h2><div class="fx">${onNow().map(x=>`<div><b>${x.until}</b>${x.t}. ${x.d}.</div>`).join('')}</div>${bookb()}</section>`:''}
+ return`<div class="pg">${events('fx').map(e=>`<section><h2>${e.t}</h2><button class="ph" data-ph="${addSet([{s:e.img,b:e.img,c:e.t}])}:0" style="width:100%;aspect-ratio:${e.w}/${e.h};margin:4px 0 14px" aria-label="Poster for the ${esc(e.t)}, enlarge"><img src="${e.img}" alt="" width="${e.w}" height="${e.h}"></button><div class="fx">${e.days.filter(x=>x.to>=t).map(x=>`<div><b>${x.w}</b>${x.t}</div>`).join('')}</div><p>${e.d}</p><div class="acts2">${bookb()}${call('Call the Pro Shop')}</div></section>`).join('')}${onNow().length?`<section><h2>On now</h2><div class="fx">${onNow().map(x=>`<div><b>${x.until}</b>${x.t}. ${x.d}.</div>`).join('')}</div>${bookb()}</section>`:''}
 ${f.length?`<section><h2>${up.length||old?'Competitions '+yr:'Next season'}</h2><div class="seg" role="group" aria-label="Choose a list">${f.map((x,k)=>`<button data-fx="${k}" aria-pressed="${k===i}">${esc(x.name)}</button>`).join('')}</div>
 ${!up.length?`<p>The ${yr} list has finished. The next one shows here once the club puts it on its website. ${ext(SITE+WEB[49823],'Check the club website')}</p>`:''}
 ${show.map(e=>(e.mk!==mk?`<h3 style="margin-top:12px">${mk=e.mk}</h3>`:'')+`<div class="fx"><div><b>${esc(e.w)}</b>${esc(e.t)}</div></div>`).join('')}
