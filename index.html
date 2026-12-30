@@ -169,6 +169,9 @@ details p{padding:0 0 15px}
 .fx b{display:block;color:var(--golddeep);font-size:17px}
 .seg{display:flex;gap:3px}.seg button{flex:1;min-height:46px;border:0;background:var(--mist);font-weight:700;color:var(--brown)}
 .seg [aria-pressed=true]{background:var(--green);color:#fff}
+.evh{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-bottom:12px}.evh h2{margin:0;flex:1}.evh .ph{flex:none;width:84px}
+.ev strong{display:block;font-size:22px;line-height:1.2;color:var(--brown)}.ev .fx span{display:block;font-size:17px}.ev p{margin:2px 0 14px}
+.ev .acts2{grid-template-columns:1fr 1fr}.ev .btn{padding:8px 6px}@media(max-width:479px){.ev .btn{font-size:17.5px}.ev .btn svg{display:none}}
 .box{background:var(--mist);padding:16px}
 
 /* tab bar */
@@ -245,9 +248,9 @@ const ONNOW=[
  {from:'2026-12-20',to:'2027-03-14',t:'Race to St Patrick’s Day',d:'€6 members, €25 visitors',until:'Open singles, any day',home:'Open singles'}];
 // special events, typed in from a poster. fx, hm: the first day on the Fixtures page and in Home's list; they go by themselves after the last day.
 // On the day(s) Home shows that day's competition (home, r) in place of the event's (home, when)
-const EVENTS=[{fx:'2026-12-30',hm:'2027-01-02',t:'Dungarvan Lions Club Charity Golf Weekend',home:'Lions Club Golf Weekend',when:'7 to 10 January',d:'€10 per entry. All proceeds go to Dungarvan Lions Club. Book on BRS Golf, or call the Pro Shop.',img:'photos/lions-2027.webp',w:900,h:1137,days:[
- {from:'2027-01-07',to:'2027-01-09',w:'Thursday 7, Friday 8 and Saturday 9 January',t:'13-hole singles',home:'Lions Club 13-Hole Singles',r:'€10 entry'},
- {from:'2027-01-10',to:'2027-01-10',w:'Sunday 10 January',t:'Team scramble, with a draw for partners and a shotgun start',home:'Lions Club Team Scramble',r:'€10 entry'}]}];
+const EVENTS=[{fx:'2026-12-30',hm:'2027-01-02',t:'Dungarvan Lions Club Charity Golf Weekend',home:'Lions Club Golf Weekend',when:'7 to 10 January',d:'€10 per entry. All proceeds go to Dungarvan Lions Club.',img:'photos/lions-2027.webp',w:900,h:1137,days:[
+ {from:'2027-01-07',to:'2027-01-09',w:'Thursday 7 to Saturday 9 January',t:'13-Hole Singles',home:'Lions Club 13-Hole Singles',r:'€10 entry'},
+ {from:'2027-01-10',to:'2027-01-10',w:'Sunday 10 January',t:'Team Scramble',n:'Draw for partners, shotgun start',home:'Lions Club Team Scramble',r:'€10 entry'}]}];
 /* ---------- photos: name, group, caption, width, height ---------- */
 const PH=[
  ["aerial","course","Sunset over the course and the Brickey Valley",1200,674],
@@ -515,7 +518,7 @@ members:{title:'Members’ area',html(){
 
 fixtures:{title:'Fixtures',html(){
  const f=read(49823)||[],t=today(),i=Math.min(PAGES.fixtures.i??Math.max(0,f.findIndex(x=>x.ev.some(e=>e.to>=t))),Math.max(0,f.length-1)),ev=f[i]?.ev||[],up=ev.filter(e=>e.to>=t),old=PAGES.fixtures.old,show=old?ev:up,yr=(up[0]||ev[ev.length-1])?.from.slice(0,4);let mk='';
- return`<div class="pg">${events('fx').map(e=>`<section><h2>${e.t}</h2><button class="ph" data-ph="${addSet([{s:e.img,b:e.img,c:e.t}])}:0" style="width:100%;aspect-ratio:${e.w}/${e.h};margin:4px 0 14px" aria-label="Poster for the ${esc(e.t)}, enlarge"><img src="${e.img}" alt="" width="${e.w}" height="${e.h}"></button><div class="fx">${e.days.filter(x=>x.to>=t).map(x=>`<div><b>${x.w}</b>${x.t}</div>`).join('')}</div><p>${e.d}</p><div class="acts2">${bookb()}${call('Call the Pro Shop')}</div></section>`).join('')}${onNow().length?`<section><h2>On now</h2><div class="fx">${onNow().map(x=>`<div><b>${x.until}</b>${x.t}. ${x.d}.</div>`).join('')}</div>${bookb()}</section>`:''}
+ return`<div class="pg">${events('fx').map(e=>`<section class="ev"><div class="evh"><h2>${e.t}</h2><button class="ph" data-ph="${addSet([{s:e.img,b:e.img,c:e.t}])}:0" style="aspect-ratio:${e.w}/${e.h}" aria-label="Poster for the ${esc(e.t)}, enlarge"><img src="${e.img}" alt="" width="${e.w}" height="${e.h}"></button></div><div class="fx">${e.days.filter(x=>x.to>=t).map(x=>`<div><b>${x.w}</b><strong>${x.t}</strong>${x.n?`<span>${x.n}</span>`:''}</div>`).join('')}</div><p>${e.d}</p><div class="acts2">${bookb().replace('Book a tee time','Book on BRS')}${call('Call the Pro Shop')}</div></section>`).join('')}${onNow().length?`<section><h2>On now</h2><div class="fx">${onNow().map(x=>`<div><b>${x.until}</b>${x.t}. ${x.d}.</div>`).join('')}</div>${bookb()}</section>`:''}
 ${f.length?`<section><h2>${up.length||old?'Competitions '+yr:'Next season'}</h2><div class="seg" role="group" aria-label="Choose a list">${f.map((x,k)=>`<button data-fx="${k}" aria-pressed="${k===i}">${esc(x.name)}</button>`).join('')}</div>
 ${!up.length?`<p>The ${yr} list has finished. The next one shows here once the club puts it on its website. ${ext(SITE+WEB[49823],'Check the club website')}</p>`:''}
 ${show.map(e=>(e.mk!==mk?`<h3 style="margin-top:12px">${mk=e.mk}</h3>`:'')+`<div class="fx"><div><b>${esc(e.w)}</b>${esc(e.t)}</div></div>`).join('')}
