@@ -41,9 +41,10 @@ How it works, and what is changed by hand, is in `README.md`.
   the owner's choice (30 Dec 2026), over a green background and over gold words. The browser-tab icon is the swan alone.
   A new icon needs a new file name, but never remove the old ones (`icon-*.png`, `apple-touch-icon.png` now hold the same
   new picture): a phone with an older copy of the app still asks for them, and can't add the app if they're gone. People see it only once they delete the app from the phone and add it again.
-- Home opens with the club's name and gold swan on a white strip, then the aerial photo with nothing on it (a tap opens it
-  large), then Book a tee time and Members' login side by side, then today's list (the owner's choice, 30 Dec 2026, over
-  the logo and buttons on the photo). Phones under 400px wide drop the flag on that Book button so the words fit.
+- Home opens with the aerial photo, the club's logo in white on it with soft shading behind the words only (so the sunset
+  stays bright), then Book a tee time and Members' login side by side below it, then today's list (the owner's choice,
+  30 Dec 2026, after trying the name on a white strip above a bare photo). Keep the buttons off the photo.
+  Phones under 400px wide drop the flag on that Book button so the words fit.
   Below the photo tiles, the club notes come before the strip of photos.
 - Book in the bottom bar has its flag above the word, in line with the other buttons (the owner, 30 Dec 2026).
 - Home's list for today and the names on its photos have a capital on each word (`caps()`; the owner, 30 Dec 2026).
