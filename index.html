@@ -71,7 +71,7 @@ img{display:block;max-width:100%}
 .today h2{color:#fff;font-size:21px;font-weight:700}
 .today .tl{margin:8px 0 0;border:solid var(--gold);border-width:2px 0}
 .today .tl>a{display:grid;grid-template-columns:1fr fit-content(52%);column-gap:14px;align-items:baseline;padding:9px 0;color:inherit;text-decoration:none}
-.today .tl>a+a{border-top:1px solid #ffffff26}
+.today .tl>a+a{border-top:1px solid #ffffff26}@media(min-width:360px){.today .tl>a{grid-template-columns:1fr fit-content(52%) 7px;column-gap:7px}.today .tl>a::after{content:'';grid-area:1/3/3/4;align-self:center;width:7px;height:7px;border:solid var(--goldpale);border-width:2px 2px 0 0;transform:rotate(45deg);opacity:.75;margin-left:-2px}}@media(min-width:375px){.today .tl>a{grid-template-columns:1fr fit-content(52%) 9px;column-gap:12px}.today .tl>a::after{width:8px;height:8px;margin-left:-3px}}
 .today span{font-weight:500}.today .two b{grid-area:1/2/3/3;align-self:center}.today small{margin-top:-3px;font-size:15.5px;line-height:1.3;color:#ffffffc7}.today b{font-weight:700;color:var(--goldpale);text-align:right}
 
 .wall{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--paper);padding:3px 0}
@@ -99,7 +99,7 @@ blockquote footer{margin-top:8px;font-size:17px;color:var(--soft);font-weight:40
 /* pages */
 .gal{display:flex;gap:3px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:var(--paper)}
 .gal::-webkit-scrollbar{display:none}
-.gal .ph{flex:0 0 89%;aspect-ratio:4/3;scroll-snap-align:start}
+.gal .ph{flex:0 0 89%;aspect-ratio:16/9;scroll-snap-align:start}
 .gal .ph:only-child{flex-basis:100%}
 @media(min-width:620px){.gal .ph{flex-basis:66%;aspect-ratio:3/2}}
 .pg{padding:22px 16px 34px;display:grid;gap:26px}
@@ -136,7 +136,7 @@ details p{padding:0 0 15px}
 .list a,.list button{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:10px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);text-decoration:none;text-align:left;font-size:19px;font-weight:500}
 .list>:last-child{border-bottom:1px solid var(--line)}
 .list span{margin-left:auto;color:var(--soft);font-size:16px;font-weight:400;text-align:right}
-.list svg{color:var(--golddeep)}
+.list svg{color:var(--golddeep)}.list .go{display:flex;margin-left:auto}.list span+.go{margin-left:0}.list .go svg{width:20px;height:20px;opacity:.8}
 
 /* photos */
 .chips{position:sticky;top:calc(58px + env(safe-area-inset-top));z-index:4;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 16px;background:var(--paper)}
@@ -185,9 +185,9 @@ details p{padding:0 0 15px}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--paper);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .tabs div{max-width:760px;margin:0 auto;height:var(--tabs);display:grid;grid-template-columns:1fr 1fr 1.25fr 1fr 1fr;align-items:center}
 .tabs a,.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:100%;border:0;background:none;color:var(--soft);text-decoration:none;font-size:14.5px;font-weight:700;line-height:1}
-.tabs [aria-current]{color:var(--green);box-shadow:inset 0 3px 0 var(--gold)}
+.tabs [aria-current]{color:var(--green);position:relative}.tabs a:not(.mid)[aria-current]::before{content:'';position:absolute;z-index:-1;left:4px;right:4px;top:calc(50% - 27px);height:54px;border-radius:8px;background:#e6ede4;box-shadow:inset 0 -3px 0 var(--gold)}
 .tabs .mid{height:54px;margin:0 4px;border-radius:8px;background:var(--green);color:#fff;font-size:15.5px;font-weight:800}.tabs .mid[aria-current]{color:#fff;box-shadow:inset 0 4px 0 var(--gold)}
-.tabs.tight a,.tabs.tight button{font-size:12px}.tabs.tight svg{width:20px;height:20px}.tabs.tight .mid{font-size:13px;margin:0 2px}
+.tabs.tight a,.tabs.tight button{font-size:12px}.tabs.tight svg{width:20px;height:20px}.tabs.tight .mid{font-size:13px;margin:0 2px}.tabs.tight a:not(.mid)[aria-current]::before{left:2px;right:2px}
 
 /* pop-ups */
 dialog{border:0;padding:0;color:var(--ink)}
@@ -221,7 +221,7 @@ dialog::backdrop{background:#0d211ab8}
 <symbol id="news" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8.500 8h7M8.500 12h7M8.500 16h4"/></symbol>
 <symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
 <symbol id="back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
-<symbol id="next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="out" viewBox="0 0 24 24"><path d="M8 16l8.5-8.5M9.5 7.5h7v7"/></symbol>
 <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 <symbol id="tel" viewBox="0 0 24 24"><path d="M5 4h4l1.500 5L8 10.500a12 12 0 005.500 5.500L15 13.500l5 1.500v4c0 .8-.7 1.300-1.500 1.200C10.500 19.500 4.500 13.500 3.800 5.500 3.700 4.700 4.200 4 5 4z"/></symbol>
 <symbol id="mail" viewBox="0 0 24 24"><path d="M3.500 6h17v12.500h-17zM4 6.500l8 6.500 8-6.500"/></symbol>
@@ -498,6 +498,7 @@ const call=(t='Call '+TELT)=>`<a class="btn line" href="${TEL}">${ic('tel')}${t}
 const emailb=(t,sub,body)=>`<a class="btn line" href="${esc(mail(sub,body))}">${ic('mail')}${t}</a>`;
 const bookb=(c='')=>`<button class="btn ${c}" data-book>${ic('flag')}Book a tee time</button>`;
 const ext=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+const arw=n=>`<i class="go">${ic(n)}</i>`; // the arrow at the end of a line in a list: 'next' opens a page, 'out' leaves the app
 const rows=a=>`<dl class="rows">${a.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${[v].flat().map(x=>`<i>${esc(x)}</i>`).join('')}</dd></div>`).join('')}</dl>`;
 const faq=a=>`<section><h2>Questions people ask</h2><div>${a.map(([q,t])=>`<details><summary>${q}</summary><p>${t}</p></details>`).join('')}</div></section>`;
 const WEB={8120:'green-fees/',7954:'membership/',49823:'fixtures/'};
@@ -508,7 +509,7 @@ const onNow=()=>ONNOW.filter(inRange);
 const tile=(h,p,t,s,w)=>`<a class="tile${w?' w':''}" href="#/${h}"><img src="${w?P[p].b:P[p].s}" alt="" loading="lazy" decoding="async"><b>${caps(t)}</b><span>${esc(s)}</span></a>`;
 const nrow=n=>`<a class="nrow" href="#/story/${n.id}"><div><span class="when">${day(n.date)}</span><h3>${esc(n.head)}</h3></div>${n.imgs[0]?`<img src="${esc(small(n.imgs[0]))}" alt="" loading="lazy">`:''}</a>`;
 const first=n=>`<a class="n1" href="#/story/${n.id}">${n.imgs[0]?`<img src="${esc(n.imgs[0])}" alt="">`:''}<span class="when">${day(n.date)}</span><h2>${esc(n.head)}</h2></a>`;
-const social=()=>`<div class="list">${[['https://www.facebook.com/wwgolfclub/','Facebook'],['https://www.instagram.com/west_waterford_golf_club','Instagram'],['https://twitter.com/westwaterfordgc','X (Twitter)'],[SITE,'Club website']].map(([u,t])=>ext(u,t+'<span>Open</span>')).join('')}</div>`;
+const social=()=>`<div class="list">${[['https://www.facebook.com/wwgolfclub/','Facebook'],['https://www.instagram.com/west_waterford_golf_club','Instagram'],['https://twitter.com/westwaterfordgc','X (Twitter)'],[SITE,'Club website']].map(([u,t])=>ext(u,t+arw('out'))).join('')}</div>`;
 
 /* ---------- pages ---------- */
 const PAGES={
@@ -556,10 +557,10 @@ story:{tab:'news',title:'Club notes',html(id){
 <div class="acts2"><button class="btn line" data-share="${n.id}">${ic('share')}Share these notes</button><a class="btn line" href="${esc(n.link)}" target="_blank" rel="noopener">Read on the club website</a></div></article>`}},
 
 more:{tab:'more',title:'Everything at the club',html(){
- const L=(h,t,s='')=>`<a href="#/${h}">${t}${s?`<span>${s}</span>`:''}</a>`;
- return`<div class="pg"><section><h2>Play</h2><div class="list"><button data-book>Book a tee time</button>${L('course','Golf course','Par 73')}${L('fees','Green fees')}${L('range','Driving range','Until 9pm')}${L('proshop','PGA Professional and Pro Shop')}</div></section>
+ const L=(h,t,s='')=>`<a href="#/${h}">${t}${s?`<span>${s}</span>`:''}${arw('next')}</a>`;
+ return`<div class="pg"><section><h2>Play</h2><div class="list"><button data-book>Book a tee time${arw('next')}</button>${L('course','Golf course','Par 73')}${L('fees','Green fees')}${L('range','Driving range','Until 9pm')}${L('proshop','PGA Professional and Pro Shop')}</div></section>
 <section><h2>Visit</h2><div class="list">${L('societies','Societies and corporate')}${L('food','Bar and restaurant',esc(food()))}${L('photos','Photos')}${L('contact','Contact and directions')}</div></section>
-<section><h2>Members</h2><div class="list">${L('membership','Become a member')}${ext(LOGIN,'Members’ login<span>BRS Golf</span>')}${L('fixtures','Fixtures')}${L('members','Member spotlights')}${L('news','Club notes')}</div></section>
+<section><h2>Members</h2><div class="list">${L('membership','Become a member')}${ext(LOGIN,'Members’ login<span>BRS Golf</span>'+arw('out'))}${L('fixtures','Fixtures')}${L('members','Member spotlights')}${L('news','Club notes')}</div></section>
 <section><h2>Follow the club</h2>${social()}</section>
 ${matchMedia('(display-mode:standalone)').matches||navigator.standalone?'':`<section class="box" id="inst"><h3>Keep the app on your phone</h3>${installEv?`<button class="btn" data-install>Add to home screen</button>`:/iPhone|iPad/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1?'<p>In Safari, tap the Share button, then “Add to Home Screen”.</p>':'<p>Open your browser’s menu and choose “Add to Home screen” or “Install app”.</p>'}</section>`}
 <p class="note">© ${today().slice(0,4)} West Waterford Golf Club. ${ext(SITE+'privacy-policy/','Privacy policy')}</p></div>`}},
@@ -581,8 +582,9 @@ course:{title:'Golf course',html(){
 <a class="btn line" href="#/photos">${ic('pics')}See all course photos</a></div>`}},
 
 fees:{title:'Green fees',html(){const f=read(8120);
- return`${gal('redflag','reeds','panorama','sun')}<div class="pg"><section><h1>Green fees</h1><p class="lead">Visitors are welcome all year round, with the timesheet open 7 days a week.</p>${bookb()}</section>
+ return`${gal('redflag','reeds','panorama','sun')}<div class="pg"><h1>Green fees</h1>
 ${f?f.map((f,i,a)=>`<section><h2>${f.y} rates</h2><table class="fee"><thead><tr><th></th><th scope="col">18 holes</th>${f.rows.some(r=>r.n)?'<th scope="col">9 holes</th>':''}<th scope="col">Society, over 16 people</th></tr></thead><tbody>${f.rows.map(r=>`<tr><th scope="row">${esc(r.d.replace(/Mon\W+Fri\.?/,'Mon to Fri').replace(/Sat\W+Sun\.?/,'Sat and Sun'))}</th><td>${esc(r.g)}</td>${f.rows.some(x=>x.n)?`<td>${esc(r.n)}</td>`:''}<td>${esc(r.s)}</td></tr>`).join('')}</tbody></table>${i===a.length-1?`<p class="note">Prices per person.${since(8120)}</p>`:''}</section>`).join(''):`<section>${call('Call for prices')}<p class="note">${since(8120)}</p></section>`}
+<section><p class="lead">Visitors are welcome all year round, with the timesheet open 7 days a week.</p>${bookb()}</section>
 <section><h2>Hire</h2><p>Club sets, trolleys and buggies are for hire from the Pro Shop. Please book 48 hours ahead.</p>${call()}</section>
 <section class="box"><h3>Play and stay</h3><p>Accommodation packages are available with the Park Hotel, Dungarvan.</p><a class="btn line" href="tel:+3535842899">${ic('tel')}Call the Park Hotel</a></section></div>`}},
 
@@ -610,7 +612,7 @@ proshop:{title:'Pro Shop and lessons',html(){
 <section><h2>In the shop</h2><p>PING, Callaway, TaylorMade, Titleist and Srixon, along with club repairs, clothing and a coffee before you tee off.</p></section></div>`}},
 
 members:{title:'Members’ area',html(){
- return`${gal('clubhouse','putting','wide')}<div class="pg"><section><h1>Members’ area</h1><a class="btn" href="${LOGIN}" target="_blank" rel="noopener">${ic('user')}Members’ login (BRS Golf)</a><div class="list"><a href="#/fixtures">Fixtures</a><a href="#/news">Club notes${notes[0]?`<span>${day(notes[0].date,{day:'numeric',month:'long'})}</span>`:''}</a><a href="#/photos">Photos</a></div></section>
+ return`${gal('clubhouse','putting','wide')}<div class="pg"><section><h1>Members’ area</h1><a class="btn" href="${LOGIN}" target="_blank" rel="noopener">${ic('user')}Members’ login (BRS Golf)</a><div class="list"><a href="#/fixtures">Fixtures${arw('next')}</a><a href="#/news">Club notes${notes[0]?`<span>${day(notes[0].date,{day:'numeric',month:'long'})}</span>`:''}${arw('next')}</a><a href="#/photos">Photos${arw('next')}</a></div></section>
 <section><h2>Séamus Power</h2><p>West Waterford is the home club of Séamus Power, a multiple winner on the PGA Tour. He honed his game here before college golf at East Tennessee State University, and played for Ireland at the 2016 Rio Olympics.</p></section>
 <section><h2>Gary Hurley</h2><p>Gary Hurley represented West Waterford through an outstanding amateur career, and was on the winning Great Britain and Ireland Walker Cup team in 2015. He won the Andalucía Open on the Alps Tour in 2022 and qualified for the DP World Tour later that year.</p></section></div>`}},
 
@@ -651,7 +653,7 @@ addEventListener('popstate',()=>{for(const i of['lb','book'])if($(i).open)$(i).c
 addEventListener('hashchange',go);
 /* a phone set to bigger text: smaller words in the bar at the bottom, so they fit */
 const tabs=document.querySelector('.tabs');
-function fit(){const over=()=>[...tabs.querySelectorAll('a,button')].some(x=>{const r=document.createRange();r.selectNodeContents(x);return r.getBoundingClientRect().width>x.clientWidth-2});tabs.classList.remove('tight');if(over())tabs.classList.add('tight')}
+function fit(){const over=()=>[...tabs.querySelectorAll('a,button')].some(x=>{const r=document.createRange();r.selectNodeContents(x);return r.getBoundingClientRect().width>x.clientWidth-(x.classList.contains('mid')?2:10)});tabs.classList.remove('tight');if(over())tabs.classList.add('tight')}
 addEventListener('resize',fit);document.fonts?.ready.then(fit);
 
 /* pop-ups: the phone's Back closes them. A tap just after one opens or closes, or just after a new page opens (`came`), is ignored: a double tap on Pro Shop used to land on Book a lesson and ring the club.

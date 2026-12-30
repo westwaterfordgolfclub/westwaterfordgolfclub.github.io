@@ -57,13 +57,17 @@ How it works, and what is changed by hand, is in `README.md`.
   Below the photo tiles, the club notes come before the strip of photos.
 - The bottom bar is Home, Photos, Fixtures, News, More, with Fixtures in the green in the middle (the owner, 30 Dec 2026,
   in place of Book: Home already has Book a tee time, and what's on is what people look for). Booking is on Home, Golf
-  course, Green fees, Fixtures and More.
+  course, Green fees, Fixtures and More. The page you're on is a soft green tile with a gold line under it (the owner,
+  30 Dec 2026: a thin gold line alone was easy to miss beside the green Fixtures button). The tile is drawn behind the
+  words (`::before`), so the buttons keep their size; Fixtures itself is unchanged.
 - Home's list for today and the names on its photos have a capital on each word (`caps()`; the owner, 30 Dec 2026).
 - Today's list shows every day: the driving range, the restaurant, and Pro Shop And Lessons with "Colin O'Gorman, PGA
   Professional" small underneath and "Book A Lesson" level with the middle of the two lines; then the competitions on now
   (`ONNOW`; `home` is a shorter wording for this list). The club website gives no opening hours for the Pro Shop: they go
   in place of "Book A Lesson" if the owner sends them. All five lines fit above the bottom bar on the owner's phone
-  (360 x 697), so keep that when changing the photo's height.
+  (360 x 697), so keep that when changing the photo's height. Each line ends in a small arrow, to show it can be tapped
+  (the owner, 30 Dec 2026): slimmer from 360 to 374px wide, none under 360, so the arrow never pushes a line onto two
+  (on a 360px phone "The Albatross Restaurant / Open From 10am" has about 9px to spare). Check a new line at 360px.
 - `EVENTS`: special events typed in from a poster the owner sends (first one: Dungarvan Lions Club Charity Golf Weekend,
   7 to 10 January 2027). Top of the Fixtures page from `fx`, and a line in Home's list from `hm`; on the day(s) that line is
   the day's competition. They go by themselves after the last day. On Fixtures the days and competitions come first, with
@@ -72,6 +76,12 @@ How it works, and what is changed by hand, is in `README.md`.
 - Club notes, on News and Home (the latest three), show the date and title only, not the other headings (the owner,
   30 Dec 2026).
 - A phone set to bigger text gets smaller words in the bottom bar (`fit()`).
+- Lists (More, Members' area, Follow the club): every line ends in an arrow (`arw()`), a plain one for a page in the app,
+  an up-and-out one for a line that leaves it (Facebook, Instagram, X, the club website, Members' login). The word
+  "Open" that those lines had read like "Course Open" (the owner, 30 Dec 2026).
+- Inside pages: the photo strip at the top is 16:9 on phones (4:3 before), so the page's own words start higher. Green
+  fees gives its title, then the prices, then the welcome line and Book a tee time: the prices show without scrolling
+  on a small phone (the owner, 30 Dec 2026).
 - `redraw()` keeps the reader's place (scroll, open questions, galleries) and waits until a pop-up is closed.
 - `westwaterfordgolf.com` refuses requests that claim to be a browser but aren't: use plain `curl` to read it.
 
