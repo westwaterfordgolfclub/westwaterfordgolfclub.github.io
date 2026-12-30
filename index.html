@@ -182,6 +182,11 @@ details p{padding:0 0 15px}
 .box{background:var(--mist);padding:16px}
 
 /* tab bar */
+/* a tip to add the app to the home screen: above the bar at the bottom until it is closed or the app is added */
+.tip{position:fixed;left:10px;right:10px;bottom:calc(var(--tabs) + 9px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;z-index:4;display:flex;align-items:center;gap:11px;background:var(--paper);color:var(--ink);border-radius:8px;padding:8px 2px 11px 10px;box-shadow:0 5px 22px #0d211a73,inset 0 -3px 0 var(--gold)}
+.tip img{flex:none;width:42px;height:42px;border-radius:8px;box-shadow:0 0 0 1px var(--line)}.tip p{flex:1;font-size:16px;font-weight:500;line-height:1.2}.tip p .i{display:inline;width:18px;height:18px;vertical-align:-3px;color:var(--golddeep)}
+.tip .btn{flex:none;min-height:42px;padding:6px 15px;font-size:17px}.tip .tx{flex:none;width:42px;height:44px;border:0;background:none;color:var(--soft);display:grid;place-items:center}.tip .tx .i{width:20px;height:20px}
+.tipon #app{padding-bottom:calc(var(--tabs) + 78px + env(safe-area-inset-bottom))} /* so the tip never covers the last lines of a page */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--paper);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .tabs div{max-width:760px;margin:0 auto;height:var(--tabs);display:grid;grid-template-columns:1fr 1fr 1.25fr 1fr 1fr;align-items:center}
 .tabs a,.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:100%;border:0;background:none;color:var(--soft);text-decoration:none;font-size:14.5px;font-weight:700;line-height:1}
@@ -230,6 +235,7 @@ dialog::backdrop{background:#0d211ab8}
 <symbol id="share" viewBox="0 0 24 24"><path d="M12 15V4M8 7.500L12 3.500l4 4M6 11H5v9.500h14V11h-1"/></symbol>
 </defs></svg>
 <div id="app"><header class="bar" id="bar"></header><main id="main" tabindex="-1"></main></div>
+<div class="tip" id="tip" role="region" aria-label="Add this app to your home screen" hidden></div>
 <nav class="tabs" aria-label="Main"><div>
 <a href="#/" data-t="home"><svg class="i"><use href="#home"/></svg>Home</a>
 <a href="#/photos" data-t="photos"><svg class="i"><use href="#pics"/></svg>Photos</a>
@@ -568,7 +574,7 @@ more:{tab:'more',title:'Everything at the club',html(){
 <section><h2>Visit</h2><div class="list">${L('societies','Societies and corporate')}${L('food','Bar and restaurant',esc(food()))}${L('photos','Photos')}${L('contact','Contact and directions')}</div></section>
 <section><h2>Members</h2><div class="list">${L('membership','Become a member')}${ext(LOGIN,'Members’ login<span>BRS Golf</span>'+arw('out'))}${L('fixtures','Fixtures')}${L('officers',OFFICERS.y+' Officers')}${L('members','Member spotlights')}${L('news','Club notes')}</div></section>
 <section><h2>Follow the club</h2>${social()}</section>
-${matchMedia('(display-mode:standalone)').matches||navigator.standalone?'':`<section class="box" id="inst"><h3>Keep the app on your phone</h3>${installEv?`<button class="btn" data-install>Add to home screen</button>`:/iPhone|iPad/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1?'<p>In Safari, tap the Share button, then “Add to Home Screen”.</p>':'<p>Open your browser’s menu and choose “Add to Home screen” or “Install app”.</p>'}</section>`}
+${added()?'':`<section class="box" id="inst"><h3>Keep the app on your phone</h3>${installEv?`<button class="btn" data-install>Add to home screen</button>`:IOS?`<p>In Safari, tap ${DOTS?'•••, then ':''}the Share button, then “Add to Home Screen”.</p>`:'<p>Open your browser’s menu and choose “Add to Home screen” or “Install app”.</p>'}</section>`}
 <p class="note">© ${today().slice(0,4)} West Waterford Golf Club. ${ext(SITE+'privacy-policy/','Privacy policy')}</p></div>`}},
 
 membership:{title:'Membership',html(){const r=read(7954);
@@ -640,6 +646,22 @@ contact:{title:'Contact and directions',html(){
 <section><h2>Who to ask for</h2>${rows([['Tee times, lessons and hire','Pro Shop, '+TELT],['A table at The Albatross',TELT+', option 3']])}</section><section><h2>Follow the club</h2>${social()}</section></div>`}}
 };
 
+/* ---------- a tip to add the app to the home screen ---------- */
+// How to add the app, until the tip is closed or the app is added. Not in the app once added, on a computer, on the
+// More page (it has its own box) or the hidden page, or inside another app's own browser (Facebook, Instagram, X…), which can't add it.
+const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||/Macintosh/.test(UA)&&navigator.maxTouchPoints>1,
+ DOTS=/iPhone/.test(UA)&&/Version\/(\d+)/.test(UA)&&RegExp.$1>=26, // Safari on iPhones since iOS 26 keeps Share behind its ••• button
+ added=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone===true,
+ INAPP=/FBAN|FBAV|FB_IAB|Instagram|Twitter|TikTok|Snapchat|LinkedInApp|Line\//i.test(UA);
+let tipReady=false;
+function tip(){
+ const T=$('tip'),on=tipReady&&!store.get('ww-tip')&&!added()&&!INAPP&&matchMedia('(pointer:coarse)').matches&&!['more','status'].includes(route()[0]);
+ document.body.classList.toggle('tipon',on);T.hidden=!on;if(!on)return;
+ const h=`<img src="icons/club-192.png" alt="" width="42" height="42"><p>${installEv?'Add West Waterford to your home screen':IOS?`Add this app to your home screen: tap ${DOTS?'•••, then ':''}Share ${ic('share')} then “Add to Home Screen”`:'Add this app to your home screen from your browser’s menu'}</p>${installEv?'<button class="btn" data-install>Add</button>':''}<button class="tx" data-tipx aria-label="Close this tip">${ic('x')}</button>`;
+ if(T.dataset.h!==h){T.dataset.h=h;T.innerHTML=h}
+}
+const tipDone=()=>{hush();store.set('ww-tip',1);tip()}; // hush: a double tap mustn't reach the line under the tip
+
 /* ---------- moving about ---------- */
 let cur=null,fwd=true,installEv=null,after=null,depth=0,dead=new Set();const pos={}; // depth: how many pages back the app itself can go; dead: photos on this page that couldn't be loaded
 const route=()=>{const [p,a]=location.hash.replace(/^#\/?/,'').split('/');return Object.keys(PAGES).includes(p)?[p,a]:['home']};
@@ -650,7 +672,7 @@ function draw(keep){
  $('bar').hidden=k==='home';
  const top=['photos','fixtures','news','more'].includes(k),T=top?'h1':'b';
  $('bar').innerHTML=k==='home'?'':`<div class="${top?'top':''}">${top?'':`<button class="bk" data-back aria-label="Back">${ic('back')}</button>`}<${T}>${pg.title}</${T}><a href="#/" aria-label="Home"><img src="${window.PREVIEW?window.PREVIEW.gold:'icons/swan-gold.png'}" alt="" width="28" height="38"></a></div>`;
- M.innerHTML=pg.html(a);after?.();
+ M.innerHTML=pg.html(a);after?.();tip();
  for(const i of all('img'))i.addEventListener('error',()=>{dead.add(i.src);(i.closest('.ph')||i).remove()},{once:true});
  for(const t of document.querySelectorAll('[data-t]'))t.dataset.t===pg.tab?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current');
  document.title=(pg.title?pg.title+' | ':'')+'West Waterford Golf Club';
@@ -710,12 +732,15 @@ document.addEventListener('click',e=>{
  if(x=q('[data-g]')){PAGES.photos.g=x.dataset.g;draw();scrollTo(0,0);const b=$('main').querySelector(`[data-g="${x.dataset.g}"]`);b.scrollIntoView({inline:'center',block:'nearest'});b.focus({preventScroll:true});return}
  if(x=q('[data-fx]')){PAGES.fixtures.i=+x.dataset.fx;return draw(true)}
  if(q('[data-old]')){PAGES.fixtures.old=!PAGES.fixtures.old;draw(true);const g=$('main').querySelector('.seg');g?.scrollIntoView({block:'start'});g?.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});return}
- if(q('[data-install]')){installEv?.prompt();installEv=null;return draw(true)}
+ if(q('[data-install]')){installEv?.prompt();installEv=null;tipDone();if(route()[0]==='more')draw(true);return}
+ if(q('[data-tipx]'))return tipDone();
  if(x=q('[data-share]')){const n=notes.find(v=>v.id===+x.dataset.share)||{head:$('main').querySelector('.story h1')?.textContent||'Club notes',link:x.nextElementSibling?.href||SITE},d={ // the notes being read may have dropped off the list
   title:'West Waterford Golf Club',text:n.head,url:n.link};
   if(navigator.share)navigator.share(d).catch(()=>{});else navigator.clipboard?.writeText(n.link).then(()=>x.lastChild.textContent='Link copied',()=>{})}
 });
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e;if(route()[0]==='more')draw(true)});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e;tip();if(route()[0]==='more')draw(true)});
+addEventListener('appinstalled',tipDone);
+setTimeout(()=>{tipReady=true;tip()},2500); // once the page is on screen
 
 (async()=>{
  // show what's on the phone straight away, then the copy that comes with the app, then the club website

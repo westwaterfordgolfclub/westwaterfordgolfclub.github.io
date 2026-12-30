@@ -73,6 +73,13 @@ How it works, and what is changed by hand, is in `README.md`.
   The names are bold and the gold words beside them lighter, both 17px (18 before; the small line 15px): with the arrows
   the list looked crowded on the owner's Samsung S25, which is 360px wide (the owner's idea, 30 Dec 2026; one size smaller
   again was shown and not chosen). At 360px the words now have 25px or more between them. Check a new line at 360px.
+- Home screen tip (the owner, 30 Dec 2026, as on the Munster GAA Fixtures app): a white strip above the bottom bar says how
+  to add the app, 2.5 seconds after it opens, until its X is tapped or the app is added (`ww-tip`). Android phones that
+  offer their own "add" box get an Add button (`beforeinstallprompt`); others, "from your browser's menu". iPhones are told
+  to tap Share, then "Add to Home Screen"; Safari from version 26 keeps Share behind its ••• button, so they are told that
+  first (`DOTS`; the More page's box says the same). Not shown in the added app, on a computer, inside Facebook's,
+  Instagram's or another app's own browser, on More (it has its own box) or on the hidden page. It is kept by address, so it
+  shows again at the final address, where anyone who added the app before the move will probably need to add it again.
 - 2027 Officers (the owner, 30 Dec 2026): a wide tile, last of Home's tiles, a page with a table of six names
   (`OFFICERS`), and a line on More. Typed in from the club notes of 5 and 26 October 2026: change it each year after the
   AGMs in October (the President serves 2027 and 2028). The ladies' and men's committees (`more`) are under the table, as
