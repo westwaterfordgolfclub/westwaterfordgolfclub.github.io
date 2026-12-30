@@ -67,7 +67,27 @@ How it works, and what is changed by hand, is in `README.md`.
 - `redraw()` keeps the reader's place (scroll, open questions, galleries) and waits until a pop-up is closed.
 - `westwaterfordgolf.com` refuses requests that claim to be a browser but aren't: use plain `curl` to read it.
 
+## Is the course open?
+
+- A strip under Home's photo (30 Dec 2026): green Course Open or red Course Closed, with the time and a short note. Only
+  Open or Closed: temporary greens and buggies go in the note (the owner). Only today's answer is ever shown; with none it
+  says "Is The Course Open? Call the Pro Shop". With no signal it shows the saved answer and says it may have changed.
+- The club website always comes first (the owner): its page with the slug `course-status` (`CPAGE`; asked for, not made yet
+  on 30 Dec 2026) reads the date, Open or Closed, then a note (`webCourse()`; anything it can't read clearly counts as no
+  answer). If that has nothing for today, the hidden page's answer shows. The hidden page then gives no buttons.
+- The hidden page, `#/status`: ten quick taps on the photo at the top of Home, or on the swan at the top right of another
+  page. Not linked anywhere. Staff sign in once on each phone. The ten taps are not the protection: the login is.
+- `LIVE`: the club's own Firebase project `west-waterford-golf-club` (Realtime Database, europe-west1; free plan), apart
+  from Munster GAA's. The web key is public by design. One record, `/course`: `s` open or shut, `n` note (80 letters at
+  most), `t` server time. Rules: anyone reads `/course`; only a signed-in login writes it, checked field by field; nothing
+  else can be read or written. Logins are made by the owner in the Firebase console, one for each person; sign-up is
+  switched off and must stay off (checked 30 Dec 2026: any login can change the status).
+- The login is kept in the phone's storage for the app's address (`ww-auth`): when the app moves to its final address,
+  staff sign in again. The page won't work inside another website's page.
+
 ## Waiting on the club
+
+- A Course Status page on the club website, and who updates it each morning.
 
 - The last day of the Race to St Patrick's Day (`ONNOW` has 14 March 2027; the notes say only "mid-March").
 - Whether the €25 course levy is on top of the €500 new member price. The Albatross's hours after the winter.
@@ -75,4 +95,5 @@ How it works, and what is changed by hand, is in `README.md`.
 
 ## Testing
 
-Playwright with a local web server, with westwaterfordgolf.com mocked. `?today=YYYY-MM-DD` sets the date on localhost only.
+Playwright with a local web server, with westwaterfordgolf.com, the Firebase database and googleapis.com mocked: never write to
+the real `/course` in a test. The rules and sign-in can be tried on Google's Firebase emulator (`firebase-tools` 14). `?today=YYYY-MM-DD` sets the date on localhost only.
