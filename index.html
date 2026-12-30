@@ -111,7 +111,7 @@ blockquote footer{margin-top:8px;font-size:17px;color:var(--soft);font-weight:40
 .rows>div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;align-items:baseline}
 .rows>div+div{border-top:1px solid var(--line)}
 .rows dt{flex:1 1 46%}.rows dd{margin:0;flex:1 1 54%;text-align:right;font-weight:700;color:var(--brown);font-variant-numeric:lining-nums tabular-nums}
-.rows dd i{font-style:normal;display:block}
+.rows dd i{font-style:normal;display:block}.who .rows dt{flex:1 1 0}.who .rows dd{flex:none}
 .note{font-size:16px;color:var(--soft)}
 table.fee{width:100%;table-layout:fixed;border-collapse:collapse;border:solid var(--gold);border-width:2px 0;font-variant-numeric:lining-nums tabular-nums}
 .fee th{overflow-wrap:anywhere;font-weight:500;font-size:16px;line-height:1.15;color:var(--soft);text-align:right;padding:10px 0 8px 8px;vertical-align:bottom}
@@ -257,6 +257,8 @@ const ONNOW=[
 // On the day(s) Home shows that day's competition (home, r) in place of the event's (home, when)
 // the club's officers, typed in from the club notes of 5 and 26 October 2026: change them by hand each year, after the AGMs in October
 const OFFICERS={y:2027,list:[['President','Denis Herlihy'],['Captain','Liam O’Brien'],['Lady Captain','Úna Mulligan'],['Vice Captain','Michael O’Keeffe'],['Lady Vice Captain','Geraldine Curran'],['Junior Captain','Keelan Cotter']],
+ more:[['Ladies’ Committee',[['Secretary','Martina Coonan'],['Handicap Secretary','Carmel Fitzgerald'],['Assistant Handicap Secretary','Nuala Condon'],['Competition Secretary','Áine Parks'],['Assistant Competition Secretary','Geraldine Hickey'],['Committee','Eithne Ashby'],['Ex Officio','Delia Smith']]],
+  ['Men’s Committee',[['Hon Secretary','Gary Murphy'],['Handicap Secretary','Shane McCarthy'],['Liaison Officer','Brian Fox'],['Inter-Club Teams','Noel Conway'],['General Committee',['Clive Cooney','Neil Parks','Ronan Culloo']],['Ex Officio','Brian Fox']]]],
  note:'The President serves for 2027 and 2028.'};
 const EVENTS=[{fx:'2026-12-30',hm:'2027-01-02',t:'Dungarvan Lions Club Charity Golf Weekend',home:'Lions Club Golf Weekend',when:'7 to 10 January',d:'€10 per entry. All proceeds go to Dungarvan Lions Club.',img:'photos/lions-2027.webp',w:900,h:1137,days:[
  {from:'2027-01-07',to:'2027-01-09',w:'Thursday 7 to Saturday 9 January',t:'13-Hole Singles',home:'Lions Club 13-Hole Singles',r:'€10 entry'},
@@ -621,7 +623,7 @@ members:{title:'Members’ area',html(){
 <section><h2>Gary Hurley</h2><p>Gary Hurley represented West Waterford through an outstanding amateur career, and was on the winning Great Britain and Ireland Walker Cup team in 2015. He won the Andalucía Open on the Alps Tour in 2022 and qualified for the DP World Tour later that year.</p></section></div>`}},
 
 officers:{title:OFFICERS.y+' Officers',html(){
- return`${gal('evening','clubhouse-top','18th')}<div class="pg"><section><h1>${OFFICERS.y} Officers</h1>${rows(OFFICERS.list)}<p class="note">${OFFICERS.note}</p></section></div>`}},
+ return`${gal('evening','clubhouse-top','18th')}<div class="pg who"><section><h1>${OFFICERS.y} Officers</h1>${rows(OFFICERS.list)}<p class="note">${OFFICERS.note}</p></section>${OFFICERS.more.map(([h,a])=>`<section><h2>${h}</h2>${rows(a)}</section>`).join('')}</div>`}},
 
 fixtures:{tab:'fixtures',title:'Fixtures',html(){
  const f=read(49823)||[],t=today(),i=Math.min(PAGES.fixtures.i??Math.max(0,f.findIndex(x=>x.ev.some(e=>e.to>=t))),Math.max(0,f.length-1)),ev=f[i]?.ev||[],up=ev.filter(e=>e.to>=t),old=PAGES.fixtures.old,show=old?ev:up,yr=(up[0]||ev[ev.length-1])?.from.slice(0,4);let mk='';

@@ -75,8 +75,9 @@ How it works, and what is changed by hand, is in `README.md`.
   again was shown and not chosen). At 360px the words now have 25px or more between them. Check a new line at 360px.
 - 2027 Officers (the owner, 30 Dec 2026): a wide tile, last of Home's tiles, a page with a table of six names
   (`OFFICERS`), and a line on More. Typed in from the club notes of 5 and 26 October 2026: change it each year after the
-  AGMs in October (the President serves 2027 and 2028). The two full committees, also in the 26 October notes, were shown
-  and left out. No photo of the officers yet: when the club has one, it goes first on the page and on the tile, in place
+  AGMs in October (the President serves 2027 and 2028). The ladies' and men's committees (`more`) are under the table, as
+  in the 26 October notes (the owner, 30 Dec 2026). `.who` gives the roles the room the names leave, so long ones stay on
+  one or two lines. The notes say "Assistant Handicap Secretaries" but name only Nuala Condon. No photo of the officers yet: when the club has one, it goes first on the page and on the tile, in place
   of the evening photo.
 - `EVENTS`: special events typed in from a poster the owner sends (first one: Dungarvan Lions Club Charity Golf Weekend,
   7 to 10 January 2027). Top of the Fixtures page from `fx`, and a line in Home's list from `hm`; on the day(s) that line is
