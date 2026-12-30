@@ -82,7 +82,7 @@ img{display:block;max-width:100%}
 .tile:not(.w)::after{inset:8% 0 0}
 .tile b{font-size:22px;font-weight:800;line-height:1.05}.tile.w b{font-size:30px}
 .tile span{font-size:16px;font-weight:500;line-height:1.2;margin-top:3px;white-space:pre-line}
-.tile .tm{position:static;z-index:auto;width:176px;height:auto;margin:0 0 9px;transform:none!important}
+.tile .tm{position:static;z-index:auto;width:272px;height:auto;margin:0 0 7px;transform:none!important}
 @media(hover:hover){.tile:hover img{transform:scale(1.04)}}
 
 .sec{padding:28px 16px 0}
@@ -518,8 +518,8 @@ const since=id=>{const m=D.pages[id]?.m;return(isDate(m)?` Club website updated 
 const caps=s=>s.replace(/(^|[\s-])([a-z])/g,(m,a,b)=>a+b.toUpperCase()); // a capital on each word, as the owner likes in Home's list for today and on its photo tiles (the name and the small line)
 const events=k=>EVENTS.filter(e=>today()>=e[k]&&today()<=e.days[e.days.length-1].to);
 const onNow=()=>ONNOW.filter(inRange);
-const TM='<img class="tm" src="icons/trackman.webp" alt="Trackman" width="640" height="66">'; // Trackman's own logo, the orange and white one, for dark backgrounds
-const tile=(h,p,t,s,w,logo='')=>`<a class="tile${w?' w':''}" href="#/${h}"><img src="${w?P[p].b:P[p].s}" alt="" loading="lazy" decoding="async">${logo}<b>${caps(t)}</b><span>${esc(caps(s))}</span></a>`;
+const TM='<img class="tm" src="icons/trackman-range.webp" alt="Trackman Range" width="900" height="60">'; // Trackman's logo, the orange and white one for dark backgrounds, with RANGE added in the same lettering
+const tile=(h,p,t,s,w)=>`<a class="tile${w?' w':''}" href="#/${h}"><img src="${w?P[p].b:P[p].s}" alt="" loading="lazy" decoding="async">${t===TM?t:`<b>${caps(t)}</b>`}<span>${esc(caps(s))}</span></a>`;
 const nrow=n=>`<a class="nrow" href="#/story/${n.id}"><div><span class="when">${day(n.date)}</span><h3>${esc(n.head)}</h3></div>${n.imgs[0]?`<img src="${esc(small(n.imgs[0]))}" alt="" loading="lazy">`:''}</a>`;
 const first=n=>`<a class="n1" href="#/story/${n.id}">${n.imgs[0]?`<img src="${esc(n.imgs[0])}" alt="">`:''}<span class="when">${day(n.date)}</span><h2>${esc(n.head)}</h2></a>`;
 const social=()=>`<div class="list">${[['https://www.facebook.com/wwgolfclub/','Facebook'],['https://www.instagram.com/west_waterford_golf_club','Instagram'],['https://twitter.com/westwaterfordgc','X (Twitter)'],[SITE,'Club website']].map(([u,t])=>ext(u,t+arw('out'))).join('')}</div>`;
@@ -531,13 +531,13 @@ home:{tab:'home',html(){
  const cs=course();return`<section class="front${cs.on?' st':''}${cs.s?.note||cs.s?.off||cs.s?.noweb?' nt':''}"><div class="lock"><img class="bg" src="${P.aerial.b}" alt="" fetchpriority="high"><img class="sw" src="${window.PREVIEW?window.PREVIEW.swan:'icons/swan-white.png'}" alt="" width="76" height="104"><h1>West Waterford<br>Golf Club</h1><p>EST. 1993</p></div>${courseStrip()}
 <div class="acts">${bookb('gold')}<a class="btn line" href="${LOGIN}" target="_blank" rel="noopener">Members’ login</a></div></section>
 <section class="today"><h2>${day(today(),{weekday:'long',day:'numeric',month:'long'})}</h2><div class="tl">
-<a href="#/range"><span class="tml"><img class="tm" src="icons/trackman-range.webp" alt="Trackman Range" width="900" height="60"></span><b>Open Until 9pm</b></a><a href="#/food"><span>The Albatross Restaurant</span><b>${esc(caps(food()))}</b></a><a class="two" href="#/proshop"><span>Pro Shop And Lessons</span><b>Book A Lesson</b><small>Colin O’Gorman, PGA Professional</small></a>
+<a href="#/range"><span class="tml">${TM}</span><b>Open Until 9pm</b></a><a href="#/food"><span>The Albatross Restaurant</span><b>${esc(caps(food()))}</b></a><a class="two" href="#/proshop"><span>Pro Shop And Lessons</span><b>Book A Lesson</b><small>Colin O’Gorman, PGA Professional</small></a>
 ${onNow().map(x=>`<a href="#/fixtures"><span>${caps(x.t)}</span><b>${caps(x.home||x.until)}</b></a>`).join('')}${events('hm').map(e=>{const x=e.days.find(inRange);return`<a href="#/fixtures"><span>${caps(x?x.home:e.home)}</span><b>${caps(x?x.r:e.when)}</b></a>`}).join('')}</div></section>
 <nav class="wall" aria-label="Sections">
 ${tile('membership','clubhouse-air','Membership',mb?.nw&&!(mb.y&&mb.y<thisYear())?`New members ${mb.nw} for year 1`:'Join the club',1)}
 ${tile('course','hills','Golf course','18 holes, par 73')}
 ${tile('fees','redflag','Green fees',wk&&we?`${wk.g} weekdays\n${we.g} weekends${nx}`:'Visitors welcome')}
-${tile('range','range','Driving range','Open until 9pm every night',1,TM)}
+${tile('range','range',TM,'Open until 9pm every night',1)}
 ${tile('societies','players','Societies and corporate',wk?.s?`Over 16 people,\nfrom ${wk.s} each${nx}`:'Groups of all sizes')}
 ${tile('food','restaurant','Bar and restaurant','The Albatross')}
 ${tile('proshop','shop','Pro Shop and lessons','PGA Professional\nColin O’Gorman')}
@@ -675,7 +675,7 @@ function draw(keep){
  const top=['photos','fixtures','news','more'].includes(k),T=top?'h1':'b';
  $('bar').innerHTML=k==='home'?'':`<div class="${top?'top':''}">${top?'':`<button class="bk" data-back aria-label="Back">${ic('back')}</button>`}<${T}>${pg.title}</${T}><a href="#/" aria-label="Home"><img src="${window.PREVIEW?window.PREVIEW.gold:'icons/swan-gold.png'}" alt="" width="28" height="38"></a></div>`;
  M.innerHTML=pg.html(a);after?.();tip();
- for(const i of all('img'))i.addEventListener('error',()=>{if(i.className==='tm')return i.replaceWith(i.closest('.tile')?'':i.alt);dead.add(i.src);(i.closest('.ph')||i).remove()},{once:true});
+ for(const i of all('img'))i.addEventListener('error',()=>{if(i.className==='tm')return i.replaceWith(i.closest('.tile')?Object.assign(document.createElement('b'),{textContent:i.alt}):i.alt);dead.add(i.src);(i.closest('.ph')||i).remove()},{once:true});
  for(const t of document.querySelectorAll('[data-t]'))t.dataset.t===pg.tab?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current');
  document.title=(pg.title?pg.title+' | ':'')+'West Waterford Golf Club';
  if(was){all(SL).forEach((e,i)=>e.scrollLeft=was.g[i]||0);all('details').forEach((e,i)=>e.open=!!was.o[i]);const f=all(FO)[was.f];if(f&&f.textContent===was.t)f.focus({preventScroll:true});scrollTo(0,y)}

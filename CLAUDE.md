@@ -73,11 +73,12 @@ How it works, and what is changed by hand, is in `README.md`.
   The names are bold and the gold words beside them lighter, both 17px (18 before; the small line 15px): with the arrows
   the list looked crowded on the owner's Samsung S25, which is 360px wide (the owner's idea, 30 Dec 2026; one size smaller
   again was shown and not chosen). At 360px the words now have 25px or more between them. Check a new line at 360px.
-- Trackman's logo (`TM`, `icons/trackman.webp`, from the owner's file): the orange and white one, as both places on Home are
-  dark. It is over "Driving Range" on the tile. The list line is `icons/trackman-range.webp`: the logo, then RANGE in the
-  same lettering (the owner, 30 Dec 2026; R, A and N cut from the logo, G made from its C, E drawn to match). If the club
-  gets Trackman's own "Trackman Range" logo, use that. A new picture needs a new file name, in `FILES` in `sw.js` too. If it
-  can't load, the line says "Trackman Range" in words. Its width is set so 25px or so is left before "Open Until 9pm" at 360px.
+- Trackman's logo on Home (`TM`, `icons/trackman-range.webp`; the owner, 30 Dec 2026): the orange and white one, for dark
+  backgrounds, with RANGE after it in the same lettering (R, A and N cut from the logo, G made from its C, E drawn to
+  match). It is the driving range tile's heading, with the opening time under it (the logo alone was shown and not chosen),
+  and the name on the list line. If the club gets Trackman's own "Trackman Range" logo, use that: a new picture needs a new
+  file name, in `FILES` in `sw.js` too. If it can't load, both say "Trackman Range" in words. On the list line its width
+  leaves 25px or so before "Open Until 9pm" at 360px. `icons/trackman.webp` is the logo alone, as the owner sent it: not used now.
 - Home screen tip (the owner, 30 Dec 2026, as on the Munster GAA Fixtures app): a white strip above the bottom bar says how
   to add the app, 2.5 seconds after it opens, until its X is tapped or the app is added (`ww-tip`). Android phones that
   offer their own "add" box get an Add button (`beforeinstallprompt`); others, "from your browser's menu". iPhones are told
