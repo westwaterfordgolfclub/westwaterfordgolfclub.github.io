@@ -105,6 +105,7 @@ blockquote footer{margin-top:8px;font-size:17px;color:var(--soft);font-weight:40
 @media(min-width:620px){.gal .ph{flex-basis:66%;aspect-ratio:3/2}}
 .pg{padding:22px 16px 34px;display:grid;gap:26px}
 .pg>section{display:grid;gap:12px}
+h1 .tm{display:block;width:100%;max-width:340px;height:auto;margin:4px 0 5px}
 .lead{font-size:20px;line-height:1.4}
 .acts2{display:grid;gap:10px}
 @media(min-width:480px){.acts2{grid-template-columns:1fr 1fr}.acts2>:only-child,.acts2>:first-child:nth-last-child(3){grid-column:1/-1}}
@@ -603,7 +604,7 @@ ${f?f.map((f,i,a)=>`<section><h2>${f.y} rates</h2><table class="fee"><thead><tr>
 <section class="box"><h3>Play and stay</h3><p>Accommodation packages are available with the Park Hotel, Dungarvan.</p><a class="btn line" href="tel:+3535842899">${ic('tel')}Call the Park Hotel</a></section></div>`}},
 
 range:{title:'Driving range',html(){
- return`${gal('range','range-bays','range-screen','range-night')}<div class="pg"><section><h1>Trackman driving range</h1><p class="lead">Open until 9pm every night, for members, visitors and anyone picking up a club for the first time.</p><div class="acts2">${call('Call for bucket prices')}<a class="btn line" href="${MAPS}" target="_blank" rel="noopener">${ic('pin')}Directions</a></div></section>
+ return`${gal('range','range-bays','range-screen','range-night')}<div class="pg"><section><h1><img class="tm" src="icons/trackman-range-grey.webp" alt="Trackman Range" width="1080" height="72"></h1><p class="lead">Open until 9pm every night, for members, visitors and anyone picking up a club for the first time.</p><div class="acts2">${call('Call for bucket prices')}<a class="btn line" href="${MAPS}" target="_blank" rel="noopener">${ic('pin')}Directions</a></div></section>
 <section><h2>See every shot</h2><p>Trackman is the radar used on the world’s top tours. After each shot it shows you:</p><ul class="ticks"><li>Ball speed and club speed</li><li>Carry distance</li><li>Launch angle</li><li>Spin</li></ul><p>The free TrackMan app saves your numbers.</p></section>
 <section><h2>Play Adare Manor from the bay</h2><p>Play long and short game challenges, or a virtual round at Adare Manor, the 2027 Ryder Cup venue, for the price of a bucket of balls. It suits a night out with friends or a children’s party too.</p></section>
 <section class="box"><h3>Lessons on the range</h3><p>PGA Professional Colin O’Gorman coaches beginners and experienced players.</p><a class="btn" href="#/proshop">Lessons and the Pro Shop</a></section></div>`}},

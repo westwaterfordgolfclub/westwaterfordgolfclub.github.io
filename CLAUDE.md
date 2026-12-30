@@ -78,7 +78,9 @@ How it works, and what is changed by hand, is in `README.md`.
   match). It is the driving range tile's heading, with the opening time under it (the logo alone was shown and not chosen),
   and the name on the list line. If the club gets Trackman's own "Trackman Range" logo, use that: a new picture needs a new
   file name, in `FILES` in `sw.js` too. If it can't load, both say "Trackman Range" in words. On the list line its width
-  leaves 25px or so before "Open Until 9pm" at 360px. `icons/trackman.webp` is the logo alone, as the owner sent it: not used now.
+  leaves 25px or so before "Open Until 9pm" at 360px. On the driving range page it is the heading, in place of "Trackman
+  driving range" (the owner, 30 Dec 2026): that page is white, so it is the orange and grey one there
+  (`icons/trackman-range-grey.webp`, made the same way from the owner's orange and grey file). `icons/trackman.webp` is the logo alone, as the owner sent it: not used now.
 - Home screen tip (the owner, 30 Dec 2026, as on the Munster GAA Fixtures app): a white strip above the bottom bar says how
   to add the app, 2.5 seconds after it opens, until its X is tapped or the app is added (`ww-tip`). Android phones that
   offer their own "add" box get an Add button (`beforeinstallprompt`); others, "from your browser's menu". iPhones are told

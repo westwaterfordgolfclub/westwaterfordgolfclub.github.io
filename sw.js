@@ -1,12 +1,13 @@
 // Keeps the app opening with no signal: its files are stored on the phone after the first visit.
 // Change VERSION whenever new files are published.
-const VERSION = 'ww-v29';
+const VERSION = 'ww-v30';
 const PHOTOS = 'ww-photos-2'; // photos are kept as they are looked at, the newest 160
 const FILES = ['./', 'index.html', 'manifest.webmanifest',
   'fonts/alegreya-sans-latin-400-normal.woff2', 'fonts/alegreya-sans-latin-500-normal.woff2',
   'fonts/alegreya-sans-latin-700-normal.woff2', 'fonts/alegreya-sans-latin-800-normal.woff2',
   'seed.json', 'icons/swan-gold.png', 'icons/swan-white.png', 'icons/club-192.png', 'icons/club-512.png',
-  'icons/club-touch.png', 'icons/favicon-32.png', 'icons/trackman-range.webp'];
+  'icons/club-touch.png', 'icons/favicon-32.png', 'icons/trackman-range.webp',
+  'icons/trackman-range-grey.webp'];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(f => new Request(f, {cache: 'no-cache'})))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys()
   .then(ks => Promise.all(ks.filter(k => k.startsWith('ww-') && k !== VERSION && k !== PHOTOS).map(k => caches.delete(k))))
