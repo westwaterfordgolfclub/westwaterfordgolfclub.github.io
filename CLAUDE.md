@@ -35,7 +35,8 @@ How it works, and what is changed by hand, is in `README.md`.
   The membership heading takes its year from the page too. If a page can't be read, the app says so and links to it.
 - A note's title gives its date, but the posting date is used when the two are over 20 days apart (the club has typed the
   wrong year or month) or the title is over 3 days ahead. Words hidden on the club website stay hidden (`hid`): that site
-  has had hidden spam.
+  has had hidden spam (also words 1px high or wide, or all but see-through). Share on a note that has since dropped off
+  the list of 20 (it stays open) still shares it, from the heading and link on the page.
 - Prices are matched to the green fees table's own headings, not to the order of its columns; membership shows one year only.
 - The phone's Back closes a photo or the booking box: `pop()` gives each its own history entry, and `depth` (kept in
   `history.state.d`) tells the app's own arrow whether there's a page to go back to. Taps within 0.35 seconds of a pop-up
@@ -43,7 +44,8 @@ How it works, and what is changed by hand, is in `README.md`.
   the club. Not on Home's top photo, where ten taps open the hidden page.
 - `sw.js` waits for the whole page to arrive before using it (4 seconds, then the saved copy): half a page used to show
   blank on a weak signal. The app loads again when it's brought back after 12 hours, so phones pick up new versions, and
-  tries the club website again each minute after a failed read.
+  tries the club website again each minute after a failed read. A refresh keeps the place on the page: it is put back
+  again once the lettering has loaded (the page is shorter until then).
 - The home-screen icon is the club's whole logo, exactly as the club has it (gold swan and lines, brown words) on white:
   the owner's choice (30 Dec 2026), over a green background and over gold words. The browser-tab icon is the swan alone.
   A new icon needs a new file name, but never remove the old ones (`icon-*.png`, `apple-touch-icon.png` now hold the same
@@ -83,10 +85,16 @@ How it works, and what is changed by hand, is in `README.md`.
   page's answer shows. When the website has today's answer, the hidden page gives no buttons.
 - A wrong "Open" is the worst mistake, so Open shows only when the website's words plainly say so. Two answers for today,
   "Open from 11", "Open tomorrow", or closed, waterlogged, suspended and so on that isn't about a part of the course ("Back
-  nine closed", "Restaurant closed Monday") count as unreadable. An unreadable entry for today shows no answer, stops the
-  hidden page's Open from showing (its Closed still does), and the hidden page says so to staff.
-- `readCourse()`: a new Closed shows at once; an Open from the hidden page waits for the website's answer (8 seconds at
-  most). An answer that was asked for before a newer one was sent never replaces it.
+  nine closed", "Restaurant closed Monday") count as unreadable. So does a time after Open ("Open 11am", "Open – 10.30",
+  "Open today at 11", a time on the next line: a delayed opening), "Open: no", and an Open under a line above the dates
+  that says the course is closed (a banner such as "COURSE CLOSED"; a question, or a line with "open" in it, is left
+  alone). So the page's standing heading must never say closed on its own. Two entries for today with different answers
+  are unreadable whichever comes first, with the time on the date's line or on its own. A date typed with no year only
+  counts when the page was changed in the last 60 days (else last year's page would read as today's). An unreadable
+  entry for today shows no answer, stops the hidden page's Open from showing (its Closed still does), and the hidden
+  page says so to staff.
+- `readCourse()`: a new Closed shows at once, and so does the website's own Open (it is the final word); an Open from
+  the hidden page waits for the website's answer (8 seconds at most). An answer that was asked for before a newer one was sent never replaces it.
 - If a send fails after staff have left the hidden page, it says so when they go back, with what they picked and typed.
 - The hidden page, `#/status`: ten quick taps on the photo at the top of Home, or on the swan at the top right of another
   page. Not linked anywhere. Staff sign in once on each phone. The ten taps are not the protection: the login is.

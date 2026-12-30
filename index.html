@@ -360,7 +360,7 @@ const read=id=>{const p=D.pages[id];try{return p?READ[id](p.h):null}catch{return
 /* the notes are titled only with a date, so the headline is the first bold line inside */
 const DULL=/^(west waterford golf club\W+(?:club )?news.*|this week.?s events:?|mixed|gents|ladies|golf:?|visitors welcome|driving range|men.?s|results:?)$/i;
 const KEEP=new Set('P BR STRONG B EM I H2 H3 H4 H5 UL OL LI BLOCKQUOTE TABLE THEAD TBODY TR TH TD FIGURE FIGCAPTION IMG A SUP'.split(' ')),DROP=new Set('SCRIPT STYLE IFRAME OBJECT EMBED FORM INPUT BUTTON SELECT TEXTAREA SVG MATH NOSCRIPT TEMPLATE VIDEO AUDIO CANVAS LINK META TITLE'.split(' '));
-const hid=x=>x.hasAttribute('hidden')||/display\s*:\s*none|visibility\s*:\s*hidden|(?:^|[;\s])(?:left|top|right|text-indent|margin[a-z-]*)\s*:\s*-\d{3,}|(?:^|[;\s])(?:font-size|opacity|line-height|(?:max-)?(?:height|width))\s*:\s*0(?:px|em|%)?\s*(?:;|!|$)/i.test(x.getAttribute('style')||''); // words hidden on the club website stay hidden here (a trick used by spam)
+const hid=x=>x.hasAttribute('hidden')||/display\s*:\s*none|visibility\s*:\s*hidden|(?:^|[;\s])(?:left|top|right|text-indent|margin[a-z-]*)\s*:\s*-\d{3,}|(?:^|[;\s])(?:font-size|opacity|line-height|(?:max-)?(?:height|width))\s*:\s*0(?:px|em|%)?\s*(?:;|!|$)|(?:^|[;\s])(?:font-size|(?:max-)?(?:height|width))\s*:\s*1px|opacity\s*:\s*0?\.0/i.test(x.getAttribute('style')||''); // words hidden on the club website stay hidden here (a trick used by spam)
 function clean(html){ // only words, lists, tables, links and the club's own photos
  const out=document.createElement('div');
  const walk=(a,b)=>{for(const x of a.childNodes){
@@ -406,26 +406,29 @@ const lines=h=>{const b=new DOMParser().parseFromString(decode(h).replace(/\[(vc
 const CDATE=new RegExp('^\\W*(?:(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*\\W+)?(?:(\\d{1,2})(?:st|nd|rd|th)?\\s*(?:of\\s+)?'+MN+'\\b\\.?|'+MN+'\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b|(\\d{1,2})[/.-](\\d{1,2})(?=[/.-]20\\d\\d))[\\s,/.-]*(20\\d\\d)?\\s*[:,.–-]*\\s*(.*)$','i');
 const cut=s=>s.length>80?s.slice(0,79).replace(/\s+\S*$/,'')+'…':s;
 const CTIME=/^(?:updated\s*)?(?:at\s*)?\d{1,2}(?:[:.]\d\d)?\s*(?:am|pm|a\.m\.?|p\.m\.?)\W*/i,CNOW=/^(?:(?:(?:the\s+)?course(?:\s+status)?|status)(?:\s+is)?(?:\s+now)?\s*[:–-]?\s*)?(open|closed)\b\s*(.*)$/i;
-function webCourse(L){ // the page reads: the date, Open or Closed, then a note if there is one. {odd}: there's something for today, but it isn't plain
- const t=today(),at=L.map(x=>{const g=CDATE.exec(x);if(!g)return null;const m=g[2]||g[3]?mon(g[2]||g[3]):+g[6]-1;return{d:iso(+(g[7]||t.slice(0,4)),m,+(g[1]||g[4]||g[5])),r:g[8]}}),own=x=>x&&(!x.r||/\b(?:open|closed)\b/i.test(x.r)); // another day (or time) starts at a line with only a date, or a date with its own answer
- let b=[],i=-1;while(!b.length){i=at.findIndex((x,k)=>k>i&&x?.d===t);if(i<0)return null;let j=i+1;while(j<L.length&&!own(at[j]))j++;b=[at[i].r,...L.slice(i+1,j)].filter(Boolean);if(b[0])b[0]=b[0].replace(CTIME,'');b=b.filter(Boolean)}
+function webCourse(L,mod){ // the page reads: the date, Open or Closed, then a note if there is one. {odd}: there's something for today, but it isn't plain
+ const t=today(),near=isDate(mod)&&Date.parse(t)-Date.parse(mod.slice(0,10))<60*864e5, // a date with no year only counts on a page changed lately: not the same date a year on
+  at=L.map(x=>{const g=CDATE.exec(x);if(!g||!g[7]&&!near)return null;const m=g[2]||g[3]?mon(g[2]||g[3]):+g[6]-1;return{d:iso(+(g[7]||t.slice(0,4)),m,+(g[1]||g[4]||g[5])),r:g[8]}}),own=x=>x&&(!x.r||/\b(?:open|closed)\b/i.test(x.r)); // another day (or time) starts at a line with only a date, or a date with its own answer
+ const blk=k=>{let j=k+1;while(j<L.length&&!own(at[j]))j++;const b=[at[k].r,...L.slice(k+1,j)].filter(Boolean);if(b[0])b[0]=b[0].replace(CTIME,'');return b.filter(Boolean)}; // an entry: the rest of its date's line, and the lines under it
+ let b=[],i=-1;while(!b.length){i=at.findIndex((x,k)=>k>i&&x?.d===t);if(i<0)return null;b=blk(i)}
  const g=CNOW.exec(b[0]),odd={odd:true};if(!g)return odd;const n=b.slice(1),open=/open/i.test(g[1]),more=g[2]||n[0]||'',same=new RegExp('\\b'+g[1]+'\\b','i');
- if(/^\W*(?:(?:no|yes)\W*$|(?:open|closed|tomorrow|later|again|if|next)\b|on\b(?!\s+(?:temp|winter|all|the(?!\s+\d))))/i.test(g[2])||/^\W*(?:no|yes|open|closed)\W*$/i.test(more)||at.some((x,k)=>{const r=k!==i&&x?.d===t?x.r||L[k+1]||'':'';return/\b(?:open|closed)\b/i.test(r)&&!same.test(r)}))return odd; // "Open: no", "Closed tomorrow", or two answers for today
+ if(/^\W*(?:(?:no|yes)(?:\W*$|\s*[.!,;:–—-])|(?:open|closed|tomorrow|later|again|if|next)\b|on\b(?!\s+(?:temp|winter|all|the(?!\s+\d))))/i.test(g[2])||/^\W*(?:no|yes|open|closed)\W*$/i.test(more)||at.some((x,k)=>{if(k===i||x?.d!==t)return false;const o=blk(k),a=CNOW.exec(o[0]||'')?.[1],s=o.join(' ');return a?!same.test(a):/\b(?:open|closed)\b/i.test(s)&&!same.test(s)}))return odd; // "Open: no", "Closed tomorrow", or two answers for today
  if(open){ // only when the words plainly say so. A mention of closed, waterlogged and so on must be about a part of the course, or the clubhouse
-  if(!/^(?:$|[.,;:(!–—-]|(?:&|(?:and|today|now|with|but|until|till|all|as|for|to|on|temporary|front|back|no|normal|fully|\d+)\b))/i.test(g[2])||/^\W*(?:(?:from|after|at|when|once)\b|not\s+(?:open|until|till|before|yet)\b)/i.test(more)||/\b(?:tomorrow|from|if|once|when)\b/i.test(g[2].split(/[.,;(–—-]/)[0]))return odd;
+  if(!/^(?:$|[.,;:(!–—-]|(?:&|(?:and|today|now|with|but|until|till|all|as|for|to|on|temporary|front|back|no|normal|fully)\b|\d+\s*-?\s*(?:hole|temp|green)))/i.test(g[2])||/^\W*(?:(?:from|after|at|when|once)\b|not\s+(?:open|until|till|before|yet)\b|\d{1,2}(?:\W*$|[:.]\d\d\b|(?:[:.]\d\d)?\s*(?:[ap]\.?m\b|noon\b)))/i.test(more)||/\b(?:(?:tomorrow|from|if|once|when)\b|(?:at|after)\s+\d)/i.test(g[2].split(/[.,;(–—-]/)[0]))return odd;
   const bad=/\b(?:closed|closing|shut|not\s+open|unplayable|waterlogged|flooded|frozen|cancelled|suspended|abandoned|no\s+(?:play|golf))\b/i,part=/\b(?:nine|\d+\s*(?:st|nd|rd|th)|holes?|range|restaurant|bar|kitchen|shop|clubhouse|practice|putting|nets?|bunkers?|buggy|buggies|trackman|albatross|car\s*park|tees?|paths?)\b/i;
+  if(L.slice(0,at.findIndex(Boolean)).some(x=>!/\bopen\b|\?\s*$/i.test(x)&&(/closed/i.test(CNOW.exec(x.replace(CTIME,''))?.[1]||'')||/\bcourse\b/i.test(x)&&bad.test(x))))return odd; // a line above the dates that says the course is closed
   if([g[2],...n].some(x=>/\bcourse\b/i.test(x)&&bad.test(x)||x.split(/[.,;:!–—]|\s-\s|\band\b|\bbut\b/i).some(y=>bad.test(y)&&!part.test(y))))return odd}
  if(!open&&/^(?:to\b|for\s+(?:visitors|non|societ|bugg))/i.test(g[2]))return odd; // closed to some isn't closed
  const note=[g[2].replace(/^[\s.,:;!–-]+/,''),...n].filter(Boolean).join('. ').replace(/([.!?])\. /g,'$1 ');return{open,note:cut(note&&note[0].toUpperCase()+note.slice(1))}}
 function course(){ // {on: is there anywhere to read it from; s: today's answer, or none; odd: the website has something for today the app can't read: then an Open from the hidden page isn't shown}
  const w=C.web,a=C.app,on=!!(LIVE.db||w);let s=null,odd=false;
- try{const x=w&&webCourse(w.l);if(x?.odd)odd=true;else if(x)s={...x,src:'web',at:isDate(w.m)&&w.m.slice(0,10)===today()?w.m.slice(11,16).replace(/^(\d\d)(:\d\d)$/,(m,h,n)=>`${+h%12||12}${n}${+h<12?'am':'pm'}`):'',off:!!cOff.web}}catch{}
+ try{const x=w&&webCourse(w.l,w.m);if(x?.odd)odd=true;else if(x)s={...x,src:'web',at:isDate(w.m)&&w.m.slice(0,10)===today()?w.m.slice(11,16).replace(/^(\d\d)(:\d\d)$/,(m,h,n)=>`${+h%12||12}${n}${+h<12?'am':'pm'}`):'',off:!!cOff.web}}catch{}
  try{if(!s&&LIVE.db&&a&&/^(open|shut)$/.test(a.s)&&typeof a.n==='string'&&a.t>0&&ymd(new Date(a.t))===today()&&!(odd&&a.s==='open'))s={open:a.s==='open',note:cut(a.n),src:'app',at:clock(new Date(a.t)),off:!!cOff.app,noweb:a.s==='open'&&!!cOff.web}}catch{}
  return{on,s,odd}}
 const cNow=()=>JSON.stringify(course()),cDraw=()=>{const k=route()[0];if(cur!==null&&(k==='status'||k==='home'&&cSeen!==cNow()))redraw()}; // cSeen: what Home was last drawn with
 function readCourse(wait=6e4){
  if(cBusy)return cBusy;if(window.PREVIEW||Date.now()-cAt<wait)return Promise.resolve();
- const put=cPut,early=()=>{if(!course().s?.open)cDraw()}; // each part is shown as it comes, but an Open from the hidden page waits for the website's answer
+ const put=cPut,early=()=>{const s=course().s;if(!s?.open||s.src==='web')cDraw()}; // each part is shown as it comes, but an Open from the hidden page waits for the website's answer
  const web=get(API+'pages?slug='+CPAGE+'&_fields=id,modified,content',8e3).then(a=>{if(!Array.isArray(a))throw 0;const h=a[0]?.content?.rendered;C.web=typeof h==='string'?{l:lines(h),m:a[0].modified}:null;cOff.web=false;early()});
  const app=LIVE.db?get(LIVE.db+'/course.json',12e3).then(async r=>{const v=r&&typeof r==='object'?{s:r.s,n:r.n,t:r.t}:null;if(v?.s==='open')await web.catch(()=>{});if(put!==cPut)return;C.app=v;cOff.app=false;early()}):Promise.resolve();
  return cBusy=Promise.allSettled([web,app]).then(r=>{cBusy=null;cOff={web:r[0].status!=='fulfilled',app:put===cPut&&r[1].status!=='fulfilled'};if(!cOff.web||LIVE.db&&!cOff.app)cAt=Date.now();store.set('ww-course',C);cDraw()})}
@@ -697,7 +700,8 @@ document.addEventListener('click',e=>{
  if(x=q('[data-fx]')){PAGES.fixtures.i=+x.dataset.fx;return draw(true)}
  if(q('[data-old]')){PAGES.fixtures.old=!PAGES.fixtures.old;draw(true);const g=$('main').querySelector('.seg');g?.scrollIntoView({block:'start'});g?.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});return}
  if(q('[data-install]')){installEv?.prompt();installEv=null;return draw(true)}
- if(x=q('[data-share]')){const n=notes.find(v=>v.id===+x.dataset.share),d={title:'West Waterford Golf Club',text:n.head,url:n.link};
+ if(x=q('[data-share]')){const n=notes.find(v=>v.id===+x.dataset.share)||{head:$('main').querySelector('.story h1')?.textContent||'Club notes',link:x.nextElementSibling?.href||SITE},d={ // the notes being read may have dropped off the list
+  title:'West Waterford Golf Club',text:n.head,url:n.link};
   if(navigator.share)navigator.share(d).catch(()=>{});else navigator.clipboard?.writeText(n.link).then(()=>x.lastChild.textContent='Link copied',()=>{})}
 });
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e;if(route()[0]==='more')draw(true)});
@@ -714,7 +718,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e;if(rou
  const at0=cur;let moved=false;for(const e of['pointerdown','wheel','keydown'])addEventListener(e,()=>moved=true,{once:true,passive:true});
  if(!seed)try{seed=await get('seed.json')}catch{}
  if(usable(seed)){LOCAL=seed.imgs||{};if(!notes.length||(seed.at||'')>(D.at||''))D=seed;for(const k in seed.pages)if(!read(k))D.pages[k]=seed.pages[k]}
- ready=true;readNotes();if(cur===null)go();else redraw();if(was&&!moved&&cur===at0&&scrollY<was){scrollTo(0,was);const y=scrollY;if(y<was)document.fonts?.ready.then(()=>{if(!moved&&scrollY===y)scrollTo(0,was)})}refresh();
+ ready=true;readNotes();if(cur===null)go();else redraw();if(was&&!moved&&cur===at0&&scrollY<was){scrollTo(0,was);document.fonts?.ready.then(()=>{if(!moved&&cur===at0)scrollTo(0,was)})}refresh();
  addEventListener('online',()=>{if(dead.size)redraw();refresh();readCourse(0)});document.addEventListener('visibilitychange',()=>{if(!document.hidden){
   if(Date.now()-born>432e5&&navigator.onLine!==false&&!$('lb').open&&!$('book').open&&route()[0]!=='status')return location.reload(); // left in the phone's app switcher for over 12 hours: pick up a new version
   refresh();readCourse();if(shown!==today())redraw()}});
