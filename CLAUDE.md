@@ -48,6 +48,13 @@ How it works, and what is changed by hand, is in `README.md`.
   Below the photo tiles, the club notes come before the strip of photos.
 - Book in the bottom bar has its flag above the word, in line with the other buttons (the owner, 30 Dec 2026).
 - Home's list for today and the names on its photos have a capital on each word (`caps()`; the owner, 30 Dec 2026).
+- Today's list shows every day: the driving range, the restaurant, and Pro Shop And Lessons with "Colin O'Gorman, PGA
+  Professional" small underneath and "Book A Lesson" level with the middle of the two lines; then the competitions on now
+  (`ONNOW`; `home` is a shorter wording for this list). The club website gives no opening hours for the Pro Shop: they go
+  in place of "Book A Lesson" if the owner sends them. All five lines fit above the bottom bar on the owner's phone
+  (360 x 697), so keep that when changing the photo's height.
+- Club notes, on News and Home (the latest three), show the date and title only, not the other headings (the owner,
+  30 Dec 2026).
 - A phone set to bigger text gets smaller words in the bottom bar (`fit()`).
 - `redraw()` keeps the reader's place (scroll, open questions, galleries) and waits until a pop-up is closed.
 - `westwaterfordgolf.com` refuses requests that claim to be a browser but aren't: use plain `curl` to read it.

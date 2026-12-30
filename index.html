@@ -50,7 +50,7 @@ img{display:block;max-width:100%}
 .btn.line{background:none;color:var(--green);box-shadow:inset 0 0 0 2px var(--green)}
 @media(hover:hover){.btn:hover{filter:brightness(1.12)}}
 .front{background:var(--green)}
-.lock{position:relative;display:grid;align-content:center;justify-items:center;min-height:clamp(284px,43svh,370px);padding:calc(14px + env(safe-area-inset-top)) 16px 14px;color:#fff;text-align:center;overflow:hidden;isolation:isolate}
+.lock{position:relative;display:grid;align-content:center;justify-items:center;min-height:clamp(266px,calc(66svh - 194px),370px);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;color:#fff;text-align:center;overflow:hidden;isolation:isolate}
 .lock>.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:32% 50%;z-index:-2}
 .lock::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(75% 62% at 50% 46%,#0d211a99 0,#0d211a59 55%,#0d211a00 100%)}
 .lock .sw{height:92px;width:auto;margin-bottom:10px}
@@ -60,12 +60,12 @@ img{display:block;max-width:100%}
 .front .btn.line{color:#fff;box-shadow:inset 0 0 0 1.5px #ffffffb3}
 .front .btn{padding:8px 8px}
 @media(max-width:399px){.front .btn svg{display:none}}@media(max-width:345px){.front .btn{font-size:17px}}
-.today{background:var(--green);color:#fff;padding:20px 16px 22px}
+.today{background:var(--green);color:#fff;padding:15px 16px 20px}
 .today h2{color:#fff;font-size:21px;font-weight:700}
-.today .tl{margin:12px 0 0;border:solid var(--gold);border-width:2px 0}
-.today .tl>a{display:flex;gap:14px;align-items:baseline;justify-content:space-between;padding:11px 0;color:inherit;text-decoration:none}
+.today .tl{margin:8px 0 0;border:solid var(--gold);border-width:2px 0}
+.today .tl>a{display:grid;grid-template-columns:1fr auto;column-gap:14px;align-items:baseline;padding:9px 0;color:inherit;text-decoration:none}
 .today .tl>a+a{border-top:1px solid #ffffff26}
-.today span{font-weight:500}.today b{flex:none;max-width:62%;font-weight:700;color:var(--goldpale);text-align:right}
+.today span{font-weight:500}.today .two b{grid-area:1/2/3/3;align-self:center}.today small{margin-top:-3px;font-size:15.5px;line-height:1.3;color:#ffffffc7}.today b{font-weight:700;color:var(--goldpale);text-align:right}
 
 .wall{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--paper);padding:3px 0}
 .tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:172px;padding:14px 14px 13px;color:#fff;text-decoration:none;overflow:hidden;isolation:isolate;background:var(--green)}
@@ -148,8 +148,6 @@ details p{padding:0 0 15px}
 .n1 img{width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:14px}
 .when{color:var(--golddeep);font-weight:700;font-size:17px}
 .n1 h2{margin:3px 0 8px;font-size:28px}
-.also{margin:0;padding:0;list-style:none;color:var(--soft)}
-.also li{padding:7px 0;border-top:1px solid var(--line);line-height:1.25}
 .nrow{display:flex;gap:14px;padding:15px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}
 .nrow div{flex:1}.nrow h3{margin-top:2px;line-height:1.18}
 .nrow img{width:92px;height:92px;object-fit:cover;flex:none}
@@ -244,7 +242,7 @@ const SPECIAL=[{from:'2026-12-26',to:'2027-01-03',txt:'Open from 10am'}];
 const ONNOW=[
  {from:'2026-12-26',to:'2026-12-28',t:'Open 4-person Champagne Scramble',d:'€6 members, €20 visitors',until:'Until 28 December'},
  {from:'2026-12-30',to:'2027-01-01',t:'Open 3-person Scramble',d:'€6 members, €20 visitors',until:'Until 1 January'},
- {from:'2026-12-20',to:'2027-03-14',t:'Race to St Patrick’s Day',d:'€6 members, €25 visitors',until:'Open singles, any day'}];
+ {from:'2026-12-20',to:'2027-03-14',t:'Race to St Patrick’s Day',d:'€6 members, €25 visitors',until:'Open singles, any day',home:'Open singles'}];
 /* ---------- photos: name, group, caption, width, height ---------- */
 const PH=[
  ["aerial","course","Sunset over the course and the Brickey Valley",1200,674],
@@ -304,7 +302,7 @@ const inRange=x=>today()>=x.from&&today()<=x.to;
 const food=(t=today())=>SPECIAL.find(x=>t>=x.from&&t<=x.to)?.txt||(t<=WINTER_TO?HOURS[new Date(t+'T12:00:00Z').getUTCDay()]:'Call for hours');
 
 /* ---------- what the club website says: saved copy first, then the live one ---------- */
-let D={pages:{},posts:[]},ready=false,LOCAL={}; // LOCAL: 0 leaves a photo out; otherwise saved copies of photos in the notes (the club website doesn't let other sites show its photos)
+let D={pages:{},posts:[]},ready=false,LOCAL={}; // LOCAL (read just after the first drawing, `ready`: until then a photo not in it is left out): 0 leaves a photo out; otherwise saved copies of photos in the notes (the club website doesn't let other sites show its photos)
 const plain=h=>new DOMParser().parseFromString(String(h),'text/html').body.textContent;
 const cells=t=>[...t.matchAll(/\[nectar_horizontal_list_item([\s\S]*?)\]/g)].map(m=>{const o={};for(const a of m[1].matchAll(/col_(\d)_content=[”″"“]([\s\S]*?)[”″"“](?=\s|$)/g))o[a[1]]=a[2].split(/<br\s*\/?>|\n/).map(x=>plain(x).trim()).filter(Boolean);return o});
 const decode=h=>{const t=document.createElement('textarea');t.innerHTML=String(h).replace(/<\/textarea/gi,'');return t.value};
@@ -347,7 +345,7 @@ function clean(html){ // only words, lists, tables, links and the club's own pho
  const walk=(a,b)=>{for(const x of a.childNodes){
   if(x.nodeType===3){b.append(x.data);continue}if(x.nodeType!==1)continue;
   const t=x.nodeName.toUpperCase();if(DROP.has(t)||hid(x))continue;if(!KEEP.has(t)){walk(x,b);continue}
-  if(t==='IMG'){const u=(x.getAttribute('src')||'').replace(/^http:/,'https:');if(u.startsWith(SITE+'wp-content/')){const i=document.createElement('img'),l=LOCAL[u];if(l===0)continue;i.loading='lazy';i.src=l?l[0]:u;if(l){i.width=l[1];i.height=l[2];if(!l[3])i.dataset.nd=1}i.alt=x.getAttribute('alt')||'';b.append(i)}continue}
+  if(t==='IMG'){const u=(x.getAttribute('src')||'').replace(/^http:/,'https:');if(u.startsWith(SITE+'wp-content/')){const i=document.createElement('img'),l=LOCAL[u];if(l===0||(!l&&!ready))continue;i.loading='lazy';i.src=l?l[0]:u;if(l){i.width=l[1];i.height=l[2];if(!l[3])i.dataset.nd=1}i.alt=x.getAttribute('alt')||'';b.append(i)}continue}
   const e=document.createElement(/^H[2-5]$/.test(t)?'h2':t);
   if(t==='A'){const u=x.getAttribute('href')||'';if(/^(https?:\/\/|mailto:|tel:)[^"'<>\s]+$/i.test(u)){e.href=u;if(/^http/i.test(u)){e.target='_blank';e.rel='noopener'}}}
   walk(x,e);
@@ -402,7 +400,7 @@ const caps=s=>s.replace(/(^|[\s-])([a-z])/g,(m,a,b)=>a+b.toUpperCase()); // a ca
 const onNow=()=>ONNOW.filter(inRange);
 const tile=(h,p,t,s,w)=>`<a class="tile${w?' w':''}" href="#/${h}"><img src="${w?P[p].b:P[p].s}" alt="" loading="lazy" decoding="async"><b>${caps(t)}</b><span>${esc(s)}</span></a>`;
 const nrow=n=>`<a class="nrow" href="#/story/${n.id}"><div><span class="when">${day(n.date)}</span><h3>${esc(n.head)}</h3></div>${n.imgs[0]?`<img src="${esc(small(n.imgs[0]))}" alt="" loading="lazy">`:''}</a>`;
-const first=n=>`<a class="n1" href="#/story/${n.id}">${n.imgs[0]?`<img src="${esc(n.imgs[0])}" alt="">`:''}<span class="when">${day(n.date)}</span><h2>${esc(n.head)}</h2><ul class="also">${n.also.slice(0,4).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></a>`;
+const first=n=>`<a class="n1" href="#/story/${n.id}">${n.imgs[0]?`<img src="${esc(n.imgs[0])}" alt="">`:''}<span class="when">${day(n.date)}</span><h2>${esc(n.head)}</h2></a>`;
 const social=()=>`<div class="list">${[['https://www.facebook.com/wwgolfclub/','Facebook'],['https://www.instagram.com/west_waterford_golf_club','Instagram'],['https://twitter.com/westwaterfordgc','X (Twitter)'],[SITE,'Club website']].map(([u,t])=>ext(u,t+'<span>Open</span>')).join('')}</div>`;
 
 /* ---------- pages ---------- */
@@ -412,8 +410,8 @@ home:{tab:'home',html(){
  return`<section class="front"><div class="lock"><img class="bg" src="${P.aerial.b}" alt="" fetchpriority="high"><img class="sw" src="${window.PREVIEW?window.PREVIEW.swan:'icons/swan-white.png'}" alt="" width="76" height="104"><h1>West Waterford<br>Golf Club</h1><p>EST. 1993</p></div>
 <div class="acts">${bookb('gold')}<a class="btn line" href="${LOGIN}" target="_blank" rel="noopener">Members’ login</a></div></section>
 <section class="today"><h2>${day(today(),{weekday:'long',day:'numeric',month:'long'})}</h2><div class="tl">
-<a href="#/range"><span>Trackman Driving Range</span><b>Open Until 9pm</b></a><a href="#/food"><span>The Albatross Restaurant</span><b>${esc(caps(food()))}</b></a>
-${onNow().map(x=>`<a href="#/fixtures"><span>${caps(x.t)}</span><b>${caps(x.until)}</b></a>`).join('')}</div></section>
+<a href="#/range"><span>Trackman Driving Range</span><b>Open Until 9pm</b></a><a href="#/food"><span>The Albatross Restaurant</span><b>${esc(caps(food()))}</b></a><a class="two" href="#/proshop"><span>Pro Shop And Lessons</span><b>Book A Lesson</b><small>Colin O’Gorman, PGA Professional</small></a>
+${onNow().map(x=>`<a href="#/fixtures"><span>${caps(x.t)}</span><b>${caps(x.home||x.until)}</b></a>`).join('')}</div></section>
 <nav class="wall" aria-label="Sections">
 ${tile('membership','clubhouse-air','Membership',mb?.nw&&!(mb.y&&mb.y<thisYear())?`New members ${mb.nw} for year 1`:'Join the club',1)}
 ${tile('course','hills','Golf course','18 holes, par 73')}
@@ -424,7 +422,7 @@ ${tile('food','restaurant','Bar and restaurant','The Albatross')}
 ${tile('proshop','shop','Pro Shop and lessons','PGA Professional Colin O’Gorman')}
 ${tile('members','clubhouse','Members’ area','Login, fixtures, spotlights')}
 </nav>
-${notes[0]?`<section class="sec"><div class="shead"><h2>Club notes</h2><a href="#/news">See all notes</a></div>${first(notes[0])}</section>`:''}
+${notes[0]?`<section class="sec"><div class="shead"><h2>Club notes</h2><a href="#/news">See all notes</a></div>${first(notes[0])}<div>${notes.slice(1,3).map(nrow).join('')}</div></section>`:''}
 <section class="sec"><div class="shead"><h2>Photos</h2><a href="#/photos">See all photos</a></div><div class="strip">${strip.map(n=>pic(n,s,'').replace('style="','style="aspect-ratio:'+P[n].r.toFixed(3)+';')).join('')}</div></section>
 <section class="sec"><blockquote>“The best course in County Waterford, in my opinion, and there are a few good ones.”<footer>Ivan Morris</footer></blockquote></section>
 <section class="sec end"><div class="shead"><h2>Find us</h2></div><p>Coolcormuck Valley, Dungarvan, Co. Waterford, X35 YP77</p><div class="acts2" style="margin-top:14px"><a class="btn" href="${MAPS}" target="_blank" rel="noopener">${ic('pin')}Directions</a>${call()}${emailb('Email the club','Enquiry')}</div></section>`}},
