@@ -41,6 +41,8 @@ How it works, and what is changed by hand, is in `README.md`.
   the owner's choice (30 Dec 2026), over a green background and over gold words. The browser-tab icon is the swan alone.
   A new icon needs a new file name, but never remove the old ones (`icon-*.png`, `apple-touch-icon.png` now hold the same
   new picture): a phone with an older copy of the app still asks for them, and can't add the app if they're gone. People see it only once they delete the app from the phone and add it again.
+- Home's top photo takes about half the screen, so today's times show without scrolling on most phones, and Book in the
+  bottom bar has its flag above the word, in line with the other buttons (the owner, 30 Dec 2026).
 - A phone set to bigger text gets smaller words in the bottom bar (`fit()`).
 - `redraw()` keeps the reader's place (scroll, open questions, galleries) and waits until a pop-up is closed.
 - `westwaterfordgolf.com` refuses requests that claim to be a browser but aren't: use plain `curl` to read it.

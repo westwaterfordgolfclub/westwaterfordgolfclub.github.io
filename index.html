@@ -45,10 +45,10 @@ img{display:block;max-width:100%}
 .bar img{height:38px;width:auto}
 
 /* home */
-.hero{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:center;min-height:min(78svh,640px);padding:calc(30px + env(safe-area-inset-top)) 16px 18px;color:#fff;text-align:center;background:var(--green);overflow:hidden;isolation:isolate}
+.hero{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:center;min-height:min(54svh,470px);gap:22px;padding:calc(24px + env(safe-area-inset-top)) 16px 18px;color:#fff;text-align:center;background:var(--green);overflow:hidden;isolation:isolate}
 .hero>.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:32% 50%;z-index:-2}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0d211a99 0,#0d211a4d 45%,#0d211a40 60%,#0d211ad9 100%)}
-.lock img{height:104px;width:auto;margin:0 auto 12px}
+.lock img{height:92px;width:auto;margin:0 auto 10px}
 .lock h1{color:#fff;font-weight:500;font-size:clamp(34px,10.4vw,46px);line-height:1}
 .lock p{display:inline-block;margin-top:14px;padding:5px 22px 6px;border:solid var(--goldpale);border-width:2px 0;font-weight:500;font-size:18px;letter-spacing:.04em;font-variant-numeric:oldstyle-nums}
 .hero .acts{width:100%;max-width:440px;display:grid;gap:10px}
@@ -176,8 +176,8 @@ details p{padding:0 0 15px}
 .tabs div{max-width:760px;margin:0 auto;height:var(--tabs);display:grid;grid-template-columns:1fr 1fr 1.25fr 1fr 1fr;align-items:center}
 .tabs a,.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:100%;border:0;background:none;color:var(--soft);text-decoration:none;font-size:14.5px;font-weight:700;line-height:1}
 .tabs [aria-current]{color:var(--green);box-shadow:inset 0 3px 0 var(--gold)}
-.tabs .bookb{height:48px;margin:0 5px;border-radius:6px;background:var(--green);color:#fff;flex-direction:row;gap:6px;font-size:17px}
-.tabs.tight a,.tabs.tight button{font-size:12px}.tabs.tight svg{width:20px;height:20px}.tabs.tight .bookb{font-size:15px;margin:0 2px}.tabs.snug .bookb svg{display:none}
+.tabs .bookb{height:54px;margin:0 4px;border-radius:8px;background:var(--green);color:#fff;font-size:16px;font-weight:800}
+.tabs.tight a,.tabs.tight button{font-size:12px}.tabs.tight svg{width:20px;height:20px}.tabs.tight .bookb{font-size:13px;margin:0 2px}
 
 /* pop-ups */
 dialog{border:0;padding:0;color:var(--ink)}
@@ -207,7 +207,7 @@ dialog::backdrop{background:#0d211ab8}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></symbol>
 <symbol id="pics" viewBox="0 0 24 24"><path d="M3.500 5h17v14h-17zM4 16.500l5-5 4 4 2.500-2.500 4.500 4.500M15.500 9h.01"/></symbol>
-<symbol id="flag" viewBox="0 0 24 24"><path d="M8 20V4l9 4-9 4M4.500 20.500c2-1 9-1 11.500 0"/></symbol>
+<symbol id="flag" viewBox="0 0 24 24"><path d="M9.500 20V3.500l9 4.300-9 4.300M5 20.600c2-1 10.500-1 13 0"/></symbol>
 <symbol id="news" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8.500 8h7M8.500 12h7M8.500 16h4"/></symbol>
 <symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
 <symbol id="back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
@@ -541,7 +541,7 @@ addEventListener('popstate',()=>{for(const i of['lb','book'])if($(i).open)$(i).c
 addEventListener('hashchange',go);
 /* a phone set to bigger text: smaller words in the bar at the bottom, so they fit */
 const tabs=document.querySelector('.tabs');
-function fit(){const over=()=>[...tabs.querySelectorAll('a,button')].some(x=>{const r=document.createRange();r.selectNodeContents(x);return r.getBoundingClientRect().width>x.clientWidth-2});tabs.classList.remove('snug','tight');for(const c of['snug','tight'])if(over())tabs.classList.add(c)}
+function fit(){const over=()=>[...tabs.querySelectorAll('a,button')].some(x=>{const r=document.createRange();r.selectNodeContents(x);return r.getBoundingClientRect().width>x.clientWidth-2});tabs.classList.remove('tight');if(over())tabs.classList.add('tight')}
 addEventListener('resize',fit);document.fonts?.ready.then(fit);
 
 /* pop-ups: the phone's Back closes them, and a tap just after one opens or closes is ignored, so a double tap can't reach through */
