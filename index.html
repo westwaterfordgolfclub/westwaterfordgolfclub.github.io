@@ -179,8 +179,8 @@ details p{padding:0 0 15px}
 .tabs div{max-width:760px;margin:0 auto;height:var(--tabs);display:grid;grid-template-columns:1fr 1fr 1.25fr 1fr 1fr;align-items:center}
 .tabs a,.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:100%;border:0;background:none;color:var(--soft);text-decoration:none;font-size:14.5px;font-weight:700;line-height:1}
 .tabs [aria-current]{color:var(--green);box-shadow:inset 0 3px 0 var(--gold)}
-.tabs .bookb{height:54px;margin:0 4px;border-radius:8px;background:var(--green);color:#fff;font-size:16px;font-weight:800}
-.tabs.tight a,.tabs.tight button{font-size:12px}.tabs.tight svg{width:20px;height:20px}.tabs.tight .bookb{font-size:13px;margin:0 2px}
+.tabs .mid{height:54px;margin:0 4px;border-radius:8px;background:var(--green);color:#fff;font-size:15.5px;font-weight:800}.tabs .mid[aria-current]{color:#fff;box-shadow:inset 0 4px 0 var(--gold)}
+.tabs.tight a,.tabs.tight button{font-size:12px}.tabs.tight svg{width:20px;height:20px}.tabs.tight .mid{font-size:13px;margin:0 2px}
 
 /* pop-ups */
 dialog{border:0;padding:0;color:var(--ink)}
@@ -210,7 +210,7 @@ dialog::backdrop{background:#0d211ab8}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></symbol>
 <symbol id="pics" viewBox="0 0 24 24"><path d="M3.500 5h17v14h-17zM4 16.500l5-5 4 4 2.500-2.500 4.500 4.500M15.500 9h.01"/></symbol>
-<symbol id="flag" viewBox="0 0 24 24"><path d="M9.500 20V3.500l9 4.300-9 4.300M5 20.600c2-1 10.500-1 13 0"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><path d="M4 6.500h16V20H4zM4 10.500h16M8 3.500v5M16 3.500v5M8 14h3M13.500 14h2.500M8 17h3"/></symbol><symbol id="flag" viewBox="0 0 24 24"><path d="M9.500 20V3.500l9 4.300-9 4.300M5 20.600c2-1 10.500-1 13 0"/></symbol>
 <symbol id="news" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8.500 8h7M8.500 12h7M8.500 16h4"/></symbol>
 <symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
 <symbol id="back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
@@ -226,7 +226,7 @@ dialog::backdrop{background:#0d211ab8}
 <nav class="tabs" aria-label="Main"><div>
 <a href="#/" data-t="home"><svg class="i"><use href="#home"/></svg>Home</a>
 <a href="#/photos" data-t="photos"><svg class="i"><use href="#pics"/></svg>Photos</a>
-<button class="bookb" data-book><svg class="i"><use href="#flag"/></svg>Book</button>
+<a class="mid" href="#/fixtures" data-t="fixtures"><svg class="i"><use href="#cal"/></svg>Fixtures</a>
 <a href="#/news" data-t="news"><svg class="i"><use href="#news"/></svg>News</a>
 <a href="#/more" data-t="more"><svg class="i"><use href="#menu"/></svg>More</a>
 </div></nav>
@@ -516,7 +516,7 @@ members:{title:'Members’ area',html(){
 <section><h2>Séamus Power</h2><p>West Waterford is the home club of Séamus Power, a multiple winner on the PGA Tour. He honed his game here before college golf at East Tennessee State University, and played for Ireland at the 2016 Rio Olympics.</p></section>
 <section><h2>Gary Hurley</h2><p>Gary Hurley represented West Waterford through an outstanding amateur career, and was on the winning Great Britain and Ireland Walker Cup team in 2015. He won the Andalucía Open on the Alps Tour in 2022 and qualified for the DP World Tour later that year.</p></section></div>`}},
 
-fixtures:{title:'Fixtures',html(){
+fixtures:{tab:'fixtures',title:'Fixtures',html(){
  const f=read(49823)||[],t=today(),i=Math.min(PAGES.fixtures.i??Math.max(0,f.findIndex(x=>x.ev.some(e=>e.to>=t))),Math.max(0,f.length-1)),ev=f[i]?.ev||[],up=ev.filter(e=>e.to>=t),old=PAGES.fixtures.old,show=old?ev:up,yr=(up[0]||ev[ev.length-1])?.from.slice(0,4);let mk='';
  return`<div class="pg">${events('fx').map(e=>`<section class="ev"><div class="evh"><h2>${e.t}</h2><button class="ph" data-ph="${addSet([{s:e.img,b:e.img,c:e.t}])}:0" style="aspect-ratio:${e.w}/${e.h}" aria-label="Poster for the ${esc(e.t)}, enlarge"><img src="${e.img}" alt="" width="${e.w}" height="${e.h}"></button></div><div class="fx">${e.days.filter(x=>x.to>=t).map(x=>`<div><b>${x.w}</b><strong>${x.t}</strong>${x.n?`<span>${x.n}</span>`:''}</div>`).join('')}</div><p>${e.d}</p><div class="acts2">${bookb().replace('Book a tee time','Book on BRS')}${call('Call the Pro Shop')}</div></section>`).join('')}${onNow().length?`<section><h2>On now</h2><div class="fx">${onNow().map(x=>`<div><b>${x.until}</b>${x.t}. ${x.d}.</div>`).join('')}</div>${bookb()}</section>`:''}
 ${f.length?`<section><h2>${up.length||old?'Competitions '+yr:'Next season'}</h2><div class="seg" role="group" aria-label="Choose a list">${f.map((x,k)=>`<button data-fx="${k}" aria-pressed="${k===i}">${esc(x.name)}</button>`).join('')}</div>
@@ -537,7 +537,7 @@ function draw(keep){
  const [k,a]=route(),pg=PAGES[k],y=scrollY,M=$('main'),SL='.gal,.strip,.chips',FO='a,button,summary',all=s=>[...M.querySelectorAll(s)];
  const was=keep===true&&{g:all(SL).map(e=>e.scrollLeft),o:all('details').map(e=>e.open),f:all(FO).indexOf(document.activeElement),t:document.activeElement?.textContent};
  $('bar').hidden=k==='home';
- const top=['photos','news','more'].includes(k),T=top||k==='fixtures'?'h1':'b';
+ const top=['photos','fixtures','news','more'].includes(k),T=top?'h1':'b';
  $('bar').innerHTML=k==='home'?'':`<div class="${top?'top':''}">${top?'':`<button class="bk" data-back aria-label="Back">${ic('back')}</button>`}<${T}>${pg.title}</${T}><a href="#/" aria-label="Home"><img src="${window.PREVIEW?window.PREVIEW.gold:'icons/swan-gold.png'}" alt="" width="28" height="38"></a></div>`;
  M.innerHTML=pg.html(a);after?.();
  for(const i of all('img'))i.addEventListener('error',()=>{dead.add(i.src);(i.closest('.ph')||i).remove()},{once:true});

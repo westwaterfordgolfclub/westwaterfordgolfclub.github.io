@@ -47,7 +47,9 @@ How it works, and what is changed by hand, is in `README.md`.
   30 Dec 2026, after trying the name on a white strip above a bare photo). Keep the buttons off the photo.
   Phones under 400px wide drop the flag on that Book button so the words fit.
   Below the photo tiles, the club notes come before the strip of photos.
-- Book in the bottom bar has its flag above the word, in line with the other buttons (the owner, 30 Dec 2026).
+- The bottom bar is Home, Photos, Fixtures, News, More, with Fixtures in the green in the middle (the owner, 30 Dec 2026,
+  in place of Book: Home already has Book a tee time, and what's on is what people look for). Booking is on Home, Golf
+  course, Green fees, Fixtures and More.
 - Home's list for today and the names on its photos have a capital on each word (`caps()`; the owner, 30 Dec 2026).
 - Today's list shows every day: the driving range, the restaurant, and Pro Shop And Lessons with "Colin O'Gorman, PGA
   Professional" small underneath and "Book A Lesson" level with the middle of the two lines; then the competitions on now
