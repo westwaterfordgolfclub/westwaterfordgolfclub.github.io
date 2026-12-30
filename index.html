@@ -21,7 +21,7 @@
 :root{color-scheme:light;--green:#17352a;--green2:#24503f;--gold:#b38b54;--golddeep:#835f2e;--goldpale:#e6cfa8;--brown:#4d3d2a;--ink:#2a241c;--soft:#625849;--paper:#fff;--mist:#f1f4ef;--line:#dbe0d8;--tabs:62px}
 *{box-sizing:border-box;min-width:0;touch-action:manipulation}
 [hidden]{display:none!important}
-html{background:var(--mist);-webkit-text-size-adjust:100%;scroll-padding-top:calc(70px + env(safe-area-inset-top))}
+html{background:var(--mist);-webkit-text-size-adjust:100%;scroll-padding:calc(70px + env(safe-area-inset-top)) 0 calc(72px + env(safe-area-inset-bottom))}
 html:has(dialog[open]){overflow:hidden}
 body{margin:0;color:var(--ink);font:400 18px/1.45 "Alegreya Sans",system-ui,sans-serif;font-variant-numeric:lining-nums;overflow-x:clip}
 #app{max-width:760px;margin:0 auto;background:var(--paper);min-height:100vh;min-height:100svh;padding-bottom:calc(var(--tabs) + env(safe-area-inset-bottom))}
@@ -31,7 +31,7 @@ p{margin:0}a{color:var(--golddeep)}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .ph:focus-visible{outline-offset:-4px}
-#main:focus,.txt h2:focus{outline:0}
+#main:focus,.txt h2:focus,#stp h1:focus{outline:0}
 svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
 img{display:block;max-width:100%}
 
@@ -58,9 +58,9 @@ img{display:block;max-width:100%}
 .lock p{margin-top:14px;padding:5px 22px 6px;border:solid var(--goldpale);border-width:2px 0;font-weight:500;font-size:18px;letter-spacing:.04em;font-variant-numeric:oldstyle-nums;text-shadow:0 1px 8px #0d211a}
 .front .acts{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;padding:14px 16px 0}
 .front .btn.line{color:#fff;box-shadow:inset 0 0 0 1.5px #ffffffb3}
-.front .btn{padding:8px 8px}
+.front .btn{padding:8px 8px;overflow-wrap:normal}
 @media(max-width:399px){.front .btn svg{display:none}}@media(max-width:345px){.front .btn{font-size:17px}}
-.cst{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;padding:7px 16px;min-height:42px;color:#fff;text-decoration:none}
+.cst{display:grid;grid-template-columns:1fr fit-content(52%);align-items:center;column-gap:12px;padding:7px 16px;min-height:42px;color:#fff;text-decoration:none}
 .cst b{font-size:19px;line-height:1.2;display:flex;align-items:center;gap:9px}.cst i{width:11px;height:11px;border-radius:50%;background:currentColor;flex:none}.cst span{font-size:16px;font-weight:500}.cst em{grid-column:1/-1;font-style:normal;font-size:16px;font-weight:500;line-height:1.25;margin:1px 0 1px 20px;overflow-wrap:anywhere}
 .ok{background:#2c7a4b}.no{background:#a5342b}.na{background:#5d5346}.cst.na span{font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .st .lock{min-height:clamp(240px,calc(66svh - 202px),370px);padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:13px}.nt .lock{min-height:clamp(0px,calc(66svh - 224px),370px)}.st .lock .sw{height:78px}.front.st .acts{padding-top:12px}.st+.today{padding:11px 16px 16px}.st+.today .tl>a{padding:6.5px 0}
@@ -70,7 +70,7 @@ img{display:block;max-width:100%}
 .today{background:var(--green);color:#fff;padding:15px 16px 20px}
 .today h2{color:#fff;font-size:21px;font-weight:700}
 .today .tl{margin:8px 0 0;border:solid var(--gold);border-width:2px 0}
-.today .tl>a{display:grid;grid-template-columns:1fr auto;column-gap:14px;align-items:baseline;padding:9px 0;color:inherit;text-decoration:none}
+.today .tl>a{display:grid;grid-template-columns:1fr fit-content(52%);column-gap:14px;align-items:baseline;padding:9px 0;color:inherit;text-decoration:none}
 .today .tl>a+a{border-top:1px solid #ffffff26}
 .today span{font-weight:500}.today .two b{grid-area:1/2/3/3;align-self:center}.today small{margin-top:-3px;font-size:15.5px;line-height:1.3;color:#ffffffc7}.today b{font-weight:700;color:var(--goldpale);text-align:right}
 
@@ -86,7 +86,7 @@ img{display:block;max-width:100%}
 
 .sec{padding:28px 16px 0}
 .sec.end{padding-bottom:30px}
-.shead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.shead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
 .shead a{font-weight:700;white-space:nowrap;text-underline-offset:3px;padding:9px 0}
 .strip{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:0 16px;margin:0 -16px}
 .strip::-webkit-scrollbar{display:none}
@@ -114,7 +114,7 @@ blockquote footer{margin-top:8px;font-size:17px;color:var(--soft);font-weight:40
 .rows dd i{font-style:normal;display:block}
 .note{font-size:16px;color:var(--soft)}
 table.fee{width:100%;table-layout:fixed;border-collapse:collapse;border:solid var(--gold);border-width:2px 0;font-variant-numeric:lining-nums tabular-nums}
-.fee th{font-weight:500;font-size:16px;line-height:1.15;color:var(--soft);text-align:right;padding:10px 0 8px 8px;vertical-align:bottom}
+.fee th{overflow-wrap:anywhere;font-weight:500;font-size:16px;line-height:1.15;color:var(--soft);text-align:right;padding:10px 0 8px 8px;vertical-align:bottom}
 .fee thead th:first-child{width:31%}
 .fee th:first-child,.fee tbody th{text-align:left;padding-left:0}
 .fee tbody th{color:var(--ink);font-size:18px;vertical-align:middle}
@@ -306,6 +306,7 @@ const PH=[
 ];
 const GROUPS=[['course','The course'],['club','Clubhouse'],['range','Driving range'],['shop','Pro Shop'],['days','Club days']];
 
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ic=n=>`<svg class="i" aria-hidden="true"><use href="#${n}"/></svg>`;
 const src=(n,s)=>window.PREVIEW?window.PREVIEW.p[n]:`photos/${n}${s?'-s':''}.webp`;
@@ -327,19 +328,21 @@ const decode=h=>{const t=document.createElement('textarea');t.innerHTML=String(h
 const EUR=/€\s?\d[\d,]*(?:\.\d\d)?/;
 function fees(raw){ // the page can hold a list for each year. Only one is shown, so nobody sees the rise: this year's, or next year's from 26 December; never an old one
  const t=decode(raw),out={},marks=[...t.matchAll(/(20\d\d)(?:\s|<[^>]*>)+(?:green\s+fees?|rates|prices)|(?:green\s+fees?|rates|prices)(?:\s|<[^>]*>)+(?:for\s+)?(20\d\d)/gi)];
- marks.forEach((m,i)=>{const e=s=>EUR.exec((s||[]).join(' '))?.[0].replace(/\s/,'')||'',y=+(m[1]||m[2]),rows=[];
-  for(const c of cells(t.slice(m.index,marks[i+1]?.index))){const r={d:c[1]?.[0],g:e(c[2]),s:e(c[3]),n:e(c[4])};if(!r.d||!r.g)continue;if(rows.some(x=>x.d===r.d))break;rows.push(r)}
+ marks.forEach((m,i)=>{const e=s=>EUR.exec((s||[]).join(' '))?.[0].replace(/\s/,'')||'',y=+(m[1]||m[2]),rows=[];let K=[2,3,4]; // which columns hold 18 holes, society and 9 holes: from the headings, when they're there
+  for(const c of cells(t.slice(m.index,marks[i+1]?.index))){if(!Object.keys(c).some(k=>e(c[k]))){const f=x=>Object.keys(c).find(k=>k>1&&x.test(c[k].join(' '))),a=f(/societ/i),b=f(/\b9\b|nine/i);if(a||b)K=[f(/^(?!.*societ).*(?:\b18\b|green\s+fee)/i)||2,a,b];continue}const r={d:c[1]?.[0],g:e(c[K[0]]),s:e(c[K[1]]),n:e(c[K[2]])};if(!r.d||!r.g)continue;if(rows.some(x=>x.d===r.d))break;rows.push(r)}
   if(rows.length>1&&y>=thisYear())out[y]??={y,rows}});
  const a=Object.values(out).sort((a,b)=>a.y-b.y),n=today().slice(5)>='12-26'&&a.find(x=>x.y>thisYear())||a[0];return n?[n]:null}
-const members=raw=>{const t=decode(raw).replace(/<[^>]*>/g,' '),r=cells(decode(raw)).filter(c=>c[1]&&c[2]&&c[2].join().includes('€')).map(c=>[c[1].join(' '),c[2].flatMap(x=>x.split(' | ')).flatMap(x=>{const o=/^O(\d\d) Ma[lk]e (€\d+)\/Female (€\d+)$/.exec(x);return o?[`Over ${o[1]} men ${o[2]}`,`Over ${o[1]} ladies ${o[3]}`]:[x]})]);if(r.length<4)return null;r.y=+/until\s+(?:the\s+)?end\s+of\s+(20\d\d)/i.exec(t)?.[1]||0;r.levy=/incl\w*\.?\s+golf\s+ireland\s+levy/i.test(t);r.nw=EUR.exec(r.find(x=>/^new member/i.test(x[0]))?.[1].join(' '))?.[0]||'';return r};
+const members=raw=>{let h=decode(raw);const k=[...h.matchAll(/until\s+(?:the\s+)?end\s+of\s+(20\d\d)/gi)].map(m=>({y:+m[1],i:m.index})),ys=[...new Set(k.map(x=>x.y))].sort(); // two years on the page: one only, as with the green fees
+ if(ys.length>1){const y=ys.find(y=>y===thisYear()+(today().slice(5)>='12-26'))||ys.find(y=>y>=thisYear())||ys[ys.length-1],a=k.findIndex(x=>x.y===y);h=h.slice(k[a].i,k.slice(a).find(x=>x.y!==y)?.i)}
+ const t=h.replace(/<[^>]*>/g,' '),r=cells(h).filter(c=>c[1]&&c[2]&&c[2].join().includes('€')).map(c=>[c[1].join(' '),c[2].flatMap(x=>x.split(' | ')).flatMap(x=>{const o=/^O(\d\d) Ma[lk]e (€\d+)\/Female (€\d+)$/.exec(x);return o?[`Over ${o[1]} men ${o[2]}`,`Over ${o[1]} ladies ${o[3]}`]:[x]})]);if(r.length<4)return null;r.y=+/until\s+(?:the\s+)?end\s+of\s+(20\d\d)/i.exec(t)?.[1]||0;r.levy=/incl\w*\.?\s+golf\s+ireland\s+levy/i.test(t);r.nw=EUR.exec(r.find(x=>/^new member/i.test(x[0]))?.[1].join(' '))?.[0]||'';return r};
 const MON='jan feb mar apr may jun jul aug sep oct nov dec'.split(' '),iso=(y,m,d)=>new Date(Date.UTC(y,m,d,12)).toISOString().slice(0,10);
-const DAYRE=/^((?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*\.?\s+\d{1,2}(?:st|nd|rd|th)?\s*[,–&-]*\s*(?:&\s*)?)+)([\s\S]*)$/i;
+const DAYRE=/^((?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*\.?\s+\d{1,2}(?:st|nd|rd|th)?\s*[,–&-]*\s*(?:&\s*|(?:to|and|\/)\s*(?=(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)))?)+)([\s\S]*)$/i;
 const MN='(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)',ORD='(\\d{1,2})(?:st|nd|rd|th)',mon=s=>MON.indexOf(s.slice(0,3).toLowerCase());
 const HEADRE=new RegExp('^'+MN+'\\b\\.?,?\\s*(20\\d\\d)?(.*)$','i'),SPANRE=new RegExp('^((?:[a-z]{3,9}\\.?\\s+)?'+ORD+'\\s+'+MN+'\\b\\.?\\s*[–-]\\s*(?:[a-z]{3,9}\\.?\\s+)?'+ORD+'\\s+'+MN+'\\b\\.?)([\\s\\S]*)$','i'),INRE=new RegExp('\\b'+MN+'\\s+'+ORD+'\\b|\\b'+ORD+'\\s+(?:of\\s+)?'+MN+'\\b','i');
 function fixtures(raw){
  const t=decode(raw),out=[];
  t.split(/\[tab /).slice(1).forEach(part=>{
-  const name=/title=[”″"“](.*?)[”″"“]/.exec(part)?.[1]||'',body=new DOMParser().parseFromString(part.slice(part.indexOf(']')+1).replace(/\[\/?(?:vc_|tab|nectar_)[^\]]*\]/gi,''),'text/html').body,ev=[];let y=0,m=-1;
+  const name=/title=[”″"“](.*?)[”″"“]/.exec(part)?.[1]||'',body=new DOMParser().parseFromString(part.slice(part.indexOf(']')+1).replace(/\[\/?(?:vc_|tab|nectar_)[^\]]*\]/gi,'').replace(/(\b(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*\.?\s+\d{1,2}(?:st|nd|rd|th)?[\s,–&-]*)<br\s*\/?>/gi,'$1 ').replace(/<br\s*\/?>\s*(?=(?:<[^>]*>)*(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*\.?\s+\d)/gi,'</p><p>').replace(/<br\s*\/?>/gi,' '),'text/html').body,ev=[];let y=0,m=-1;
   const at=(mo,d)=>iso(mo<m-6?y+1:y,mo,d); // a month early in the year, in a list for the end of one, is next year's
   for(const el of body.querySelectorAll('h1,h2,h3,h4,h5,p')){const s=el.textContent.replace(/\s+/g,' ').trim(),big=/^H/.test(el.tagName),h=HEADRE.exec(s);let g;if(!s)continue;
    if(h&&(big||h[2]&&!h[3].trim())){const n=mon(h[1]);y=h[2]?+h[2]:y&&n<m?y+1:y;m=n;continue}
@@ -357,7 +360,7 @@ const read=id=>{const p=D.pages[id];try{return p?READ[id](p.h):null}catch{return
 /* the notes are titled only with a date, so the headline is the first bold line inside */
 const DULL=/^(west waterford golf club\W+(?:club )?news.*|this week.?s events:?|mixed|gents|ladies|golf:?|visitors welcome|driving range|men.?s|results:?)$/i;
 const KEEP=new Set('P BR STRONG B EM I H2 H3 H4 H5 UL OL LI BLOCKQUOTE TABLE THEAD TBODY TR TH TD FIGURE FIGCAPTION IMG A SUP'.split(' ')),DROP=new Set('SCRIPT STYLE IFRAME OBJECT EMBED FORM INPUT BUTTON SELECT TEXTAREA SVG MATH NOSCRIPT TEMPLATE VIDEO AUDIO CANVAS LINK META TITLE'.split(' '));
-const hid=x=>x.hasAttribute('hidden')||/display\s*:\s*none|visibility\s*:\s*hidden|(?:left|top|right|text-indent|margin[a-z-]*)\s*:\s*-\d{3,}|(?:font-size|opacity|(?:max-)?height|width)\s*:\s*0(?:px|em|%)?\s*(?:;|!|$)/i.test(x.getAttribute('style')||''); // words hidden on the club website stay hidden here (a trick used by spam)
+const hid=x=>x.hasAttribute('hidden')||/display\s*:\s*none|visibility\s*:\s*hidden|(?:^|[;\s])(?:left|top|right|text-indent|margin[a-z-]*)\s*:\s*-\d{3,}|(?:^|[;\s])(?:font-size|opacity|line-height|(?:max-)?(?:height|width))\s*:\s*0(?:px|em|%)?\s*(?:;|!|$)/i.test(x.getAttribute('style')||''); // words hidden on the club website stay hidden here (a trick used by spam)
 function clean(html){ // only words, lists, tables, links and the club's own photos
  const out=document.createElement('div');
  const walk=(a,b)=>{for(const x of a.childNodes){
@@ -378,11 +381,11 @@ const small=u=>u.replace(/(\/photos\/notes\/[^/]+)\.webp$/,'$1-s.webp'); // the 
 const goodPost=p=>Number.isInteger(p?.id)&&p.id>0&&isDate(p.date)&&typeof p.content?.rendered==='string'&&typeof p.title?.rendered==='string';
 function readNotes(){
  notes=D.posts.map(p=>{try{if(!goodPost(p))return null;const b=clean(p.content.rendered),title=plain(p.title.rendered),m=/(\d{1,2})(?:st|nd|rd|th)?[\s.\-]*([A-Za-z]{3,9})[\s.\-]*(20\d\d)/.exec(title),mi=m?MON.indexOf(m[2].slice(0,3).toLowerCase()):-1;
-  const pd=p.date.slice(0,10),td=mi>=0?iso(+m[3],mi,+m[1]):pd,date=Math.abs(Date.parse(td)-Date.parse(pd))>20*864e5?pd:td,hs=[...b.querySelectorAll('h2')].map(h=>h.textContent.trim().replace(/[:.]$/,'')).filter(h=>!DULL.test(h));
+  const pd=p.date.slice(0,10),td=mi>=0?iso(+m[3],mi,+m[1]):pd,date=Date.parse(td)-Date.parse(pd)>3*864e5||Date.parse(pd)-Date.parse(td)>20*864e5?pd:td,hs=[...b.querySelectorAll('h2')].map(h=>h.textContent.trim().replace(/[:.]$/,'')).filter(h=>!DULL.test(h));
   const im=[...b.querySelectorAll('img')],imgs=im.filter(i=>!i.dataset.nd).map(i=>i.src),days=im.filter(i=>!i.dataset.nd).map(i=>({u:i.src,r:i.width&&i.height?i.width/i.height:1}));
-  return{id:p.id,date,link:String(p.link).startsWith(SITE)?p.link:SITE,head:hs[0]||(b.textContent.trim().slice(0,90)+'…'),also:[...new Set(hs.slice(1))],imgs,days}}catch{return null}}).filter(Boolean)}
+  return{id:p.id,date,link:String(p.link).startsWith(SITE)?p.link:SITE,head:(mi<0&&!/^\W*$|\bnotes?\W*$/i.test(title)&&!DULL.test(title)&&title)||hs[0]||cut(b.textContent.replace(/\s+/g,' ').trim())||'Club notes',also:[...new Set(hs.slice(1))],imgs,days}}catch{return null}}).filter(Boolean)}
 const API=SITE+'wp-json/wp/v2/';
-async function get(u){const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw r.status;return await r.json()}finally{clearTimeout(t)}}
+async function get(u,ms=25e3){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw r.status;return await r.json()}finally{clearTimeout(t)}}
 let last=0,busy=false,off={},miss={}; // off: the last try didn't get through; miss: pages that came back missing or not readable
 async function refresh(){
  if(busy||window.PREVIEW||Date.now()-last<6e5)return;busy=true;const was=JSON.stringify([off,miss]);let changed=false;
@@ -397,34 +400,42 @@ async function refresh(){
  if(changed)readNotes();
  if(changed||was!==JSON.stringify([off,miss]))redraw()}
 /* is the course open today? only ever today's answer: the club website's if it has one, or else the hidden page's */
-let C={},cAt=0,cBusy=null,cOff={}; // C: web (the website's page, as text lines, and when it was changed) and app (Firebase's record), saved, so it shows with no signal too; cOff: the last read of each didn't get through
+let C={},cAt=0,cBusy=null,cOff={},cPut=0,cSeen=''; // C: web (the website's page, as text lines, and when it was changed) and app (Firebase's record), saved, so it shows with no signal too; cOff: the last read of each didn't get through
 const clock=d=>{const p={};for(const x of new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Dublin',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d))p[x.type]=x.value;const h=+p.hour%24;return`${h%12||12}:${p.minute}${h<12?'am':'pm'}`};
-const lines=h=>{const b=new DOMParser().parseFromString(decode(h).replace(/\[\/?[a-z_]+[^\]]*\]/gi,'\n').replace(/<(?:br|\/p|\/div|\/li|\/h\d|\/tr|\/td)\b[^>]*>/gi,'$&\n'),'text/html').body;for(const x of b.querySelectorAll('script,style'))x.remove();return b.textContent.split('\n').map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean).slice(0,40)};
+const lines=h=>{const b=new DOMParser().parseFromString(decode(h).replace(/\[(vc_\w+)\b[^\]]*disable_element=\W?yes[\s\S]*?\[\/\1\]/gi,'\n').replace(/\[\/?[a-z_]+[^\]]*\]/gi,'\n').replace(/<(?:br|\/p|\/div|\/li|\/h\d|\/tr|\/td)\b[^>]*>/gi,'$&\n'),'text/html').body;for(const x of b.querySelectorAll('*'))if(/^(SCRIPT|STYLE|S|STRIKE|DEL)$/.test(x.nodeName)||hid(x)||/line-through/i.test(x.getAttribute('style')||''))x.remove();return b.textContent.split('\n').map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean).slice(0,40)};
 const CDATE=new RegExp('^\\W*(?:(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*\\W+)?(?:(\\d{1,2})(?:st|nd|rd|th)?\\s*(?:of\\s+)?'+MN+'\\b\\.?|'+MN+'\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b|(\\d{1,2})[/.-](\\d{1,2})(?=[/.-]20\\d\\d))[\\s,/.-]*(20\\d\\d)?\\s*[:,.–-]*\\s*(.*)$','i');
 const cut=s=>s.length>80?s.slice(0,79).replace(/\s+\S*$/,'')+'…':s;
-function webCourse(L){ // the page reads: the date, Open or Closed, then a note if there is one. Anything else counts as no answer
- const t=today(),at=L.map(x=>{const g=CDATE.exec(x);if(!g)return null;const m=g[2]||g[3]?mon(g[2]||g[3]):+g[6]-1;return{d:iso(+(g[7]||t.slice(0,4)),m,+(g[1]||g[4]||g[5])),r:g[8]}}),i=at.findIndex(x=>x?.d===t);if(i<0)return null;
- let j=i+1;while(j<L.length&&!(at[j]&&!at[j].r))j++; // a line with only a date on it starts another day
- const [a,...n]=[at[i].r,...L.slice(i+1,j)].filter(Boolean),g=/^(?:(?:the\s+)?course(?:\s+status)?(?:\s+is)?(?:\s+now)?\s*[:–-]?\s*)?(open|closed)\b(?!\s*(?:\?|or\b|\/))\s*(.*)$/i.exec(a||'');
- if(!g||/closed/i.test(g[1])&&/^(?:to|for)\b/i.test(g[2]))return null;
- const note=[g[2].replace(/^[\s.,:;–-]+/,''),...n].filter(Boolean).join('. ').replace(/([.!?])\. /g,'$1 ');return{open:/open/i.test(g[1]),note:cut(note&&note[0].toUpperCase()+note.slice(1))}}
-function course(){ // {on: is there anywhere to read it from; s: today's answer, or none}
- const w=C.web,a=C.app,on=!!(LIVE.db||w);let s=null;
- try{const x=w&&webCourse(w.l);if(x)s={...x,src:'web',at:isDate(w.m)&&w.m.slice(0,10)===today()?w.m.slice(11,16).replace(/^(\d\d)(:\d\d)$/,(m,h,n)=>`${+h%12||12}${n}${+h<12?'am':'pm'}`):'',off:!!cOff.web}}catch{}
- if(!s&&LIVE.db&&a&&/^(open|shut)$/.test(a.s)&&typeof a.n==='string'&&a.t>0&&ymd(new Date(a.t))===today())s={open:a.s==='open',note:cut(a.n),src:'app',at:clock(new Date(a.t)),off:!!cOff.app};
- return{on,s}}
+const CTIME=/^(?:updated\s*)?(?:at\s*)?\d{1,2}(?:[:.]\d\d)?\s*(?:am|pm|a\.m\.?|p\.m\.?)\W*/i,CNOW=/^(?:(?:(?:the\s+)?course(?:\s+status)?|status)(?:\s+is)?(?:\s+now)?\s*[:–-]?\s*)?(open|closed)\b\s*(.*)$/i;
+function webCourse(L){ // the page reads: the date, Open or Closed, then a note if there is one. {odd}: there's something for today, but it isn't plain
+ const t=today(),at=L.map(x=>{const g=CDATE.exec(x);if(!g)return null;const m=g[2]||g[3]?mon(g[2]||g[3]):+g[6]-1;return{d:iso(+(g[7]||t.slice(0,4)),m,+(g[1]||g[4]||g[5])),r:g[8]}}),own=x=>x&&(!x.r||/\b(?:open|closed)\b/i.test(x.r)); // another day (or time) starts at a line with only a date, or a date with its own answer
+ let b=[],i=-1;while(!b.length){i=at.findIndex((x,k)=>k>i&&x?.d===t);if(i<0)return null;let j=i+1;while(j<L.length&&!own(at[j]))j++;b=[at[i].r,...L.slice(i+1,j)].filter(Boolean);if(b[0])b[0]=b[0].replace(CTIME,'');b=b.filter(Boolean)}
+ const g=CNOW.exec(b[0]),odd={odd:true};if(!g)return odd;const n=b.slice(1),open=/open/i.test(g[1]),more=g[2]||n[0]||'',same=new RegExp('\\b'+g[1]+'\\b','i');
+ if(/^\W*(?:(?:no|yes)\W*$|(?:open|closed|tomorrow|later|again|if|next)\b|on\b(?!\s+(?:temp|winter|all|the(?!\s+\d))))/i.test(g[2])||/^\W*(?:no|yes|open|closed)\W*$/i.test(more)||at.some((x,k)=>{const r=k!==i&&x?.d===t?x.r||L[k+1]||'':'';return/\b(?:open|closed)\b/i.test(r)&&!same.test(r)}))return odd; // "Open: no", "Closed tomorrow", or two answers for today
+ if(open){ // only when the words plainly say so. A mention of closed, waterlogged and so on must be about a part of the course, or the clubhouse
+  if(!/^(?:$|[.,;:(!–—-]|(?:&|(?:and|today|now|with|but|until|till|all|as|for|to|on|temporary|front|back|no|normal|fully|\d+)\b))/i.test(g[2])||/^\W*(?:(?:from|after|at|when|once)\b|not\s+(?:open|until|till|before|yet)\b)/i.test(more)||/\b(?:tomorrow|from|if|once|when)\b/i.test(g[2].split(/[.,;(–—-]/)[0]))return odd;
+  const bad=/\b(?:closed|closing|shut|not\s+open|unplayable|waterlogged|flooded|frozen|cancelled|suspended|abandoned|no\s+(?:play|golf))\b/i,part=/\b(?:nine|\d+\s*(?:st|nd|rd|th)|holes?|range|restaurant|bar|kitchen|shop|clubhouse|practice|putting|nets?|bunkers?|buggy|buggies|trackman|albatross|car\s*park|tees?|paths?)\b/i;
+  if([g[2],...n].some(x=>/\bcourse\b/i.test(x)&&bad.test(x)||x.split(/[.,;:!–—]|\s-\s|\band\b|\bbut\b/i).some(y=>bad.test(y)&&!part.test(y))))return odd}
+ if(!open&&/^(?:to\b|for\s+(?:visitors|non|societ|bugg))/i.test(g[2]))return odd; // closed to some isn't closed
+ const note=[g[2].replace(/^[\s.,:;!–-]+/,''),...n].filter(Boolean).join('. ').replace(/([.!?])\. /g,'$1 ');return{open,note:cut(note&&note[0].toUpperCase()+note.slice(1))}}
+function course(){ // {on: is there anywhere to read it from; s: today's answer, or none; odd: the website has something for today the app can't read: then an Open from the hidden page isn't shown}
+ const w=C.web,a=C.app,on=!!(LIVE.db||w);let s=null,odd=false;
+ try{const x=w&&webCourse(w.l);if(x?.odd)odd=true;else if(x)s={...x,src:'web',at:isDate(w.m)&&w.m.slice(0,10)===today()?w.m.slice(11,16).replace(/^(\d\d)(:\d\d)$/,(m,h,n)=>`${+h%12||12}${n}${+h<12?'am':'pm'}`):'',off:!!cOff.web}}catch{}
+ try{if(!s&&LIVE.db&&a&&/^(open|shut)$/.test(a.s)&&typeof a.n==='string'&&a.t>0&&ymd(new Date(a.t))===today()&&!(odd&&a.s==='open'))s={open:a.s==='open',note:cut(a.n),src:'app',at:clock(new Date(a.t)),off:!!cOff.app,noweb:a.s==='open'&&!!cOff.web}}catch{}
+ return{on,s,odd}}
+const cNow=()=>JSON.stringify(course()),cDraw=()=>{const k=route()[0];if(cur!==null&&(k==='status'||k==='home'&&cSeen!==cNow()))redraw()}; // cSeen: what Home was last drawn with
 function readCourse(wait=6e4){
  if(cBusy)return cBusy;if(window.PREVIEW||Date.now()-cAt<wait)return Promise.resolve();
- const was=JSON.stringify([course(),cOff]);
- const web=get(API+'pages?slug='+CPAGE+'&_fields=id,modified,content').then(a=>{if(!Array.isArray(a))throw 0;const h=a[0]?.content?.rendered;C.web=typeof h==='string'?{l:lines(h),m:a[0].modified}:null});
- const app=LIVE.db?get(LIVE.db+'/course.json').then(r=>{C.app=r&&typeof r==='object'?{s:r.s,n:r.n,t:r.t}:null}):Promise.resolve();
- return cBusy=Promise.allSettled([web,app]).then(r=>{cBusy=null;cOff={web:r[0].status!=='fulfilled',app:r[1].status!=='fulfilled'};if(!cOff.web||LIVE.db&&!cOff.app)cAt=Date.now();store.set('ww-course',C);if(was!==JSON.stringify([course(),cOff])&&['home','status'].includes(route()[0]))redraw()})}
+ const put=cPut,early=()=>{if(!course().s?.open)cDraw()}; // each part is shown as it comes, but an Open from the hidden page waits for the website's answer
+ const web=get(API+'pages?slug='+CPAGE+'&_fields=id,modified,content',8e3).then(a=>{if(!Array.isArray(a))throw 0;const h=a[0]?.content?.rendered;C.web=typeof h==='string'?{l:lines(h),m:a[0].modified}:null;cOff.web=false;early()});
+ const app=LIVE.db?get(LIVE.db+'/course.json',12e3).then(async r=>{const v=r&&typeof r==='object'?{s:r.s,n:r.n,t:r.t}:null;if(v?.s==='open')await web.catch(()=>{});if(put!==cPut)return;C.app=v;cOff.app=false;early()}):Promise.resolve();
+ return cBusy=Promise.allSettled([web,app]).then(r=>{cBusy=null;cOff={web:r[0].status!=='fulfilled',app:put===cPut&&r[1].status!=='fulfilled'};if(!cOff.web||LIVE.db&&!cOff.app)cAt=Date.now();store.set('ww-course',C);cDraw()})}
 const courseStrip=()=>{const {on,s}=course();if(!on)return'';if(!s)return`<a class="cst na" href="${TEL}"><b>Is The Course Open?</b><span>Call the Pro Shop</span></a>`;
- return`<div class="cst ${s.open?'ok':'no'}"><b><i></i>Course ${s.open?'Open':'Closed'}</b><span>${s.at?'Updated '+s.at:'Today'}</span>${s.note?`<em>${esc(s.note)}</em>`:''}${s.off?'<em>No signal just now, so this may have changed</em>':''}</div>`};
+ return`<div class="cst ${s.open?'ok':'no'}"><b><i></i>Course ${s.open?'Open':'Closed'}</b><span>${s.at?'Updated '+s.at:'Today'}</span>${s.note?`<em>${esc(s.note)}</em>`:''}${s.off?'<em>No signal just now, so this may have changed</em>':s.noweb?'<em>The club website couldn’t be checked just now</em>':''}</div>`};
 
 /* the hidden page: the club's sign-in and the two buttons */
 const AKEY='ww-auth',ST={pick:'',note:'',msg:'',busy:false,done:false,edit:false,key:''};
-const auth=()=>store.get(AKEY),setAuth=a=>{try{a?localStorage.setItem(AKEY,JSON.stringify(a)):localStorage.removeItem(AKEY)}catch{}};
+let aMem=null; // the login, if the phone has no room to save it
+const auth=()=>store.get(AKEY)||aMem,setAuth=a=>{aMem=null;try{a?localStorage.setItem(AKEY,JSON.stringify(a)):localStorage.removeItem(AKEY)}catch{aMem=a}};
 async function post(u,o){const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);try{const r=await fetch(u,{...o,signal:c.signal});return[r,await r.json().catch(()=>({}))]}catch{throw Error('Couldn’t get through. Check your signal and try again.')}finally{clearTimeout(t)}}
 async function signIn(email,password){
  const [r,d]=await post('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+LIVE.key,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email,password,returnSecureToken:true})}),m=d?.error?.message||'';
@@ -439,27 +450,29 @@ async function putCourse(v){ // v: {s,n}, or null to take it down
  const send=async f=>post(LIVE.db+'/course.json?auth='+await token(f),v?{method:'PUT',body:JSON.stringify({...v,t:{'.sv':'timestamp'}})}:{method:'DELETE'});
  let [r,d]=await send();if(r.status===401)[r,d]=await send(true);
  if(!r.ok)throw Error(r.status===401||r.status===403?'This login isn’t allowed to change it.':'Couldn’t put it in just now. Try again in a minute.');
- C.app=v?{...v,t:typeof d?.t==='number'?d.t:Date.now()}:null;cOff.app=false;store.set('ww-course',C)}
+ cPut++;C.app=v?{...v,t:typeof d?.t==='number'?d.t:Date.now()}:null;cOff.app=false;store.set('ww-course',C)}
 const said=s=>`Course ${s.open?'Open':'Closed'}`,longDay=()=>day(today(),{weekday:'long',day:'numeric',month:'long'});
 function drawStatus(force){
- const B=$('stp');if(!B||ST.busy&&!force)return;const {s}=course(),web=s?.src==='web',inn=!!auth(),framed=self!==top;
- const view=framed?'framed':!LIVE.db?'none':!inn?'in':web?'web':s&&!ST.edit?'done':'pick',key=JSON.stringify([view,today(),view==='in'||view==='pick'?'':s]);if(!force&&key===ST.key&&B.firstChild)return;ST.key=key;
+ const B=$('stp');if(!B||ST.busy&&!force)return;const {s,odd}=course(),web=s?.src==='web',inn=!!auth(),framed=self!==top;
+ const view=framed?'framed':!LIVE.db?'none':!inn?'in':web?'web':s&&!ST.edit?'done':'pick',key=JSON.stringify([view,today(),view==='pick'&&odd,view==='in'||view==='pick'?'':s]);if(!force&&key===ST.key&&B.firstChild)return;ST.key=key;
  const err=ST.msg?`<p class="err" role="alert">${esc(ST.msg)}</p>`:'',card=s?`<div class="stc ${s.open?'ok':'no'}"><b>${said(s)}</b>${s.note?`<span>${esc(s.note)}</span>`:''}${s.at?`<span>Updated ${s.at}</span>`:''}</div>`:'',out=`<button class="lnk" data-st="out">Sign out on this phone</button>`;
- if(view==='pick'&&!ST.edit&&!ST.pick)ST.note='';
+ if(view==='pick'&&!ST.edit&&!ST.pick&&!ST.msg)ST.note='';
  B.innerHTML=view==='framed'?'<h1>Open this in the app</h1><p>This page only works in the app itself.</p>'
  :view==='none'?`<h1>Not connected yet</h1><p>This page is ready, but it still has to be connected before it can change what everyone sees.</p>${s?`<h2>The app shows now</h2>${card}<p>This comes from the club website.</p>`:''}`
  :view==='in'?`<h1>Sign in</h1><p>For club staff. You only do this once on each phone.</p><form id="stin"><label for="stem">Email</label><input id="stem" type="email" autocomplete="username" autocapitalize="off" required><label for="stpw">Password</label><input id="stpw" type="password" autocomplete="current-password" required>${err}<button class="btn">Sign in</button></form>`
  :view==='web'?`<h1>The website has it</h1><p>${longDay()}</p>${card}<p>The club website already says this for today, and it always comes first. To change it, change it there.</p>${err}${out}`
  :view==='done'?`<h1>It’s in the app</h1><p>${longDay()}</p>${card}<p>It clears by itself tonight. If the club website is updated for today, that will show instead.</p>${err}<a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(`West Waterford Golf Club, ${longDay().replace(',','')}: ${said(s)}.${s.note?' '+s.note.replace(/([^.!?…])$/,'$1.'):''}`)}" target="_blank" rel="noopener">Share to WhatsApp</a><div class="two2"><button class="btn line" data-st="edit">Change it</button><button class="btn line" data-st="clear">Take it down</button></div>${out}`
- :`<h1>How is the course today?</h1><p>${longDay()}</p><div class="stb" role="group" aria-label="Open or closed">${[['open','Open','ok'],['shut','Closed','no']].map(([v,w,c])=>`<button class="${c}" data-st="${v}" aria-pressed="${ST.pick===v}"><i></i>${w}</button>`).join('')}</div><label for="stn">Add a note, if you like</label><input id="stn" maxlength="80" autocomplete="off" placeholder="Temporary greens, no buggies" value="${esc(ST.note)}">${err}<button class="btn" data-st="put">Put it in the app</button>${out}`;
- const f=$('stin');if(f)f.onsubmit=e=>{e.preventDefault();run(f.querySelector('.btn'),async()=>{await signIn($('stem').value.trim(),$('stpw').value);await readCourse(0)},'Signing in…',true)};
- const n=$('stn');if(n)n.oninput=()=>ST.note=n.value}
-async function run(b,fn,t,keep){if(ST.busy)return;ST.busy=true;ST.msg='';b.disabled=true;const w=b.textContent;b.textContent=t;$('stp').querySelector('.err')?.remove();let ok=true;
+ :`<h1>How is the course today?</h1><p>${longDay()}</p>${odd?'<p class="err">The club website has something for today that the app can’t read. Until that’s put right there, Closed will show but Open won’t.</p>':''}<div class="stb" role="group" aria-label="Open or closed">${[['open','Open','ok'],['shut','Closed','no']].map(([v,w,c])=>`<button class="${c}" data-st="${v}" aria-pressed="${ST.pick===v}"><i></i>${w}</button>`).join('')}</div><label for="stn">Add a note, if you like</label><input id="stn" maxlength="80" autocomplete="off" placeholder="Temporary greens, no buggies" value="${esc(ST.note)}">${err}<button class="btn" data-st="put">Put it in the app</button>${out}`;
+ const f=$('stin');if(f)f.onsubmit=e=>{e.preventDefault();run(f.querySelector('.btn'),async()=>{await signIn($('stem').value.trim(),$('stpw').value);readCourse(0)},'Signing in…',true)};
+ const n=$('stn');if(n)n.oninput=()=>ST.note=n.value;
+ if(force&&(document.activeElement===document.body||!document.activeElement)){const h=B.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true})}} // so a screen reader says what happened
+async function run(b,fn,t,keep){if(ST.busy)return;ST.busy=true;ST.msg='';b.disabled=true;const w=b.textContent;b.textContent=t;$('stp').querySelector('.err[role]')?.remove();let ok=true;
  try{await fn()}catch(e){ok=false;ST.msg=e.message}ST.busy=false;
+ if(!$('stp')){if(ok)cDraw();else{fwd=true;location.hash='#/status'}return} // gone to another page meanwhile: Home shows the new answer, and a failure comes back to say so
  if(!ok&&keep&&$('stin')){b.disabled=false;b.textContent=w;b.insertAdjacentHTML('beforebegin',`<p class="err" role="alert">${esc(ST.msg)}</p>`);ST.msg='';return} // a wrong password: what was typed stays
- drawStatus(true);ST.msg='';if(ok)scrollTo(0,0)}
+ drawStatus(true);ST.msg='';if(ok){hush();scrollTo(0,0)}}
 function stTap(b){const v=b.dataset.st,a=C.app;if(ST.busy)return;
- if(v==='open'||v==='shut'){ST.pick=v;for(const x of $('stp').querySelectorAll('.stb button'))x.setAttribute('aria-pressed',x.dataset.st===v);$('stp').querySelector('.err')?.remove();return}
+ if(v==='open'||v==='shut'){ST.pick=v;for(const x of $('stp').querySelectorAll('.stb button'))x.setAttribute('aria-pressed',x.dataset.st===v);$('stp').querySelector('.err[role]')?.remove();return}
  if(v==='edit'){ST.edit=true;ST.pick=a.s;ST.note=a.n;return drawStatus(true)}
  if(v==='out'){setAuth(null);Object.assign(ST,{pick:'',note:'',edit:false});return drawStatus(true)}
  if(v==='clear')return run(b,async()=>{await putCourse(null);Object.assign(ST,{pick:'',note:'',edit:false})},'Taking it down…');
@@ -469,7 +482,8 @@ let taps=0,tapAt=0; // ten taps on the photo at the top of Home (or the swan at 
 
 /* show what's new, or a new day, keeping the reader's place: once a photo or the booking box is closed */
 let shown='',stale=false;
-function redraw(){if($('lb').open||$('book').open){stale=true;return}stale=false;if(route()[0]==='status'&&$('stp')){shown=today();return drawStatus()}draw(true)}
+function redraw(){if($('lb').open||$('book').open){stale=true;return}if(route()[0]==='story'&&$('txt')&&!notes.some(n=>String(n.id)===route()[1])){shown=today();return} // the notes being read have just dropped off the list: leave them open
+ stale=false;if(route()[0]==='status'&&$('stp')){shown=today();return drawStatus()}draw(true)}
 
 /* ---------- pieces ---------- */
 let sets=[];
@@ -497,7 +511,7 @@ const social=()=>`<div class="list">${[['https://www.facebook.com/wwgolfclub/','
 const PAGES={
 home:{tab:'home',html(){
  const f=read(8120)?.[0],wk=f?.rows.find(r=>/^mon.*fri/i.test(r.d)),we=f?.rows.find(r=>/^sat.*sun/i.test(r.d)),nx=f?.y>thisYear()?' in '+f.y:'',mb=read(7954),strip=['approach','reeds','redtree','range-bays','brickey','12th','bunker','clubhouse-top'],s=addSet(strip.map(n=>P[n]));
- const cs=course();return`<section class="front${cs.on?' st':''}${cs.s?.note||cs.s?.off?' nt':''}"><div class="lock"><img class="bg" src="${P.aerial.b}" alt="" fetchpriority="high"><img class="sw" src="${window.PREVIEW?window.PREVIEW.swan:'icons/swan-white.png'}" alt="" width="76" height="104"><h1>West Waterford<br>Golf Club</h1><p>EST. 1993</p></div>${courseStrip()}
+ const cs=course();return`<section class="front${cs.on?' st':''}${cs.s?.note||cs.s?.off||cs.s?.noweb?' nt':''}"><div class="lock"><img class="bg" src="${P.aerial.b}" alt="" fetchpriority="high"><img class="sw" src="${window.PREVIEW?window.PREVIEW.swan:'icons/swan-white.png'}" alt="" width="76" height="104"><h1>West Waterford<br>Golf Club</h1><p>EST. 1993</p></div>${courseStrip()}
 <div class="acts">${bookb('gold')}<a class="btn line" href="${LOGIN}" target="_blank" rel="noopener">Members’ login</a></div></section>
 <section class="today"><h2>${day(today(),{weekday:'long',day:'numeric',month:'long'})}</h2><div class="tl">
 <a href="#/range"><span>Trackman Driving Range</span><b>Open Until 9pm</b></a><a href="#/food"><span>The Albatross Restaurant</span><b>${esc(caps(food()))}</b></a><a class="two" href="#/proshop"><span>Pro Shop And Lessons</span><b>Book A Lesson</b><small>Colin O’Gorman, PGA Professional</small></a>
@@ -519,7 +533,7 @@ ${notes[0]?`<section class="sec"><div class="shead"><h2>Club notes</h2><a href="
 
 photos:{tab:'photos',title:'Photos',html(){
  const days=notes.flatMap(n=>n.days.map(x=>({s:small(x.u),b:x.u,r:x.r,c:'Club notes, '+day(n.date),story:n.id}))),g=PAGES.photos.g||'all';
- const have=GROUPS.filter(([k])=>k!=='days'||days.length);
+ const have=GROUPS.filter(([k])=>k!=='days'||days.length);after=()=>{const c=$('main').querySelector('.chips'),b=c.querySelector('[aria-pressed=true]');if(b&&b.offsetLeft+b.offsetWidth>c.clientWidth)c.scrollLeft=b.offsetLeft-(c.clientWidth-b.offsetWidth)/2};
  return`<div class="chips" role="group" aria-label="Choose photos">${[['all','All'],...have].map(([k,t])=>`<button data-g="${k}" aria-pressed="${k===g}">${t}</button>`).join('')}</div><div class="pics">${have.filter(([k])=>g==='all'||g===k).map(([k,t])=>{
   const a=k==='days'?days:PH.filter(x=>x[1]===k).map(x=>P[x[0]]),s=addSet(a);
   return`<section>${g==='all'?`<h2>${t}</h2>`:''}<div class="just">${a.map((p,i)=>p.n?pic(p.n,s).replace('class="ph"',i%5===0&&p.r>1.1?'class="ph big"':'class="ph"'):`<button class="ph${i%5===0&&p.r>1.1?' big':''}" data-ph="${s}:${i}" style="--r:${p.r.toFixed(3)}" aria-label="${esc(p.c)}, enlarge"><img src="${esc(p.s)}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div></section>`}).join('')}</div><div style="height:24px"></div>`}},
@@ -532,8 +546,8 @@ story:{tab:'news',title:'Club notes',html(id){
  const p=D.posts.find(x=>String(x.id)===id),n=notes.find(x=>String(x.id)===id);
  if(!ready&&!n)return'<div class="pg"><p>Opening the notes…</p></div>';
  if(!p||!n)return`<div class="pg"><h1>These notes aren’t on this phone</h1><p>${ext(SITE+'club-news/','Read the notes on the club website')}</p></div>`;
- after=()=>{const T=$('txt'),b=clean(p.content.rendered);T.append(...b.childNodes);const h0=T.querySelector('h2');if(h0&&h0.textContent.trim().replace(/[:.]$/,'')===n.head&&h0===T.firstElementChild)h0.remove();const hs=[...T.querySelectorAll('h2')].filter(h=>!DULL.test(h.textContent.trim()));
-  if(hs.length>2){const c=$('toc');c.hidden=false;hs.forEach(h=>{const k=document.createElement('button');h.tabIndex=-1;k.textContent=h.textContent;k.onclick=()=>{h.focus({preventScroll:true});h.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};c.append(k)})}
+ after=()=>{const T=$('txt'),b=clean(p.content.rendered);T.append(...b.childNodes);const nm=h=>h.textContent.trim().replace(/[:.]$/,''),h0=[...T.children].find(h=>h.nodeName!=='H2'||!DULL.test(nm(h)));if(h0?.nodeName==='H2'&&nm(h0)===n.head)h0.remove();const hs=[...T.querySelectorAll('h2')].filter(h=>!DULL.test(h.textContent.trim()));
+  if(hs.length>2){const c=$('toc');c.hidden=false;hs.forEach(h=>{const k=document.createElement('button');h.tabIndex=-1;k.textContent=h.textContent;k.onclick=()=>{h.focus({preventScroll:true});h.scrollIntoView({behavior:calm()})};c.append(k)})}
   const im=[...T.querySelectorAll('img')],s=addSet(im.map(i=>({s:i.src,b:i.src,c:'Club notes, '+day(n.date)})));im.forEach((i,k)=>{const a=i.closest('a');if(a&&!a.textContent.trim())a.replaceWith(...a.childNodes);const q=document.createElement('button');q.className='ph';q.dataset.ph=s+':'+k;q.setAttribute('aria-label',(i.alt||'Photo')+', enlarge');i.replaceWith(q);q.append(i)})};
  return`<article class="story"><span class="when">${day(n.date)}</span><h1>${esc(n.head)}</h1><nav class="toc" id="toc" aria-label="In these notes" hidden></nav><div class="txt" id="txt"></div>
 <div class="acts2"><button class="btn line" data-share="${n.id}">${ic('share')}Share these notes</button><a class="btn line" href="${esc(n.link)}" target="_blank" rel="noopener">Read on the club website</a></div></article>`}},
@@ -544,7 +558,7 @@ more:{tab:'more',title:'Everything at the club',html(){
 <section><h2>Visit</h2><div class="list">${L('societies','Societies and corporate')}${L('food','Bar and restaurant',esc(food()))}${L('photos','Photos')}${L('contact','Contact and directions')}</div></section>
 <section><h2>Members</h2><div class="list">${L('membership','Become a member')}${ext(LOGIN,'Members’ login<span>BRS Golf</span>')}${L('fixtures','Fixtures')}${L('members','Member spotlights')}${L('news','Club notes')}</div></section>
 <section><h2>Follow the club</h2>${social()}</section>
-${matchMedia('(display-mode:standalone)').matches||navigator.standalone?'':`<section class="box" id="inst"><h3>Keep the app on your phone</h3>${installEv?`<button class="btn" data-install>Add to home screen</button>`:/iPhone|iPad/.test(navigator.userAgent)?'<p>In Safari, tap the Share button, then “Add to Home Screen”.</p>':'<p>Open your browser’s menu and choose “Add to Home screen” or “Install app”.</p>'}</section>`}
+${matchMedia('(display-mode:standalone)').matches||navigator.standalone?'':`<section class="box" id="inst"><h3>Keep the app on your phone</h3>${installEv?`<button class="btn" data-install>Add to home screen</button>`:/iPhone|iPad/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1?'<p>In Safari, tap the Share button, then “Add to Home Screen”.</p>':'<p>Open your browser’s menu and choose “Add to Home screen” or “Install app”.</p>'}</section>`}
 <p class="note">© ${today().slice(0,4)} West Waterford Golf Club. ${ext(SITE+'privacy-policy/','Privacy policy')}</p></div>`}},
 
 membership:{title:'Membership',html(){const r=read(7954);
@@ -599,13 +613,13 @@ members:{title:'Members’ area',html(){
 
 fixtures:{tab:'fixtures',title:'Fixtures',html(){
  const f=read(49823)||[],t=today(),i=Math.min(PAGES.fixtures.i??Math.max(0,f.findIndex(x=>x.ev.some(e=>e.to>=t))),Math.max(0,f.length-1)),ev=f[i]?.ev||[],up=ev.filter(e=>e.to>=t),old=PAGES.fixtures.old,show=old?ev:up,yr=(up[0]||ev[ev.length-1])?.from.slice(0,4);let mk='';
- return`<div class="pg">${events('fx').map(e=>`<section class="ev"><div class="evh"><h2>${e.t}</h2><button class="ph" data-ph="${addSet([{s:e.img,b:e.img,c:e.t}])}:0" style="aspect-ratio:${e.w}/${e.h}" aria-label="Poster for the ${esc(e.t)}, enlarge"><img src="${e.img}" alt="" width="${e.w}" height="${e.h}"></button></div><div class="fx">${e.days.filter(x=>x.to>=t).map(x=>`<div><b>${x.w}</b><strong>${x.t}</strong>${x.n?`<span>${x.n}</span>`:''}</div>`).join('')}</div><p>${e.d}</p><div class="acts2">${bookb().replace('Book a tee time','Book on BRS')}${call('Call the Pro Shop')}</div></section>`).join('')}${onNow().length?`<section><h2>On now</h2><div class="fx">${onNow().map(x=>`<div><b>${x.until}</b>${x.t}. ${x.d}.</div>`).join('')}</div>${bookb()}</section>`:''}
+ return`<div class="pg">${events('fx').map(e=>`<section class="ev"><div class="evh"><h2>${e.t}</h2><button class="ph" data-ph="${addSet([{s:e.img,b:e.img,c:e.t}])}:0" style="aspect-ratio:${e.w}/${e.h}" aria-label="Poster for the ${esc(e.t)}, enlarge"><img src="${e.img}" alt="" width="${e.w}" height="${e.h}"></button></div><div class="fx">${e.days.filter(x=>x.to>=t).map(x=>`<div><b>${x.w}</b><strong>${x.t}</strong>${x.n?`<span>${x.n}</span>`:''}</div>`).join('')}</div><p>${e.d}</p><div class="acts2">${bookb().replace('Book a tee time','Book on BRS')}${call('Call the Pro Shop')}</div></section>`).join('')}${onNow().length?`<section><h2>On now</h2><div class="fx">${onNow().map(x=>`<div><b>${x.until}</b>${x.t}. ${x.d}.</div>`).join('')}</div>${bookb()}</section>`:events('fx').length?'':`<section>${bookb()}</section>`}
 ${f.length?`<section><h2>${up.length||old?'Competitions '+yr:'Next season'}</h2><div class="seg" role="group" aria-label="Choose a list">${f.map((x,k)=>`<button data-fx="${k}" aria-pressed="${k===i}">${esc(x.name)}</button>`).join('')}</div>
 ${!up.length?`<p>The ${yr} list has finished. The next one shows here once the club puts it on its website. ${ext(SITE+WEB[49823],'Check the club website')}</p>`:''}
 ${show.map(e=>(e.mk!==mk?`<h3 style="margin-top:12px">${mk=e.mk}</h3>`:'')+`<div class="fx"><div><b>${esc(e.w)}</b>${esc(e.t)}</div></div>`).join('')}
 ${ev.length>up.length?`<button class="btn line" data-old>${old?'Hide past dates':up.length?'Show past dates':`Show the ${yr} list`}</button>`:''}<p class="note">Dates can change.${since(49823)}</p></section>`:`<p>${ext(SITE+WEB[49823],'See the fixtures on the club website')}</p>`}</div>`}},
 
-status:{title:'Course status',html(){after=()=>{ST.edit=false;drawStatus(true);readCourse(2e3)};return'<div class="pg"><section id="stp"></section></div>'}},
+status:{title:'Course status',html(){after=()=>{if(!ST.msg&&!ST.busy)Object.assign(ST,{edit:false,pick:'',note:''});drawStatus(true);ST.msg='';readCourse(2e3)};return'<div class="pg"><section id="stp"></section></div>'}},
 
 contact:{title:'Contact and directions',html(){
  return`${gal('clubhouse-top','clubhouse-air')}<div class="pg"><section><h1>Find us</h1><p class="lead">Coolcormuck Valley, Dungarvan, Co. Waterford, X35 YP77. Five minutes from Dungarvan town.</p><div class="acts2"><a class="btn" href="${MAPS}" target="_blank" rel="noopener">${ic('pin')}Directions</a>${call()}${emailb(MAIL.replace('@','@<wbr>'),'Enquiry')}</div></section>
@@ -616,7 +630,7 @@ contact:{title:'Contact and directions',html(){
 let cur=null,fwd=true,installEv=null,after=null,depth=0,dead=new Set();const pos={}; // depth: how many pages back the app itself can go; dead: photos on this page that couldn't be loaded
 const route=()=>{const [p,a]=location.hash.replace(/^#\/?/,'').split('/');return Object.keys(PAGES).includes(p)?[p,a]:['home']};
 function draw(keep){
- shown=today();dead=new Set();after=null;sets=[];
+ shown=today();cSeen=cNow();dead=new Set();after=null;sets=[];
  const [k,a]=route(),pg=PAGES[k],y=scrollY,M=$('main'),SL='.gal,.strip,.chips',FO='a,button,summary',all=s=>[...M.querySelectorAll(s)];
  const was=keep===true&&{g:all(SL).map(e=>e.scrollLeft),o:all('details').map(e=>e.open),f:all(FO).indexOf(document.activeElement),t:document.activeElement?.textContent};
  $('bar').hidden=k==='home';
@@ -628,7 +642,7 @@ function draw(keep){
  document.title=(pg.title?pg.title+' | ':'')+'West Waterford Golf Club';
  if(was){all(SL).forEach((e,i)=>e.scrollLeft=was.g[i]||0);all('details').forEach((e,i)=>e.open=!!was.o[i]);const f=all(FO)[was.f];if(f&&f.textContent===was.t)f.focus({preventScroll:true});scrollTo(0,y)}
 }
-function go(){const h=location.hash||'#/';if(h===cur)return;if(history.state?.d==null)history.replaceState({d:cur===null?0:depth+1},'');depth=history.state.d;cur=h;draw();scrollTo(0,fwd?0:pos[h]||0);if(fwd)$('main').focus({preventScroll:true});fwd=false}
+function go(){const h=location.hash||'#/';if(h===cur)return;if(history.state?.d==null)history.replaceState({d:cur===null?0:depth+1},'');depth=history.state.d;came=cur===null?0:performance.now()+350;cur=h;draw();scrollTo(0,fwd?0:pos[h]||0);$('main').focus({preventScroll:true});fwd=false}
 addEventListener('scroll',()=>{if(cur!==null)pos[cur]=scrollY},{passive:true});
 addEventListener('popstate',()=>{for(const i of['lb','book'])if($(i).open)$(i).close();if(history.state?.pop)return history.back();go()}); // an entry left by a closed pop-up is stepped over
 addEventListener('hashchange',go);
@@ -637,9 +651,10 @@ const tabs=document.querySelector('.tabs');
 function fit(){const over=()=>[...tabs.querySelectorAll('a,button')].some(x=>{const r=document.createRange();r.selectNodeContents(x);return r.getBoundingClientRect().width>x.clientWidth-2});tabs.classList.remove('tight');if(over())tabs.classList.add('tight')}
 addEventListener('resize',fit);document.fonts?.ready.then(fit);
 
-/* pop-ups: the phone's Back closes them, and a tap just after one opens or closes is ignored, so a double tap can't reach through */
-let quiet=0;const hush=()=>quiet=performance.now()+350;
-addEventListener('click',e=>{if(e.detail&&performance.now()<quiet){e.preventDefault();e.stopPropagation()}},true);
+/* pop-ups: the phone's Back closes them. A tap just after one opens or closes, or just after a new page opens (`came`), is ignored: a double tap on Pro Shop used to land on Book a lesson and ring the club.
+   Not on Home's top photo, where ten taps open the hidden page */
+let quiet=0,came=0;const hush=()=>quiet=performance.now()+350;
+addEventListener('click',e=>{if(e.detail&&(performance.now()<quiet||performance.now()<came&&e.target.closest('#main')&&!e.target.closest('.lock'))){e.preventDefault();e.stopPropagation()}},true);
 function pop(L){
  const id=Date.now();hush();L.showModal();history.pushState({pop:id,d:depth},'');
  L.onclose=()=>{hush();const back=()=>{if(history.state?.pop===id)history.back()};if(L.out)setTimeout(back,600);else back();L.out=false;if(stale)redraw()}; // out: a link to the phone or another site was tapped, so let it open first
@@ -659,7 +674,7 @@ function openPh(s,k){
   if(document.activeElement===(at?at<set.length-1?0:N0:P0))X.focus();P0.style.visibility=at?'':'hidden';N0.style.visibility=at<set.length-1?'':'hidden'};
  show();T.scrollLeft=at*T.clientWidth;
  T.onscroll=()=>{clearTimeout(rest);rest=setTimeout(()=>aim=at,200);const n=Math.round(T.scrollLeft/T.clientWidth);if(n!==at&&set[n]){at=n;show()}};
- const mv=d=>{aim=Math.max(0,Math.min(set.length-1,aim+d));T.scrollTo({left:aim*T.clientWidth,behavior:'smooth'})};
+ const mv=d=>{aim=Math.max(0,Math.min(set.length-1,aim+d));T.scrollTo({left:aim*T.clientWidth,behavior:calm()})};
  L.querySelector('.p').onclick=()=>mv(-1);L.querySelector('.n').onclick=()=>mv(1);X.onclick=()=>L.close();
  L.onkeydown=e=>{if(e.key==='ArrowRight')mv(1);if(e.key==='ArrowLeft')mv(-1)};
 }
@@ -671,16 +686,16 @@ function openBook(){
 }
 document.addEventListener('click',e=>{
  const q=s=>e.target.closest(s);let x;
- if(q('.lock')||q('.bar a[href="#/"]')){const n=Date.now();taps=n-tapAt<1200?taps+1:1;tapAt=n;if(taps>=10){taps=0;fwd=true;location.hash='#/status';return}}
+ if(q('.lock')||q('.bar a[href="#/"]')){const n=Date.now();taps=n-tapAt<1200?taps+1:1;tapAt=n;if(taps>=10){taps=0;quiet=performance.now()+1000;fwd=true;location.hash='#/status';return}}
  if(x=q('[data-st]'))return stTap(x);
  if(q('a[href^="#/"]')){fwd=true;const a=q('a[href^="#/"]');if($('lb').open){e.preventDefault();$('lb').close();history.replaceState({d:depth+1},'',a.getAttribute('href'));go();return}
-  if(a.getAttribute('href')===(location.hash||'#/')){e.preventDefault();scrollTo({top:0,behavior:'smooth'});fwd=false}return}
- if(q('[data-book]'))return openBook();
- if(x=q('[data-ph]')){const v=x.dataset.ph,i=v.indexOf(':');return openPh(+v.slice(0,i),v.slice(i+1))}
+  if(a.getAttribute('href')===(location.hash||'#/')){e.preventDefault();scrollTo({top:0,behavior:calm()});fwd=false}else if(a.getAttribute('href')==='#/photos')PAGES.photos.g='all';return}
+ if(q('[data-book]'))return $('book').showModal?openBook():void(location.href=BOOK); // an iPhone on iOS 15.0 to 15.3 has no pop-ups: straight to the booking page
+ if(x=q('[data-ph]')){if(!$('lb').showModal)return;const v=x.dataset.ph,i=v.indexOf(':');return openPh(+v.slice(0,i),v.slice(i+1))}
  if(q('[data-back]')){if(depth>0)history.back();else{fwd=true;history.replaceState({d:0},'','#/');go()}return}
  if(x=q('[data-g]')){PAGES.photos.g=x.dataset.g;draw();scrollTo(0,0);const b=$('main').querySelector(`[data-g="${x.dataset.g}"]`);b.scrollIntoView({inline:'center',block:'nearest'});b.focus({preventScroll:true});return}
  if(x=q('[data-fx]')){PAGES.fixtures.i=+x.dataset.fx;return draw(true)}
- if(q('[data-old]')){PAGES.fixtures.old=!PAGES.fixtures.old;return draw(true)}
+ if(q('[data-old]')){PAGES.fixtures.old=!PAGES.fixtures.old;draw(true);const g=$('main').querySelector('.seg');g?.scrollIntoView({block:'start'});g?.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});return}
  if(q('[data-install]')){installEv?.prompt();installEv=null;return draw(true)}
  if(x=q('[data-share]')){const n=notes.find(v=>v.id===+x.dataset.share),d={title:'West Waterford Golf Club',text:n.head,url:n.link};
   if(navigator.share)navigator.share(d).catch(()=>{});else navigator.clipboard?.writeText(n.link).then(()=>x.lastChild.textContent='Link copied',()=>{})}
@@ -690,15 +705,20 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e;if(rou
 (async()=>{
  // show what's on the phone straight away, then the copy that comes with the app, then the club website
  const usable=d=>d&&typeof d.pages==='object'&&d.pages&&Array.isArray(d.posts)&&d.posts.length;
- const s=store.get('ww-data');if(usable(s))D=s;const c0=store.get('ww-course');if(c0&&typeof c0==='object'){C=c0;if(!Array.isArray(C.web?.l)||C.web.l.some(x=>typeof x!=='string'))C.web=null}
+ const born=Date.now(),s=store.get('ww-data');if(usable(s))D=s;const c0=store.get('ww-course');if(c0&&typeof c0==='object'){C=c0;if(!Array.isArray(C.web?.l)||C.web.l.some(x=>typeof x!=='string'))C.web=null}
  if('scrollRestoration'in history)history.scrollRestoration='manual';
+ let was=0;try{if(performance.getEntriesByType('navigation')[0]?.type==='reload'){Object.assign(pos,JSON.parse(sessionStorage.getItem('ww-pos')));fwd=false;was=+pos[location.hash||'#/']||0}}catch{} // refreshed: keep the reader's place
+ addEventListener('pagehide',()=>{try{sessionStorage.setItem('ww-pos',JSON.stringify(pos))}catch{}});
  if(history.state?.pop)history.back(); // reopened with a pop-up's entry on top
- let seed=window.PREVIEW?.seed;if(seed)LOCAL=seed.imgs||{};readNotes();if(!seed||notes.length)go();
+ let seed=window.PREVIEW?.seed;if(seed)LOCAL=seed.imgs||{};readNotes();if(!seed||notes.length)go();readCourse();
+ const at0=cur;let moved=false;for(const e of['pointerdown','wheel','keydown'])addEventListener(e,()=>moved=true,{once:true,passive:true});
  if(!seed)try{seed=await get('seed.json')}catch{}
  if(usable(seed)){LOCAL=seed.imgs||{};if(!notes.length||(seed.at||'')>(D.at||''))D=seed;for(const k in seed.pages)if(!read(k))D.pages[k]=seed.pages[k]}
- ready=true;readNotes();if(cur===null)go();else draw(true);refresh();readCourse();
- addEventListener('online',()=>{if(dead.size)redraw();refresh();readCourse(0)});document.addEventListener('visibilitychange',()=>{if(!document.hidden){refresh();readCourse();if(shown!==today())redraw()}});
- setInterval(()=>{if(shown!==today()&&!stale)redraw();if(!document.hidden)readCourse(3e5)},6e4);
+ ready=true;readNotes();if(cur===null)go();else redraw();if(was&&!moved&&cur===at0&&scrollY<was){scrollTo(0,was);const y=scrollY;if(y<was)document.fonts?.ready.then(()=>{if(!moved&&scrollY===y)scrollTo(0,was)})}refresh();
+ addEventListener('online',()=>{if(dead.size)redraw();refresh();readCourse(0)});document.addEventListener('visibilitychange',()=>{if(!document.hidden){
+  if(Date.now()-born>432e5&&navigator.onLine!==false&&!$('lb').open&&!$('book').open&&route()[0]!=='status')return location.reload(); // left in the phone's app switcher for over 12 hours: pick up a new version
+  refresh();readCourse();if(shown!==today())redraw()}});
+ setInterval(()=>{if(shown!==today()&&!stale)redraw();if(!document.hidden){readCourse(3e5);if(off.pages||off.posts)refresh()}},6e4);
  if('serviceWorker'in navigator&&location.protocol==='https:'&&!window.PREVIEW){
   navigator.serviceWorker.addEventListener('controllerchange',()=>{for(const i of document.images)if(i.complete&&i.naturalWidth&&i.src.includes('/photos/'))fetch(i.src).catch(()=>{})},{once:true}); // keep the photos already on screen for when there's no signal
   navigator.serviceWorker.register('sw.js').catch(()=>{})}

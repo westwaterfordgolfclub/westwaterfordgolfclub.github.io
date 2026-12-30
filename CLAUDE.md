@@ -34,10 +34,16 @@ How it works, and what is changed by hand, is in `README.md`.
   (`fees()`), marked with its year; an old year is never shown.
   The membership heading takes its year from the page too. If a page can't be read, the app says so and links to it.
 - A note's title gives its date, but the posting date is used when the two are over 20 days apart (the club has typed the
-  wrong year or month). Words hidden on the club website stay hidden (`hid`): that site has had hidden spam.
+  wrong year or month) or the title is over 3 days ahead. Words hidden on the club website stay hidden (`hid`): that site
+  has had hidden spam.
+- Prices are matched to the green fees table's own headings, not to the order of its columns; membership shows one year only.
 - The phone's Back closes a photo or the booking box: `pop()` gives each its own history entry, and `depth` (kept in
   `history.state.d`) tells the app's own arrow whether there's a page to go back to. Taps within 0.35 seconds of a pop-up
-  opening or closing are ignored: a double tap on Book used to ring the club.
+  opening or closing, or of a new page opening, are ignored: a double tap on Book, or on Pro Shop And Lessons, used to ring
+  the club. Not on Home's top photo, where ten taps open the hidden page.
+- `sw.js` waits for the whole page to arrive before using it (4 seconds, then the saved copy): half a page used to show
+  blank on a weak signal. The app loads again when it's brought back after 12 hours, so phones pick up new versions, and
+  tries the club website again each minute after a failed read.
 - The home-screen icon is the club's whole logo, exactly as the club has it (gold swan and lines, brown words) on white:
   the owner's choice (30 Dec 2026), over a green background and over gold words. The browser-tab icon is the swan alone.
   A new icon needs a new file name, but never remove the old ones (`icon-*.png`, `apple-touch-icon.png` now hold the same
@@ -73,8 +79,15 @@ How it works, and what is changed by hand, is in `README.md`.
   Open or Closed: temporary greens and buggies go in the note (the owner). Only today's answer is ever shown; with none it
   says "Is The Course Open? Call the Pro Shop". With no signal it shows the saved answer and says it may have changed.
 - The club website always comes first (the owner): its page with the slug `course-status` (`CPAGE`; asked for, not made yet
-  on 30 Dec 2026) reads the date, Open or Closed, then a note (`webCourse()`; anything it can't read clearly counts as no
-  answer). If that has nothing for today, the hidden page's answer shows. The hidden page then gives no buttons.
+  on 30 Dec 2026) reads the date, Open or Closed, then a note (`webCourse()`). If that has nothing for today, the hidden
+  page's answer shows. When the website has today's answer, the hidden page gives no buttons.
+- A wrong "Open" is the worst mistake, so Open shows only when the website's words plainly say so. Two answers for today,
+  "Open from 11", "Open tomorrow", or closed, waterlogged, suspended and so on that isn't about a part of the course ("Back
+  nine closed", "Restaurant closed Monday") count as unreadable. An unreadable entry for today shows no answer, stops the
+  hidden page's Open from showing (its Closed still does), and the hidden page says so to staff.
+- `readCourse()`: a new Closed shows at once; an Open from the hidden page waits for the website's answer (8 seconds at
+  most). An answer that was asked for before a newer one was sent never replaces it.
+- If a send fails after staff have left the hidden page, it says so when they go back, with what they picked and typed.
 - The hidden page, `#/status`: ten quick taps on the photo at the top of Home, or on the swan at the top right of another
   page. Not linked anywhere. Staff sign in once on each phone. The ten taps are not the protection: the login is.
 - `LIVE`: the club's own Firebase project `west-waterford-golf-club` (Realtime Database, europe-west1; free plan), apart

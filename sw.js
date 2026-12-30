@@ -1,6 +1,6 @@
 // Keeps the app opening with no signal: its files are stored on the phone after the first visit.
 // Change VERSION whenever new files are published.
-const VERSION = 'ww-v18';
+const VERSION = 'ww-v19';
 const PHOTOS = 'ww-photos-2'; // photos are kept as they are looked at, the newest 160
 const FILES = ['./', 'index.html', 'manifest.webmanifest',
   'fonts/alegreya-sans-latin-400-normal.woff2', 'fonts/alegreya-sans-latin-500-normal.woff2',
@@ -18,10 +18,11 @@ self.addEventListener('fetch', e => {
   if (req.mode === 'navigate') {
     if (url.pathname !== HOME && url.pathname !== HOME + 'index.html') return;
     const saved = () => caches.match('index.html');
-    const net = fetch(req).then(r => {
+    const net = fetch(req).then(async r => {
       if (r.type === 'opaqueredirect') return r; // the app has moved to a new address: follow it there, don't open the old saved copy
       if (!r.ok) return saved().then(h => h || r);
-      const copy = r.clone(); caches.open(VERSION).then(c => c.put('index.html', copy)); return r; });
+      const copy = r.clone(); await r.clone().arrayBuffer(); // the whole page has to arrive: half of one shows blank
+      caches.open(VERSION).then(c => c.put('index.html', copy)); return r; });
     net.catch(() => {});
     const slow = new Promise(r => setTimeout(r, 4000)).then(saved).then(h => h || net); // a weak signal: open the saved app
     e.respondWith(Promise.race([net, slow]).catch(saved));
@@ -36,7 +37,7 @@ self.addEventListener('fetch', e => {
   }
   const fresh = ['seed.json', 'manifest.webmanifest'].find(f => url.pathname === HOME + f);
   if (fresh) { // the newest copy when there's a signal: never older than the page, nor pointing to an old icon
-    const saved = () => caches.match(fresh), net = fetch(req).then(r => r.ok ? r : saved().then(h => h || r));
+    const saved = () => caches.match(fresh), net = fetch(req).then(async r => { if (!r.ok) return (await saved()) || r; await r.clone().arrayBuffer(); return r; });
     net.catch(() => {});
     e.respondWith(Promise.race([net, new Promise(r => setTimeout(r, 4000)).then(saved).then(h => h || net)]).catch(saved));
     return;
