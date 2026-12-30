@@ -60,7 +60,10 @@ How it works, and what is changed by hand, is in `README.md`.
   course, Green fees, Fixtures and More. The page you're on is a soft green tile with a gold line under it (the owner,
   30 Dec 2026: a thin gold line alone was easy to miss beside the green Fixtures button). The tile is drawn behind the
   words (`::before`), so the buttons keep their size; Fixtures itself is unchanged.
-- Home's list for today and the names on its photos have a capital on each word (`caps()`; the owner, 30 Dec 2026).
+- Home's list for today and its photo tiles (the name and the small line under it) have a capital on each word, small
+  words too: "€50 Weekends In 2027" (`caps()`; the owner, 30 Dec 2026). The tiles' small lines are 16px (16.5 before), so
+  the capitals push no line onto another row on any phone from 320 to 440px wide: check that when a line changes. On the
+  Pro Shop tile "Colin O'Gorman" has the second line to himself, under "PGA Professional" (the owner).
 - Today's list shows every day: the driving range, the restaurant, and Pro Shop And Lessons with "Colin O'Gorman, PGA
   Professional" small underneath and "Book A Lesson" level with the middle of the two lines; then the competitions on now
   (`ONNOW`; `home` is a shorter wording for this list). The club website gives no opening hours for the Pro Shop: they go

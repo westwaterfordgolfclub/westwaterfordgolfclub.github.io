@@ -81,7 +81,7 @@ img{display:block;max-width:100%}
 .tile::after{content:"";position:absolute;inset:30% 0 0;z-index:-1;background:linear-gradient(180deg,#0d211a00,#0d211ad4 72%)}
 .tile:not(.w)::after{inset:8% 0 0}
 .tile b{font-size:22px;font-weight:800;line-height:1.05}.tile.w b{font-size:30px}
-.tile span{font-size:16.5px;font-weight:500;line-height:1.2;margin-top:3px;white-space:pre-line}
+.tile span{font-size:16px;font-weight:500;line-height:1.2;margin-top:3px;white-space:pre-line}
 @media(hover:hover){.tile:hover img{transform:scale(1.04)}}
 
 .sec{padding:28px 16px 0}
@@ -503,10 +503,10 @@ const rows=a=>`<dl class="rows">${a.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${[
 const faq=a=>`<section><h2>Questions people ask</h2><div>${a.map(([q,t])=>`<details><summary>${q}</summary><p>${t}</p></details>`).join('')}</div></section>`;
 const WEB={8120:'green-fees/',7954:'membership/',49823:'fixtures/'};
 const since=id=>{const m=D.pages[id]?.m;return(isDate(m)?` Club website updated ${day(m)}.`:'')+(off.pages||miss[id]?` The latest couldn’t be read just now: ${ext(SITE+WEB[id],'check the club website')}.`:'')};
-const caps=s=>s.replace(/(^|[\s-])([a-z])/g,(m,a,b)=>a+b.toUpperCase()); // a capital on each word, as the owner likes in Home's list for today and the names on its photos
+const caps=s=>s.replace(/(^|[\s-])([a-z])/g,(m,a,b)=>a+b.toUpperCase()); // a capital on each word, as the owner likes in Home's list for today and on its photo tiles (the name and the small line)
 const events=k=>EVENTS.filter(e=>today()>=e[k]&&today()<=e.days[e.days.length-1].to);
 const onNow=()=>ONNOW.filter(inRange);
-const tile=(h,p,t,s,w)=>`<a class="tile${w?' w':''}" href="#/${h}"><img src="${w?P[p].b:P[p].s}" alt="" loading="lazy" decoding="async"><b>${caps(t)}</b><span>${esc(s)}</span></a>`;
+const tile=(h,p,t,s,w)=>`<a class="tile${w?' w':''}" href="#/${h}"><img src="${w?P[p].b:P[p].s}" alt="" loading="lazy" decoding="async"><b>${caps(t)}</b><span>${esc(caps(s))}</span></a>`;
 const nrow=n=>`<a class="nrow" href="#/story/${n.id}"><div><span class="when">${day(n.date)}</span><h3>${esc(n.head)}</h3></div>${n.imgs[0]?`<img src="${esc(small(n.imgs[0]))}" alt="" loading="lazy">`:''}</a>`;
 const first=n=>`<a class="n1" href="#/story/${n.id}">${n.imgs[0]?`<img src="${esc(n.imgs[0])}" alt="">`:''}<span class="when">${day(n.date)}</span><h2>${esc(n.head)}</h2></a>`;
 const social=()=>`<div class="list">${[['https://www.facebook.com/wwgolfclub/','Facebook'],['https://www.instagram.com/west_waterford_golf_club','Instagram'],['https://twitter.com/westwaterfordgc','X (Twitter)'],[SITE,'Club website']].map(([u,t])=>ext(u,t+arw('out'))).join('')}</div>`;
@@ -527,7 +527,7 @@ ${tile('fees','redflag','Green fees',wk&&we?`${wk.g} weekdays\n${we.g} weekends$
 ${tile('range','range','Driving range','Trackman bays, open until 9pm every night',1)}
 ${tile('societies','players','Societies and corporate',wk?.s?`Over 16 people,\nfrom ${wk.s} each${nx}`:'Groups of all sizes')}
 ${tile('food','restaurant','Bar and restaurant','The Albatross')}
-${tile('proshop','shop','Pro Shop and lessons','PGA Professional Colin O’Gorman')}
+${tile('proshop','shop','Pro Shop and lessons','PGA Professional\nColin O’Gorman')}
 ${tile('members','clubhouse','Members’ area','Login, fixtures, spotlights')}
 </nav>
 ${notes[0]?`<section class="sec"><div class="shead"><h2>Club notes</h2><a href="#/news">See all notes</a></div>${first(notes[0])}<div>${notes.slice(1,3).map(nrow).join('')}</div></section>`:''}
