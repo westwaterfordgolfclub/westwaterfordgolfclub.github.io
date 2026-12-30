@@ -307,12 +307,12 @@ const plain=h=>new DOMParser().parseFromString(String(h),'text/html').body.textC
 const cells=t=>[...t.matchAll(/\[nectar_horizontal_list_item([\s\S]*?)\]/g)].map(m=>{const o={};for(const a of m[1].matchAll(/col_(\d)_content=[”″"“]([\s\S]*?)[”″"“](?=\s|$)/g))o[a[1]]=a[2].split(/<br\s*\/?>|\n/).map(x=>plain(x).trim()).filter(Boolean);return o});
 const decode=h=>{const t=document.createElement('textarea');t.innerHTML=String(h).replace(/<\/textarea/gi,'');return t.value};
 const EUR=/€\s?\d[\d,]*(?:\.\d\d)?/;
-function fees(raw){ // the page holds a list for each year: give this year's and any later ones, never an old one
+function fees(raw){ // the page can hold a list for each year. Only one is shown, so nobody sees the rise: this year's, or next year's from 26 December; never an old one
  const t=decode(raw),out={},marks=[...t.matchAll(/(20\d\d)(?:\s|<[^>]*>)+(?:green\s+fees?|rates|prices)|(?:green\s+fees?|rates|prices)(?:\s|<[^>]*>)+(?:for\s+)?(20\d\d)/gi)];
  marks.forEach((m,i)=>{const e=s=>EUR.exec((s||[]).join(' '))?.[0].replace(/\s/,'')||'',y=+(m[1]||m[2]),rows=[];
   for(const c of cells(t.slice(m.index,marks[i+1]?.index))){const r={d:c[1]?.[0],g:e(c[2]),s:e(c[3]),n:e(c[4])};if(!r.d||!r.g)continue;if(rows.some(x=>x.d===r.d))break;rows.push(r)}
   if(rows.length>1&&y>=thisYear())out[y]??={y,rows}});
- const a=Object.values(out).sort((a,b)=>a.y-b.y);return a.length?a:null}
+ const a=Object.values(out).sort((a,b)=>a.y-b.y),n=today().slice(5)>='12-26'&&a.find(x=>x.y>thisYear())||a[0];return n?[n]:null}
 const members=raw=>{const t=decode(raw).replace(/<[^>]*>/g,' '),r=cells(decode(raw)).filter(c=>c[1]&&c[2]&&c[2].join().includes('€')).map(c=>[c[1].join(' '),c[2].flatMap(x=>x.split(' | ')).flatMap(x=>{const o=/^O(\d\d) Ma[lk]e (€\d+)\/Female (€\d+)$/.exec(x);return o?[`Over ${o[1]} men ${o[2]}`,`Over ${o[1]} ladies ${o[3]}`]:[x]})]);if(r.length<4)return null;r.y=+/until\s+(?:the\s+)?end\s+of\s+(20\d\d)/i.exec(t)?.[1]||0;r.levy=/incl\w*\.?\s+golf\s+ireland\s+levy/i.test(t);r.nw=EUR.exec(r.find(x=>/^new member/i.test(x[0]))?.[1].join(' '))?.[0]||'';return r};
 const MON='jan feb mar apr may jun jul aug sep oct nov dec'.split(' '),iso=(y,m,d)=>new Date(Date.UTC(y,m,d,12)).toISOString().slice(0,10);
 const DAYRE=/^((?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*\.?\s+\d{1,2}(?:st|nd|rd|th)?\s*[,–&-]*\s*(?:&\s*)?)+)([\s\S]*)$/i;

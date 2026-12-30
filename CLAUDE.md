@@ -29,8 +29,9 @@ How it works, and what is changed by hand, is in `README.md`.
   The names on the certificates in the Junior Sixes photo were blurred before that was known: the owner can have them back.
 - If a kept photo is replaced, give it a new file name and change `PHOTOS` in `sw.js`, so phones drop the old one.
 - The club website refuses to show its photos on other sites. Don't work around that: the club allows the app's address.
-- Prices come from the club website, never typed in. Its green fees page can hold two years of rates: Home shows this
-  year's, the Green fees and Societies pages show this year's and any later ones, and an old year is never shown.
+- Prices come from the club website, never typed in. Its green fees page can hold two years of rates: the app
+  shows one year only, so nobody sees the rise (the owner, 30 Dec 2026): this year's, or next year's from 26 December
+  (`fees()`), marked with its year; an old year is never shown.
   The membership heading takes its year from the page too. If a page can't be read, the app says so and links to it.
 - A note's title gives its date, but the posting date is used when the two are over 20 days apart (the club has typed the
   wrong year or month). Words hidden on the club website stay hidden (`hid`): that site has had hidden spam.
