@@ -25,8 +25,9 @@ How it works, and what is changed by hand, is in `README.md`.
 
 - The club is happy for its photos to be used, the Junior Sixes group photo and photos in new notes included
   (30 Dec 2026; the owner checked with the club officers and the club's website person).
-- Children's names are never readable in a photo kept here: in the Junior Sixes photo the names on the certificates are
-  blurred. If a kept photo is replaced, give it a new file name and change `PHOTOS` in `sw.js`, so phones drop the old one.
+- Junior members' names may be shown: they give consent for the website and the app when they join (the owner, 30 Dec 2026).
+  The names on the certificates in the Junior Sixes photo were blurred before that was known: the owner can have them back.
+- If a kept photo is replaced, give it a new file name and change `PHOTOS` in `sw.js`, so phones drop the old one.
 - The club website refuses to show its photos on other sites. Don't work around that: the club allows the app's address.
 - Prices come from the club website, never typed in. Its green fees page can hold two years of rates: Home shows this
   year's, the Green fees and Societies pages show this year's and any later ones, and an old year is never shown.
