@@ -45,19 +45,20 @@ img{display:block;max-width:100%}
 .bar img{height:38px;width:auto}
 
 /* home */
-.hero{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:center;min-height:min(54svh,470px);gap:22px;padding:calc(24px + env(safe-area-inset-top)) 16px 18px;color:#fff;text-align:center;background:var(--green);overflow:hidden;isolation:isolate}
-.hero>.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:32% 50%;z-index:-2}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0d211a99 0,#0d211a4d 45%,#0d211a40 60%,#0d211ad9 100%)}
-.lock img{height:92px;width:auto;margin:0 auto 10px}
-.lock h1{color:#fff;font-weight:500;font-size:clamp(34px,10.4vw,46px);line-height:1}
-.lock p{display:inline-block;margin-top:14px;padding:5px 22px 6px;border:solid var(--goldpale);border-width:2px 0;font-weight:500;font-size:18px;letter-spacing:.04em;font-variant-numeric:oldstyle-nums}
-.hero .acts{width:100%;max-width:440px;display:grid;gap:10px}
 .btn{display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:8px 12px;border:0;border-radius:6px;background:var(--green);color:#fff;font-weight:700;font-size:19px;line-height:1.15;text-decoration:none;text-align:center;overflow-wrap:anywhere}
 .btn.gold{background:#c9a068;color:#21180b}
 .btn.line{background:none;color:var(--green);box-shadow:inset 0 0 0 2px var(--green)}
-.hero .btn.line{color:#fff;box-shadow:inset 0 0 0 1.5px #ffffffb3;background:#0d211a59}
 @media(hover:hover){.btn:hover{filter:brightness(1.12)}}
-
+.front{background:var(--green)}
+.nm{display:flex;align-items:center;gap:13px;background:var(--paper);padding:calc(12px + env(safe-area-inset-top)) 16px 11px}
+.nm img{height:54px;width:auto}
+.nm h1{font-size:clamp(22px,6.5vw,29px);font-weight:700;line-height:1.05}
+.nm small{display:block;margin-top:4px;font-size:16px;font-weight:500;letter-spacing:.05em;color:var(--golddeep);font-variant-numeric:oldstyle-nums}
+.front .big1{width:100%;height:min(36svh,320px);cursor:zoom-in}.front .big1 img{object-position:40% 40%}
+.front .acts{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;padding:14px 16px 0}
+.front .btn.line{color:#fff;box-shadow:inset 0 0 0 1.5px #ffffffb3}
+.front .btn{padding:8px 8px}
+@media(max-width:399px){.front .btn svg{display:none}}@media(max-width:345px){.front .btn{font-size:17px}}
 .today{background:var(--green);color:#fff;padding:20px 16px 22px}
 .today h2{color:#fff;font-size:21px;font-weight:700}
 .today .tl{margin:12px 0 0;border:solid var(--gold);border-width:2px 0}
@@ -72,7 +73,7 @@ img{display:block;max-width:100%}
 .tile::after{content:"";position:absolute;inset:30% 0 0;z-index:-1;background:linear-gradient(180deg,#0d211a00,#0d211ad4 72%)}
 .tile:not(.w)::after{inset:8% 0 0}
 .tile b{font-size:22px;font-weight:800;line-height:1.05}.tile.w b{font-size:30px}
-.tile span{font-size:16.5px;font-weight:500;line-height:1.2;margin-top:3px}
+.tile span{font-size:16.5px;font-weight:500;line-height:1.2;margin-top:3px;white-space:pre-line}
 @media(hover:hover){.tile:hover img{transform:scale(1.04)}}
 
 .sec{padding:28px 16px 0}
@@ -407,24 +408,24 @@ const social=()=>`<div class="list">${[['https://www.facebook.com/wwgolfclub/','
 const PAGES={
 home:{tab:'home',html(){
  const f=read(8120)?.[0],wk=f?.rows.find(r=>/^mon.*fri/i.test(r.d)),we=f?.rows.find(r=>/^sat.*sun/i.test(r.d)),nx=f?.y>thisYear()?' in '+f.y:'',mb=read(7954),strip=['approach','reeds','redtree','range-bays','brickey','12th','bunker','clubhouse-top'],s=addSet(strip.map(n=>P[n]));
- return`<section class="hero"><img class="bg" src="${P.aerial.b}" alt="" fetchpriority="high"><div class="lock"><img src="${window.PREVIEW?window.PREVIEW.swan:'icons/swan-white.png'}" alt="" width="76" height="104"><h1>West Waterford<br>Golf Club</h1><p>EST. 1993</p></div>
-<div class="acts">${bookb('gold')}<a class="btn line" href="${LOGIN}" target="_blank" rel="noopener">${ic('user')}Members’ login</a></div></section>
+ return`<section class="front"><div class="nm"><img src="${window.PREVIEW?window.PREVIEW.gold:'icons/swan-gold.png'}" alt="" width="42" height="57"><h1>West Waterford Golf Club <small>EST. 1993</small></h1></div><button class="ph big1" data-ph="${addSet([P.aerial])}:aerial" aria-label="${esc(P.aerial.c)}, enlarge"><img src="${P.aerial.b}" alt="" fetchpriority="high"></button>
+<div class="acts">${bookb('gold')}<a class="btn line" href="${LOGIN}" target="_blank" rel="noopener">Members’ login</a></div></section>
 <section class="today"><h2>${day(today(),{weekday:'long',day:'numeric',month:'long'})}</h2><div class="tl">
 <a href="#/range"><span>Trackman Driving Range</span><b>Open Until 9pm</b></a><a href="#/food"><span>The Albatross Restaurant</span><b>${esc(caps(food()))}</b></a>
 ${onNow().map(x=>`<a href="#/fixtures"><span>${caps(x.t)}</span><b>${caps(x.until)}</b></a>`).join('')}</div></section>
 <nav class="wall" aria-label="Sections">
 ${tile('membership','clubhouse-air','Membership',mb?.nw&&!(mb.y&&mb.y<thisYear())?`New members ${mb.nw} for year 1`:'Join the club',1)}
 ${tile('course','hills','Golf course','18 holes, par 73')}
-${tile('fees','redflag','Green fees',wk&&we?`${wk.g} weekdays, ${we.g} weekends${nx}`:'Visitors welcome')}
+${tile('fees','redflag','Green fees',wk&&we?`${wk.g} weekdays\n${we.g} weekends${nx}`:'Visitors welcome')}
 ${tile('range','range','Driving range','Trackman bays, open until 9pm every night',1)}
-${tile('societies','dusk','Societies and corporate',wk?.s?`Over 16 people, from ${wk.s} each${nx}`:'Groups of all sizes')}
+${tile('societies','players','Societies and corporate',wk?.s?`Over 16 people,\nfrom ${wk.s} each${nx}`:'Groups of all sizes')}
 ${tile('food','restaurant','Bar and restaurant','The Albatross')}
 ${tile('proshop','shop','Pro Shop and lessons','PGA Professional Colin O’Gorman')}
 ${tile('members','clubhouse','Members’ area','Login, fixtures, spotlights')}
 </nav>
-<section class="sec"><div class="shead"><h2>Photos</h2><a href="#/photos">See all photos</a></div><div class="strip">${strip.map(n=>pic(n,s,'').replace('style="','style="aspect-ratio:'+P[n].r.toFixed(3)+';')).join('')}</div></section>
 ${notes[0]?`<section class="sec"><div class="shead"><h2>Club notes</h2><a href="#/news">See all notes</a></div>${first(notes[0])}</section>`:''}
-<section class="sec"><blockquote>The best course in County Waterford, in my opinion, and there are a few good ones.<footer>Ivan Morris</footer></blockquote></section>
+<section class="sec"><div class="shead"><h2>Photos</h2><a href="#/photos">See all photos</a></div><div class="strip">${strip.map(n=>pic(n,s,'').replace('style="','style="aspect-ratio:'+P[n].r.toFixed(3)+';')).join('')}</div></section>
+<section class="sec"><blockquote>“The best course in County Waterford, in my opinion, and there are a few good ones.”<footer>Ivan Morris</footer></blockquote></section>
 <section class="sec end"><div class="shead"><h2>Find us</h2></div><p>Coolcormuck Valley, Dungarvan, Co. Waterford, X35 YP77</p><div class="acts2" style="margin-top:14px"><a class="btn" href="${MAPS}" target="_blank" rel="noopener">${ic('pin')}Directions</a>${call()}${emailb('Email the club','Enquiry')}</div></section>`}},
 
 photos:{tab:'photos',title:'Photos',html(){
