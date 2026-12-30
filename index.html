@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>West Waterford Golf Club</title>
+<meta name="description" content="Book a tee time, membership, green fees, driving range, societies, photos and club notes from West Waterford Golf Club, Dungarvan.">
+<meta name="theme-color" content="#17352a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="West Waterford">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(fonts/alegreya-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:500;font-display:swap;src:url(fonts/alegreya-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(fonts/alegreya-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:800;font-display:swap;src:url(fonts/alegreya-sans-latin-800-normal.woff2) format("woff2")}
+/* gold and brown are the logo's own colours; the green is the club blazer */
+:root{color-scheme:light;--green:#17352a;--green2:#24503f;--gold:#b38b54;--golddeep:#835f2e;--goldpale:#e6cfa8;--brown:#4d3d2a;--ink:#2a241c;--soft:#625849;--paper:#fff;--mist:#f1f4ef;--line:#dbe0d8;--tabs:62px}
+*{box-sizing:border-box;min-width:0;touch-action:manipulation}
+[hidden]{display:none!important}
+html{background:var(--mist);-webkit-text-size-adjust:100%;scroll-padding-top:calc(70px + env(safe-area-inset-top))}
+html:has(dialog[open]){overflow:hidden}
+body{margin:0;color:var(--ink);font:400 18px/1.45 "Alegreya Sans",system-ui,sans-serif;font-variant-numeric:lining-nums;overflow-x:clip}
+#app{max-width:760px;margin:0 auto;background:var(--paper);min-height:100vh;min-height:100svh;padding-bottom:calc(var(--tabs) + env(safe-area-inset-bottom))}
+h1,h2,h3{color:var(--brown);margin:0;line-height:1.1;text-wrap:balance;overflow-wrap:break-word}
+h1{font-size:34px;font-weight:800}h2{font-size:25px;font-weight:800}h3{font-size:20px;font-weight:700}
+p{margin:0}a{color:var(--golddeep)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ph:focus-visible{outline-offset:-4px}
+#main:focus,.txt h2:focus{outline:0}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+img{display:block;max-width:100%}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:2px solid var(--gold);padding-top:env(safe-area-inset-top)}
+.bar>div{display:flex;align-items:center;gap:6px;min-height:56px;padding:0 16px 0 6px}
+.bar .bk{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--brown)}
+.bar b,.bar h1{flex:1;font-size:20px;font-weight:700;color:var(--brown);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .top>:first-child{padding-left:10px}
+.bar a{display:grid;place-items:center;width:48px;height:48px;flex:none;margin-right:-10px}
+.bar img{height:38px;width:auto}
+
+/* home */
+.hero{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:center;min-height:min(78svh,640px);padding:calc(30px + env(safe-area-inset-top)) 16px 18px;color:#fff;text-align:center;background:var(--green);overflow:hidden;isolation:isolate}
+.hero>.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:32% 50%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0d211a99 0,#0d211a4d 45%,#0d211a40 60%,#0d211ad9 100%)}
+.lock img{height:104px;width:auto;margin:0 auto 12px}
+.lock h1{color:#fff;font-weight:500;font-size:clamp(34px,10.4vw,46px);line-height:1}
+.lock p{display:inline-block;margin-top:14px;padding:5px 22px 6px;border:solid var(--goldpale);border-width:2px 0;font-weight:500;font-size:18px;letter-spacing:.04em;font-variant-numeric:oldstyle-nums}
+.hero .acts{width:100%;max-width:440px;display:grid;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:8px 12px;border:0;border-radius:6px;background:var(--green);color:#fff;font-weight:700;font-size:19px;line-height:1.15;text-decoration:none;text-align:center;overflow-wrap:anywhere}
+.btn.gold{background:#c9a068;color:#21180b}
+.btn.line{background:none;color:var(--green);box-shadow:inset 0 0 0 2px var(--green)}
+.hero .btn.line{color:#fff;box-shadow:inset 0 0 0 1.5px #ffffffb3;background:#0d211a59}
+@media(hover:hover){.btn:hover{filter:brightness(1.12)}}
+
+.today{background:var(--green);color:#fff;padding:20px 16px 22px}
+.today h2{color:#fff;font-size:21px;font-weight:700}
+.today .tl{margin:12px 0 0;border:solid var(--gold);border-width:2px 0}
+.today .tl>a{display:flex;gap:14px;align-items:baseline;justify-content:space-between;padding:11px 0;color:inherit;text-decoration:none}
+.today .tl>a+a{border-top:1px solid #ffffff26}
+.today span{font-weight:500}.today b{font-weight:700;color:var(--goldpale);text-align:right}
+
+.wall{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--paper);padding:3px 0}
+.tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:172px;padding:14px 14px 13px;color:#fff;text-decoration:none;overflow:hidden;isolation:isolate;background:var(--green)}
+.tile.w{grid-column:1/-1;min-height:216px;padding:16px}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s}
+.tile::after{content:"";position:absolute;inset:30% 0 0;z-index:-1;background:linear-gradient(180deg,#0d211a00,#0d211ad4 72%)}
+.tile:not(.w)::after{inset:8% 0 0}
+.tile b{font-size:22px;font-weight:800;line-height:1.05}.tile.w b{font-size:30px}
+.tile span{font-size:16.5px;font-weight:500;line-height:1.2;margin-top:3px}
+@media(hover:hover){.tile:hover img{transform:scale(1.04)}}
+
+.sec{padding:28px 16px 0}
+.sec.end{padding-bottom:30px}
+.shead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.shead a{font-weight:700;white-space:nowrap;text-underline-offset:3px;padding:9px 0}
+.strip{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:0 16px;margin:0 -16px}
+.strip::-webkit-scrollbar{display:none}
+.ph{display:block;padding:0;border:0;background:var(--line);cursor:zoom-in;overflow:hidden;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover}
+.strip .ph{flex:none;height:210px;scroll-snap-align:center}
+blockquote{margin:0;padding:18px 0 20px;border:solid var(--gold);border-width:2px 0;font-size:23px;line-height:1.28;color:var(--brown);font-weight:500}
+blockquote footer{margin-top:8px;font-size:17px;color:var(--soft);font-weight:400}
+
+/* pages */
+.gal{display:flex;gap:3px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:var(--paper)}
+.gal::-webkit-scrollbar{display:none}
+.gal .ph{flex:0 0 89%;aspect-ratio:4/3;scroll-snap-align:start}
+.gal .ph:only-child{flex-basis:100%}
+@media(min-width:620px){.gal .ph{flex-basis:66%;aspect-ratio:3/2}}
+.pg{padding:22px 16px 34px;display:grid;gap:26px}
+.pg>section{display:grid;gap:12px}
+.lead{font-size:20px;line-height:1.4}
+.acts2{display:grid;gap:10px}
+@media(min-width:480px){.acts2{grid-template-columns:1fr 1fr}.acts2>:only-child,.acts2>:first-child:nth-last-child(3){grid-column:1/-1}}
+.rows{margin:0;border-top:2px solid var(--gold);border-bottom:2px solid var(--gold)}
+.rows>div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;align-items:baseline}
+.rows>div+div{border-top:1px solid var(--line)}
+.rows dt{flex:1 1 46%}.rows dd{margin:0;flex:1 1 54%;text-align:right;font-weight:700;color:var(--brown);font-variant-numeric:lining-nums tabular-nums}
+.rows dd i{font-style:normal;display:block}
+.note{font-size:16px;color:var(--soft)}
+table.fee{width:100%;table-layout:fixed;border-collapse:collapse;border:solid var(--gold);border-width:2px 0;font-variant-numeric:lining-nums tabular-nums}
+.fee th{font-weight:500;font-size:16px;line-height:1.15;color:var(--soft);text-align:right;padding:10px 0 8px 8px;vertical-align:bottom}
+.fee thead th:first-child{width:31%}
+.fee th:first-child,.fee tbody th{text-align:left;padding-left:0}
+.fee tbody th{color:var(--ink);font-size:18px;vertical-align:middle}
+.fee td{text-align:right;font-size:25px;font-weight:800;color:var(--brown);padding:11px 0 11px 8px}
+.fee tbody tr{border-top:1px solid var(--line)}
+.tee{display:grid;gap:11px;margin:0;padding:0;list-style:none}
+.tee li{display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:center;font-variant-numeric:lining-nums tabular-nums}
+.tee i{height:14px;border-radius:2px;background:var(--c);box-shadow:inset 0 0 0 1px #0000002e;width:var(--w)}
+.tee b{color:var(--brown)}
+ul.ticks{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+ul.ticks li{padding-left:20px;position:relative}
+ul.ticks li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--gold)}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{padding:13px 0;font-weight:700;color:var(--brown);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:500;font-size:24px;line-height:1;color:var(--golddeep)}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 15px}
+.list a,.list button{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:10px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);text-decoration:none;text-align:left;font-size:19px;font-weight:500}
+.list>:last-child{border-bottom:1px solid var(--line)}
+.list span{margin-left:auto;color:var(--soft);font-size:16px;font-weight:400;text-align:right}
+.list svg{color:var(--golddeep)}
+
+/* photos */
+.chips{position:sticky;top:calc(58px + env(safe-area-inset-top));z-index:4;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 16px;background:var(--paper)}
+.chips::-webkit-scrollbar{display:none}
+@media(max-height:480px){.bar{position:static}.chips{top:env(safe-area-inset-top)}}
+.chips button{flex:none;min-height:42px;padding:0 15px;border:0;border-radius:6px;background:var(--mist);color:var(--brown);font-weight:700;font-size:17px}
+.chips [aria-pressed=true]{background:var(--green);color:#fff}
+.pics h2{padding:20px 16px 10px}
+.just{display:flex;flex-wrap:wrap;gap:3px}
+.just .ph{flex:calc(var(--r)*10) 1 calc(var(--r)*112px);aspect-ratio:var(--r)}
+.just .ph.big{flex-basis:100%}
+@media(min-width:620px){.just .ph{flex-basis:calc(var(--r)*165px);max-width:max(calc(var(--r)*420px),calc((var(--r) - 1)*99999px),30%)}.just .ph.big{flex-basis:100%;max-width:none}}
+
+/* notes */
+.n1{display:block;text-decoration:none;color:inherit}
+.n1 img{width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:14px}
+.when{color:var(--golddeep);font-weight:700;font-size:17px}
+.n1 h2{margin:3px 0 8px;font-size:28px}
+.also{margin:0;padding:0;list-style:none;color:var(--soft)}
+.also li{padding:7px 0;border-top:1px solid var(--line);line-height:1.25}
+.nrow{display:flex;gap:14px;padding:15px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}
+.nrow div{flex:1}.nrow h3{margin-top:2px;line-height:1.18}
+.nrow img{width:92px;height:92px;object-fit:cover;flex:none}
+.story{padding:22px 16px 34px}
+.story h1{margin:4px 0 16px}
+.toc{border:solid var(--gold);border-width:2px 0;padding:6px 0;margin-bottom:22px}
+.toc button{display:block;width:100%;text-align:left;background:none;border:0;padding:9px 0;font-weight:500;color:var(--golddeep);line-height:1.2}
+.toc button+button{border-top:1px solid var(--line)}
+.txt{overflow-wrap:break-word}.txt>*{margin:0 0 14px}.txt h2{font-size:23px;margin-top:28px}
+.txt>h2:first-child{margin-top:0}
+.txt ul,.txt ol{padding-left:22px}.txt li{margin-bottom:6px}
+.txt .ph{width:100%}.txt img{width:100%;height:auto}.txt figure{margin-left:0;margin-right:0}
+.txt a{overflow-wrap:anywhere}
+.tb{overflow-x:auto}.tb table{border-collapse:collapse;width:100%;font-size:16.5px;line-height:1.2}.tb td,.tb th{border-top:1px solid var(--line);padding:8px 10px 8px 0;text-align:left;vertical-align:top}
+
+/* fixtures */
+.fx{display:grid;gap:2px}
+.fx div{padding:10px 0;border-top:1px solid var(--line)}
+.fx b{display:block;color:var(--golddeep);font-size:17px}
+.seg{display:flex;gap:3px}.seg button{flex:1;min-height:46px;border:0;background:var(--mist);font-weight:700;color:var(--brown)}
+.seg [aria-pressed=true]{background:var(--green);color:#fff}
+.box{background:var(--mist);padding:16px}
+
+/* tab bar */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--paper);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs div{max-width:760px;margin:0 auto;height:var(--tabs);display:grid;grid-template-columns:1fr 1fr 1.25fr 1fr 1fr;align-items:center}
+.tabs a,.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:100%;border:0;background:none;color:var(--soft);text-decoration:none;font-size:14.5px;font-weight:700;line-height:1}
+.tabs [aria-current]{color:var(--green);box-shadow:inset 0 3px 0 var(--gold)}
+.tabs .bookb{height:48px;margin:0 5px;border-radius:6px;background:var(--green);color:#fff;flex-direction:row;gap:6px;font-size:17px}
+.tabs.tight a,.tabs.tight button{font-size:12px}.tabs.tight svg{width:20px;height:20px}.tabs.tight .bookb{font-size:15px;margin:0 2px}.tabs.snug .bookb svg{display:none}
+
+/* pop-ups */
+dialog{border:0;padding:0;color:var(--ink)}
+dialog::backdrop{background:#0d211ab8}
+#book{width:100%;max-width:760px;margin:auto auto 0;background:var(--paper);padding:20px 16px calc(20px + env(safe-area-inset-bottom));border-top:4px solid var(--gold)}
+#book h2{margin-bottom:14px;padding-right:44px}
+#book .acts2{grid-template-columns:1fr}
+#book .btn small{display:block;font-weight:400;font-size:16px;margin-top:2px}
+.x{position:absolute;top:10px;right:8px;width:44px;height:44px;border:0;background:none;display:grid;place-items:center}
+#lb{width:100%;height:100%;max-width:none;max-height:none;background:#0a1511;color:#fff}
+#lb[open]{display:flex;flex-direction:column}
+#lb .track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+#lb .track::-webkit-scrollbar{display:none}
+#lb figure{flex:0 0 100%;margin:0;display:grid;place-items:center;scroll-snap-align:center;scroll-snap-stop:always;height:100%}
+#lb figure p{padding:0 30px;text-align:center}
+#lb figure img{max-width:100%;max-height:100%;object-fit:contain}
+#lb .cap{display:flex;gap:14px;align-items:center;min-height:64px;padding:10px 16px calc(14px + env(safe-area-inset-bottom));line-height:1.25}
+#lb .cap p{flex:1}#lb .cap a{color:var(--goldpale);font-weight:700}#lb .cap span{font-variant-numeric:lining-nums tabular-nums;color:#ffffffb8}
+#lb .hd{display:flex;justify-content:flex-end;padding:calc(4px + env(safe-area-inset-top)) 6px 0}#lb .x{position:static}
+#lb .ar{position:absolute;top:50%;translate:0 -50%;width:48px;height:64px;border:0;background:#0a1511a6;display:none;place-items:center;color:#fff}
+@media(hover:hover) and (min-width:620px){#lb .ar{display:grid}}
+#lb .p{left:0}#lb .n{right:0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></symbol>
+<symbol id="pics" viewBox="0 0 24 24"><path d="M3.500 5h17v14h-17zM4 16.500l5-5 4 4 2.500-2.500 4.500 4.500M15.500 9h.01"/></symbol>
+<symbol id="flag" viewBox="0 0 24 24"><path d="M8 20V4l9 4-9 4M4.500 20.500c2-1 9-1 11.500 0"/></symbol>
+<symbol id="news" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8.500 8h7M8.500 12h7M8.500 16h4"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="tel" viewBox="0 0 24 24"><path d="M5 4h4l1.500 5L8 10.500a12 12 0 005.500 5.500L15 13.500l5 1.500v4c0 .8-.7 1.300-1.500 1.200C10.500 19.500 4.500 13.500 3.800 5.500 3.700 4.700 4.200 4 5 4z"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><path d="M3.500 6h17v12.500h-17zM4 6.500l8 6.500 8-6.500"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 21c4.500-5 6.500-8.300 6.500-11.200A6.500 6.500 0 0012 3.300a6.500 6.500 0 00-6.500 6.500C5.500 12.700 7.500 16 12 21zM12 12a2.200 2.200 0 100-4.400 2.200 2.200 0 000 4.400z"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4.500 20.500c.7-4 3.500-6 7.500-6s6.800 2 7.500 6"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><path d="M12 15V4M8 7.500L12 3.500l4 4M6 11H5v9.500h14V11h-1"/></symbol>
+</defs></svg>
+<div id="app"><header class="bar" id="bar"></header><main id="main" tabindex="-1"></main></div>
+<nav class="tabs" aria-label="Main"><div>
+<a href="#/" data-t="home"><svg class="i"><use href="#home"/></svg>Home</a>
+<a href="#/photos" data-t="photos"><svg class="i"><use href="#pics"/></svg>Photos</a>
+<button class="bookb" data-book><svg class="i"><use href="#flag"/></svg>Book</button>
+<a href="#/news" data-t="news"><svg class="i"><use href="#news"/></svg>News</a>
+<a href="#/more" data-t="more"><svg class="i"><use href="#menu"/></svg>More</a>
+</div></nav>
+<dialog id="book" aria-labelledby="bookh"></dialog>
+<dialog id="lb" aria-label="Photo"></dialog>
+<script>
+'use strict';
+/* ---------- club details: change them here ---------- */
+const SITE='https://westwaterfordgolf.com/',BOOK='https://www.brsgolf.com/westwaterford/visitor_home.php',LOGIN='https://members.brsgolf.com/westwaterford/login';
+const TEL='tel:+3535843216',TELT='058 43216',MAIL='info@westwaterfordgolf.com';
+const MAPS='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent('West Waterford Golf Club, Dungarvan, X35 YP77');
+// The Albatross: winter hours from the club website. After WINTER_TO the app says to call instead, until new hours are put in here.
+const WINTER_TO='2027-03-31',HOURS=['11am to 9pm','Closed','Closed','12 noon to 9pm','12 noon to 9pm','12 noon to 9pm','11am to 9pm']; // Sunday first
+const SPECIAL=[{from:'2026-12-26',to:'2027-01-03',txt:'Open from 10am'}];
+// Shown under "Today at the club" between these dates only (from the club notes of 20 December 2026).
+const ONNOW=[
+ {from:'2026-12-26',to:'2026-12-28',t:'Open 4-person Champagne Scramble',d:'€6 members, €20 visitors',until:'Until 28 December'},
+ {from:'2026-12-30',to:'2027-01-01',t:'Open 3-person Scramble',d:'€6 members, €20 visitors',until:'Until 1 January'},
+ {from:'2026-12-20',to:'2027-03-14',t:'Race to St Patrick’s Day',d:'€6 members, €25 visitors',until:'Open singles, any day'}];
+/* ---------- photos: name, group, caption, width, height ---------- */
+const PH=[
+ ["aerial","course","Sunset over the course and the Brickey Valley",1200,674],
+ ["hills","course","Views to the hills from the green",1500,1000],
+ ["approach","course","An approach shot in evening light",1142,761],
+ ["redtree","course","Autumn colour on the course",1500,1000],
+ ["reeds","course","Over the water to the green",948,632],
+ ["redflag","course","On the green",1500,1000],
+ ["brickey","course","The river Brickey runs along one side of the course",1333,1000],
+ ["tee","course","Looking out across the valley",1000,667],
+ ["bunker","course","Bunker at the green",1500,1000],
+ ["12th","course","The 12th green",1396,836],
+ ["dusk","course","Last of the light",1500,1000],
+ ["lake","course","Water in play",1200,540],
+ ["panorama","course","Green with the hills behind",1265,577],
+ ["shade","course","Under the trees",1500,1000],
+ ["18th","course","The 18th green",1500,675],
+ ["summer","course","A summer evening",1062,708],
+ ["sun","course","Low sun through the trees",1499,1000],
+ ["2nd","course","The 2nd fairway from the air",1004,499],
+ ["oaks","course","Between the trees",1200,701],
+ ["burn","course","A carry to the green",930,620],
+ ["players","course","A group on the green",1500,700],
+ ["fairway","course","Back down the fairway",1200,540],
+ ["branches","course","Autumn on the course",1500,1000],
+ ["wide","course","Mountains on the skyline",1402,545],
+ ["clubhouse-air","club","The clubhouse from the air",1256,706],
+ ["clubhouse","club","The clubhouse",1500,1000],
+ ["clubhouse-top","club","The clubhouse and course from above",1500,843],
+ ["putting","club","The practice green",1021,681],
+ ["marquee","club","A marquee beside the clubhouse",1200,582],
+ ["restaurant","club","The restaurant",750,563],
+ ["evening","course","Evening on the course",1500,1000],
+ ["range","range","The Trackman driving range at night",1500,1335],
+ ["range-bays","range","The range bays",1200,1500],
+ ["range-screen","range","Choose a course to play on the Trackman screen",1200,1500],
+ ["range-night","range","Floodlit until 9pm",1125,1500],
+ ["shop","shop","In the Pro Shop",1023,1366],
+ ["shop-clubs","shop","Clubs and clothing",1077,1436],
+ ["shop-ping","shop","Shoes, bags and clothing",920,1226],
+ ["shop-balls","shop","Balls and gloves",935,1248],
+ ["map","map","Course layout",900,527]
+];
+const GROUPS=[['course','The course'],['club','Clubhouse'],['range','Driving range'],['shop','Pro Shop'],['days','Club days']];
+
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ic=n=>`<svg class="i" aria-hidden="true"><use href="#${n}"/></svg>`;
+const src=(n,s)=>window.PREVIEW?window.PREVIEW.p[n]:`photos/${n}${s?'-s':''}.webp`;
+const P=Object.fromEntries(PH.map(([n,g,c,w,h])=>[n,{n,g,c,w,h,r:w/h,s:src(n,1),b:src(n)}]));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+/* Irish time, wherever the phone is */
+const ymd=(d=new Date())=>{const p={};for(const x of new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Dublin',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d))p[x.type]=x.value;return`${p.year}-${p.month}-${p.day}`};
+const local=/^(localhost|127\.0\.0\.1)$/.test(location.hostname),today=()=>local&&new URLSearchParams(location.search).get('today')||ymd();
+const thisYear=()=>+today().slice(0,4),isDate=s=>/^20\d\d-\d\d-\d\d/.test(s);
+const day=(s,o={day:'numeric',month:'long',year:'numeric'})=>new Date(s.slice(0,10)+'T12:00:00Z').toLocaleDateString('en-IE',{timeZone:'UTC',...o});
+const inRange=x=>today()>=x.from&&today()<=x.to;
+const food=(t=today())=>SPECIAL.find(x=>t>=x.from&&t<=x.to)?.txt||(t<=WINTER_TO?HOURS[new Date(t+'T12:00:00Z').getUTCDay()]:'Call for hours');
+
+/* ---------- what the club website says: saved copy first, then the live one ---------- */
+let D={pages:{},posts:[]},ready=false,LOCAL={}; // LOCAL: 0 leaves a photo out; otherwise saved copies of photos in the notes (the club website doesn't let other sites show its photos)
+const plain=h=>new DOMParser().parseFromString(String(h),'text/html').body.textContent;
+const cells=t=>[...t.matchAll(/\[nectar_horizontal_list_item([\s\S]*?)\]/g)].map(m=>{const o={};for(const a of m[1].matchAll(/col_(\d)_content=[”″"“]([\s\S]*?)[”″"“](?=\s|$)/g))o[a[1]]=a[2].split(/<br\s*\/?>|\n/).map(x=>plain(x).trim()).filter(Boolean);return o});
+const decode=h=>{const t=document.createElement('textarea');t.innerHTML=String(h).replace(/<\/textarea/gi,'');return t.value};
+const EUR=/€\s?\d[\d,]*(?:\.\d\d)?/;
+function fees(raw){ // the page holds a list for each year: give this year's and any later ones, never an old one
+ const t=decode(raw),out={},marks=[...t.matchAll(/(20\d\d)(?:\s|<[^>]*>)+(?:green\s+fees?|rates|prices)|(?:green\s+fees?|rates|prices)(?:\s|<[^>]*>)+(?:for\s+)?(20\d\d)/gi)];
+ marks.forEach((m,i)=>{const e=s=>EUR.exec((s||[]).join(' '))?.[0].replace(/\s/,'')||'',y=+(m[1]||m[2]),rows=[];
+  for(const c of cells(t.slice(m.index,marks[i+1]?.index))){const r={d:c[1]?.[0],g:e(c[2]),s:e(c[3]),n:e(c[4])};if(!r.d||!r.g)continue;if(rows.some(x=>x.d===r.d))break;rows.push(r)}
+  if(rows.length>1&&y>=thisYear())out[y]??={y,rows}});
+ const a=Object.values(out).sort((a,b)=>a.y-b.y);return a.length?a:null}
+const members=raw=>{const t=decode(raw).replace(/<[^>]*>/g,' '),r=cells(decode(raw)).filter(c=>c[1]&&c[2]&&c[2].join().includes('€')).map(c=>[c[1].join(' '),c[2].flatMap(x=>x.split(' | ')).flatMap(x=>{const o=/^O(\d\d) Ma[lk]e (€\d+)\/Female (€\d+)$/.exec(x);return o?[`Over ${o[1]} men ${o[2]}`,`Over ${o[1]} ladies ${o[3]}`]:[x]})]);if(r.length<4)return null;r.y=+/until\s+(?:the\s+)?end\s+of\s+(20\d\d)/i.exec(t)?.[1]||0;r.levy=/incl\w*\.?\s+golf\s+ireland\s+levy/i.test(t);r.nw=EUR.exec(r.find(x=>/^new member/i.test(x[0]))?.[1].join(' '))?.[0]||'';return r};
+const MON='jan feb mar apr may jun jul aug sep oct nov dec'.split(' '),iso=(y,m,d)=>new Date(Date.UTC(y,m,d,12)).toISOString().slice(0,10);
+const DAYRE=/^((?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*\.?\s+\d{1,2}(?:st|nd|rd|th)?\s*[,–&-]*\s*(?:&\s*)?)+)([\s\S]*)$/i;
+const MN='(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)',ORD='(\\d{1,2})(?:st|nd|rd|th)',mon=s=>MON.indexOf(s.slice(0,3).toLowerCase());
+const HEADRE=new RegExp('^'+MN+'\\b\\.?,?\\s*(20\\d\\d)?(.*)$','i'),SPANRE=new RegExp('^((?:[a-z]{3,9}\\.?\\s+)?'+ORD+'\\s+'+MN+'\\b\\.?\\s*[–-]\\s*(?:[a-z]{3,9}\\.?\\s+)?'+ORD+'\\s+'+MN+'\\b\\.?)([\\s\\S]*)$','i'),INRE=new RegExp('\\b'+MN+'\\s+'+ORD+'\\b|\\b'+ORD+'\\s+(?:of\\s+)?'+MN+'\\b','i');
+function fixtures(raw){
+ const t=decode(raw),out=[];
+ t.split(/\[tab /).slice(1).forEach(part=>{
+  const name=/title=[”″"“](.*?)[”″"“]/.exec(part)?.[1]||'',body=new DOMParser().parseFromString(part.slice(part.indexOf(']')+1).replace(/\[\/?(?:vc_|tab|nectar_)[^\]]*\]/gi,''),'text/html').body,ev=[];let y=0,m=-1;
+  const at=(mo,d)=>iso(mo<m-6?y+1:y,mo,d); // a month early in the year, in a list for the end of one, is next year's
+  for(const el of body.querySelectorAll('h1,h2,h3,h4,h5,p')){const s=el.textContent.replace(/\s+/g,' ').trim(),big=/^H/.test(el.tagName),h=HEADRE.exec(s);let g;if(!s)continue;
+   if(h&&(big||h[2]&&!h[3].trim())){const n=mon(h[1]);y=h[2]?+h[2]:y&&n<m?y+1:y;m=n;continue}
+   if(big){y=0;continue} // a heading that isn't a month: leave out what's under it rather than date it wrongly
+   if(!y)continue;
+   const add=(w,t,from,to)=>ev.push({w:w.trim().replace(/\s*,/g,','),t:t.replace(/^[\s:–-]+/,'').trim(),from,to,mk:day(iso(y,m,1),{month:'long',year:'numeric'})});
+   if((g=SPANRE.exec(s))&&g[6].trim())add(g[1],g[6],at(mon(g[3]),+g[2]),at(mon(g[5]),+g[4]));
+   else if((g=DAYRE.exec(s))&&g[2].trim()){const ds=[...g[1].matchAll(/\d{1,2}/g)].map(Number),a=ds[0],b=ds[ds.length-1];add(g[1],g[2],iso(y,m,a),iso(y,b<a?m+1:m,b))}
+   else if(s.length<120&&(g=INRE.exec(s))){const d=at(mon(g[1]||g[4]),+(g[2]||g[3]));add(day(d,{day:'numeric',month:'long'}),s,d,d)}}
+  if(ev.length)out.push({name:name.replace(/ Fixtures$/i,''),ev})});
+ return out.length?out:null}
+const READ={8120:fees,7954:members,49823:fixtures};
+const read=id=>{const p=D.pages[id];try{return p?READ[id](p.h):null}catch{return null}};
+
+/* the notes are titled only with a date, so the headline is the first bold line inside */
+const DULL=/^(west waterford golf club\W+(?:club )?news.*|this week.?s events:?|mixed|gents|ladies|golf:?|visitors welcome|driving range|men.?s|results:?)$/i;
+const KEEP=new Set('P BR STRONG B EM I H2 H3 H4 H5 UL OL LI BLOCKQUOTE TABLE THEAD TBODY TR TH TD FIGURE FIGCAPTION IMG A SUP'.split(' ')),DROP=new Set('SCRIPT STYLE IFRAME OBJECT EMBED FORM INPUT BUTTON SELECT TEXTAREA SVG MATH NOSCRIPT TEMPLATE VIDEO AUDIO CANVAS LINK META TITLE'.split(' '));
+const hid=x=>x.hasAttribute('hidden')||/display\s*:\s*none|visibility\s*:\s*hidden|(?:left|top|right|text-indent|margin[a-z-]*)\s*:\s*-\d{3,}|(?:font-size|opacity|(?:max-)?height|width)\s*:\s*0(?:px|em|%)?\s*(?:;|!|$)/i.test(x.getAttribute('style')||''); // words hidden on the club website stay hidden here (a trick used by spam)
+function clean(html){ // only words, lists, tables, links and the club's own photos
+ const out=document.createElement('div');
+ const walk=(a,b)=>{for(const x of a.childNodes){
+  if(x.nodeType===3){b.append(x.data);continue}if(x.nodeType!==1)continue;
+  const t=x.nodeName.toUpperCase();if(DROP.has(t)||hid(x))continue;if(!KEEP.has(t)){walk(x,b);continue}
+  if(t==='IMG'){const u=(x.getAttribute('src')||'').replace(/^http:/,'https:');if(u.startsWith(SITE+'wp-content/')){const i=document.createElement('img'),l=LOCAL[u];if(l===0)continue;i.loading='lazy';i.src=l?l[0]:u;if(l){i.width=l[1];i.height=l[2];if(!l[3])i.dataset.nd=1}i.alt=x.getAttribute('alt')||'';b.append(i)}continue}
+  const e=document.createElement(/^H[2-5]$/.test(t)?'h2':t);
+  if(t==='A'){const u=x.getAttribute('href')||'';if(/^(https?:\/\/|mailto:|tel:)[^"'<>\s]+$/i.test(u)){e.href=u;if(/^http/i.test(u)){e.target='_blank';e.rel='noopener'}}}
+  walk(x,e);
+  if(t==='P'){const s=e.textContent.trim();if(!s&&!e.querySelector('img'))continue;
+   const only=[...e.childNodes].filter(n=>n.nodeName!=='BR'&&n.textContent.trim());
+   if(s&&s.length<140&&only.length&&only.every(n=>/^(STRONG|B)$/.test(n.nodeName))&&!e.querySelector('img')){const h=document.createElement('h2');h.textContent=s;b.append(h);continue}
+   if(/^(STRONG|B)$/.test(only[0]?.nodeName)&&only.length===2&&/^(EM|I)$/.test(only[1].nodeName)&&only[0].textContent.trim().length<140&&!e.querySelector('img')){const h=document.createElement('h2'),q=document.createElement('p');h.textContent=only[0].textContent.trim();q.append(only[1]);b.append(h,q);continue}}
+  if(t==='TABLE'){const w=document.createElement('div');w.className='tb';w.append(e);b.append(w)}else b.append(e)}};
+ walk(new DOMParser().parseFromString(String(html),'text/html').body,out);return out}
+let notes=[];
+const small=u=>u.replace(/(\/photos\/notes\/[^/]+)\.webp$/,'$1-s.webp'); // the photos kept with the app each have a small copy
+const goodPost=p=>Number.isInteger(p?.id)&&p.id>0&&isDate(p.date)&&typeof p.content?.rendered==='string'&&typeof p.title?.rendered==='string';
+function readNotes(){
+ notes=D.posts.map(p=>{try{if(!goodPost(p))return null;const b=clean(p.content.rendered),title=plain(p.title.rendered),m=/(\d{1,2})(?:st|nd|rd|th)?[\s.\-]*([A-Za-z]{3,9})[\s.\-]*(20\d\d)/.exec(title),mi=m?MON.indexOf(m[2].slice(0,3).toLowerCase()):-1;
+  const pd=p.date.slice(0,10),td=mi>=0?iso(+m[3],mi,+m[1]):pd,date=Math.abs(Date.parse(td)-Date.parse(pd))>20*864e5?pd:td,hs=[...b.querySelectorAll('h2')].map(h=>h.textContent.trim().replace(/[:.]$/,'')).filter(h=>!DULL.test(h));
+  const im=[...b.querySelectorAll('img')],imgs=im.filter(i=>!i.dataset.nd).map(i=>i.src),days=im.filter(i=>!i.dataset.nd).map(i=>({u:i.src,r:i.width&&i.height?i.width/i.height:1}));
+  return{id:p.id,date,link:String(p.link).startsWith(SITE)?p.link:SITE,head:hs[0]||(b.textContent.trim().slice(0,90)+'…'),also:[...new Set(hs.slice(1))],imgs,days}}catch{return null}}).filter(Boolean)}
+const API=SITE+'wp-json/wp/v2/';
+async function get(u){const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw r.status;return await r.json()}finally{clearTimeout(t)}}
+let last=0,busy=false,off={},miss={}; // off: the last try didn't get through; miss: pages that came back missing or not readable
+async function refresh(){
+ if(busy||window.PREVIEW||Date.now()-last<6e5)return;busy=true;const was=JSON.stringify([off,miss]);let changed=false;
+ const tag=a=>a.map(p=>p.id+(p.modified||'')).join();
+ const pages=get(API+'pages?include=8120,7954,49823&_fields=id,modified').then(async a=>{if(!Array.isArray(a))throw 0;const no={},same=Object.keys(READ).every(id=>{const m=a.find(x=>x?.id===+id)?.modified;return m&&m===D.pages[id]?.m&&read(id)});if(same){miss={};return}
+  a=await get(API+'pages?include=8120,7954,49823&_fields=id,modified,content');if(!Array.isArray(a))throw 0;for(const id in READ){const p=a.find(x=>x?.id===+id),h=p?.content?.rendered;let ok;try{ok=typeof h==='string'&&READ[id](h)}catch{}
+   if(!ok){no[id]=1;continue}if(h!==D.pages[id]?.h||p.modified!==D.pages[id].m){D.pages[id]={h,m:p.modified};changed=true}}miss=no});
+ const posts=get(API+'posts?categories=5&per_page=16&_fields=id,modified').then(async a=>{if(!Array.isArray(a)||!a.length)throw 0;if(tag(a)!==tag(D.posts)){a=await get(API+'posts?categories=5&per_page=16&_fields=id,date,modified,link,title,content');a=Array.isArray(a)?a.filter(goodPost):[];if(!a.length)throw 0;if(tag(a)!==tag(D.posts)){D.posts=a;changed=true}}D.at=today()});
+ const r=await Promise.allSettled([pages,posts]);busy=false;off={pages:r[0].status!=='fulfilled',posts:r[1].status!=='fulfilled'};
+ if(!off.pages&&!off.posts)last=Date.now();
+ if(changed||!off.posts)store.set('ww-data',D);
+ if(changed)readNotes();
+ if(changed||was!==JSON.stringify([off,miss]))redraw()}
+/* show what's new, or a new day, keeping the reader's place: once a photo or the booking box is closed */
+let shown='',stale=false;
+function redraw(){if($('lb').open||$('book').open){stale=true;return}stale=false;draw(true)}
+
+/* ---------- pieces ---------- */
+let sets=[];
+const pic=(n,set,extra='')=>`<button class="ph" data-ph="${set}:${n}" style="--r:${P[n].r.toFixed(3)}" ${extra} aria-label="${esc(P[n].c)}, enlarge"><img src="${P[n].s}" alt="" width="${P[n].w}" height="${P[n].h}" loading="lazy" decoding="async"></button>`;
+const addSet=a=>sets.push(a)-1;
+const gal=(...ns)=>{const s=addSet(ns.map(n=>P[n]));return`<div class="gal">${ns.map(n=>pic(n,s)).join('')}</div>`};
+const mail=(sub,body='')=>`mailto:${MAIL}?subject=${encodeURIComponent(sub)}${body?'&body='+encodeURIComponent(body):''}`;
+const call=(t='Call '+TELT)=>`<a class="btn line" href="${TEL}">${ic('tel')}${t}</a>`;
+const emailb=(t,sub,body)=>`<a class="btn line" href="${esc(mail(sub,body))}">${ic('mail')}${t}</a>`;
+const bookb=(c='')=>`<button class="btn ${c}" data-book>${ic('flag')}Book a tee time</button>`;
+const ext=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+const rows=a=>`<dl class="rows">${a.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${[v].flat().map(x=>`<i>${esc(x)}</i>`).join('')}</dd></div>`).join('')}</dl>`;
+const faq=a=>`<section><h2>Questions people ask</h2><div>${a.map(([q,t])=>`<details><summary>${q}</summary><p>${t}</p></details>`).join('')}</div></section>`;
+const WEB={8120:'green-fees/',7954:'membership/',49823:'fixtures/'};
+const since=id=>{const m=D.pages[id]?.m;return(isDate(m)?` Club website updated ${day(m)}.`:'')+(off.pages||miss[id]?` The latest couldn’t be read just now: ${ext(SITE+WEB[id],'check the club website')}.`:'')};
+const onNow=()=>ONNOW.filter(inRange);
+const tile=(h,p,t,s,w)=>`<a class="tile${w?' w':''}" href="#/${h}"><img src="${w?P[p].b:P[p].s}" alt="" loading="lazy" decoding="async"><b>${t}</b><span>${esc(s)}</span></a>`;
+const nrow=n=>`<a class="nrow" href="#/story/${n.id}"><div><span class="when">${day(n.date)}</span><h3>${esc(n.head)}</h3></div>${n.imgs[0]?`<img src="${esc(small(n.imgs[0]))}" alt="" loading="lazy">`:''}</a>`;
+const first=n=>`<a class="n1" href="#/story/${n.id}">${n.imgs[0]?`<img src="${esc(n.imgs[0])}" alt="">`:''}<span class="when">${day(n.date)}</span><h2>${esc(n.head)}</h2><ul class="also">${n.also.slice(0,4).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></a>`;
+const social=()=>`<div class="list">${[['https://www.facebook.com/wwgolfclub/','Facebook'],['https://www.instagram.com/west_waterford_golf_club','Instagram'],['https://twitter.com/westwaterfordgc','X (Twitter)'],[SITE,'Club website']].map(([u,t])=>ext(u,t+'<span>Open</span>')).join('')}</div>`;
+
+/* ---------- pages ---------- */
+const PAGES={
+home:{tab:'home',html(){
+ const f=read(8120)?.[0],wk=f?.rows.find(r=>/^mon.*fri/i.test(r.d)),we=f?.rows.find(r=>/^sat.*sun/i.test(r.d)),nx=f?.y>thisYear()?' in '+f.y:'',mb=read(7954),strip=['approach','reeds','redtree','range-bays','brickey','12th','bunker','clubhouse-top'],s=addSet(strip.map(n=>P[n]));
+ return`<section class="hero"><img class="bg" src="${P.aerial.b}" alt="" fetchpriority="high"><div class="lock"><img src="${window.PREVIEW?window.PREVIEW.swan:'icons/swan-white.png'}" alt="" width="76" height="104"><h1>West Waterford<br>Golf Club</h1><p>EST. 1993</p></div>
+<div class="acts">${bookb('gold')}<a class="btn line" href="${LOGIN}" target="_blank" rel="noopener">${ic('user')}Members’ login</a></div></section>
+<section class="today"><h2>${day(today(),{weekday:'long',day:'numeric',month:'long'})}</h2><div class="tl">
+<a href="#/range"><span>Trackman driving range</span><b>Open until 9pm</b></a><a href="#/food"><span>The Albatross restaurant</span><b>${esc(food())}</b></a>
+${onNow().map(x=>`<a href="#/fixtures"><span>${x.t}</span><b>${x.until}</b></a>`).join('')}</div></section>
+<nav class="wall" aria-label="Sections">
+${tile('membership','clubhouse-air','Membership',mb?.nw&&!(mb.y&&mb.y<thisYear())?`New members ${mb.nw} for year 1`:'Join the club',1)}
+${tile('course','hills','Golf course','18 holes, par 73')}
+${tile('fees','redflag','Green fees',wk&&we?`${wk.g} weekdays, ${we.g} weekends${nx}`:'Visitors welcome')}
+${tile('range','range','Driving range','Trackman bays, open until 9pm every night',1)}
+${tile('societies','dusk','Societies and corporate',wk?.s?`Over 16 people, from ${wk.s} each${nx}`:'Groups of all sizes')}
+${tile('food','restaurant','Bar and restaurant','The Albatross')}
+${tile('proshop','shop','Pro Shop and lessons','PGA Professional Colin O’Gorman')}
+${tile('members','clubhouse','Members’ area','Login, fixtures, spotlights')}
+</nav>
+<section class="sec"><div class="shead"><h2>Photos</h2><a href="#/photos">See all photos</a></div><div class="strip">${strip.map(n=>pic(n,s,'').replace('style="','style="aspect-ratio:'+P[n].r.toFixed(3)+';')).join('')}</div></section>
+${notes[0]?`<section class="sec"><div class="shead"><h2>Club notes</h2><a href="#/news">See all notes</a></div>${first(notes[0])}</section>`:''}
+<section class="sec"><blockquote>The best course in County Waterford, in my opinion, and there are a few good ones.<footer>Ivan Morris</footer></blockquote></section>
+<section class="sec end"><div class="shead"><h2>Find us</h2></div><p>Coolcormuck Valley, Dungarvan, Co. Waterford, X35 YP77</p><div class="acts2" style="margin-top:14px"><a class="btn" href="${MAPS}" target="_blank" rel="noopener">${ic('pin')}Directions</a>${call()}${emailb('Email the club','Enquiry')}</div></section>`}},
+
+photos:{tab:'photos',title:'Photos',html(){
+ const days=notes.flatMap(n=>n.days.map(x=>({s:small(x.u),b:x.u,r:x.r,c:'Club notes, '+day(n.date),story:n.id}))),g=PAGES.photos.g||'all';
+ const have=GROUPS.filter(([k])=>k!=='days'||days.length);
+ return`<div class="chips" role="group" aria-label="Choose photos">${[['all','All'],...have].map(([k,t])=>`<button data-g="${k}" aria-pressed="${k===g}">${t}</button>`).join('')}</div><div class="pics">${have.filter(([k])=>g==='all'||g===k).map(([k,t])=>{
+  const a=k==='days'?days:PH.filter(x=>x[1]===k).map(x=>P[x[0]]),s=addSet(a);
+  return`<section>${g==='all'?`<h2>${t}</h2>`:''}<div class="just">${a.map((p,i)=>p.n?pic(p.n,s).replace('class="ph"',i%5===0&&p.r>1.1?'class="ph big"':'class="ph"'):`<button class="ph${i%5===0&&p.r>1.1?' big':''}" data-ph="${s}:${i}" style="--r:${p.r.toFixed(3)}" aria-label="${esc(p.c)}, enlarge"><img src="${esc(p.s)}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div></section>`}).join('')}</div><div style="height:24px"></div>`}},
+
+news:{tab:'news',title:'Club notes',html(){
+ return`<div class="pg">${notes.length?`${first(notes[0])}<div>${notes.slice(1).map(nrow).join('')}</div>`:'<p>The club notes show here once the app can reach the club website.</p>'}
+${off.posts?`<p class="note">The club website can’t be reached just now. These are the notes saved on this phone${D.at?' on '+day(D.at):''}.</p>`:''}<p>${ext(SITE+'club-news/','Older notes on the club website')}</p></div>`}},
+
+story:{tab:'news',title:'Club notes',html(id){
+ const p=D.posts.find(x=>String(x.id)===id),n=notes.find(x=>String(x.id)===id);
+ if(!ready&&!n)return'<div class="pg"><p>Opening the notes…</p></div>';
+ if(!p||!n)return`<div class="pg"><h1>These notes aren’t on this phone</h1><p>${ext(SITE+'club-news/','Read the notes on the club website')}</p></div>`;
+ after=()=>{const T=$('txt'),b=clean(p.content.rendered);T.append(...b.childNodes);const h0=T.querySelector('h2');if(h0&&h0.textContent.trim().replace(/[:.]$/,'')===n.head&&h0===T.firstElementChild)h0.remove();const hs=[...T.querySelectorAll('h2')].filter(h=>!DULL.test(h.textContent.trim()));
+  if(hs.length>2){const c=$('toc');c.hidden=false;hs.forEach(h=>{const k=document.createElement('button');h.tabIndex=-1;k.textContent=h.textContent;k.onclick=()=>{h.focus({preventScroll:true});h.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};c.append(k)})}
+  const im=[...T.querySelectorAll('img')],s=addSet(im.map(i=>({s:i.src,b:i.src,c:'Club notes, '+day(n.date)})));im.forEach((i,k)=>{const a=i.closest('a');if(a&&!a.textContent.trim())a.replaceWith(...a.childNodes);const q=document.createElement('button');q.className='ph';q.dataset.ph=s+':'+k;q.setAttribute('aria-label',(i.alt||'Photo')+', enlarge');i.replaceWith(q);q.append(i)})};
+ return`<article class="story"><span class="when">${day(n.date)}</span><h1>${esc(n.head)}</h1><nav class="toc" id="toc" aria-label="In these notes" hidden></nav><div class="txt" id="txt"></div>
+<div class="acts2"><button class="btn line" data-share="${n.id}">${ic('share')}Share these notes</button><a class="btn line" href="${esc(n.link)}" target="_blank" rel="noopener">Read on the club website</a></div></article>`}},
+
+more:{tab:'more',title:'Everything at the club',html(){
+ const L=(h,t,s='')=>`<a href="#/${h}">${t}${s?`<span>${s}</span>`:''}</a>`;
+ return`<div class="pg"><section><h2>Play</h2><div class="list"><button data-book>Book a tee time</button>${L('course','Golf course','Par 73')}${L('fees','Green fees')}${L('range','Driving range','Until 9pm')}${L('proshop','PGA Professional and Pro Shop')}</div></section>
+<section><h2>Visit</h2><div class="list">${L('societies','Societies and corporate')}${L('food','Bar and restaurant',esc(food()))}${L('photos','Photos')}${L('contact','Contact and directions')}</div></section>
+<section><h2>Members</h2><div class="list">${L('membership','Become a member')}${ext(LOGIN,'Members’ login<span>BRS Golf</span>')}${L('fixtures','Fixtures')}${L('members','Member spotlights')}${L('news','Club notes')}</div></section>
+<section><h2>Follow the club</h2>${social()}</section>
+${matchMedia('(display-mode:standalone)').matches||navigator.standalone?'':`<section class="box" id="inst"><h3>Keep the app on your phone</h3>${installEv?`<button class="btn" data-install>Add to home screen</button>`:/iPhone|iPad/.test(navigator.userAgent)?'<p>In Safari, tap the Share button, then “Add to Home Screen”.</p>':'<p>Open your browser’s menu and choose “Add to Home screen” or “Install app”.</p>'}</section>`}
+<p class="note">© ${today().slice(0,4)} West Waterford Golf Club. ${ext(SITE+'privacy-policy/','Privacy policy')}</p></div>`}},
+
+membership:{title:'Membership',html(){const r=read(7954);
+ return`${gal('approach','reeds','clubhouse','range-bays','hills')}<div class="pg"><section><h1>Join West Waterford</h1><p class="lead">An 18-hole Eddie Hackett course in the Brickey Valley, a new Trackman driving range and a friendly club. No joining fee, and golfers of every level are welcome.</p>
+<div class="acts2">${`<a class="btn" href="${esc(mail('Membership enquiry','Hello,\n\nI would like to know more about membership.\n\nName:\nPhone:\nType of membership:\n'))}">${ic('mail')}Ask about joining</a>`}${call()}</div></section>
+${r?`<section><h2>${r.y?'Membership to the end of '+r.y:'Membership prices'}</h2>${rows(r)}<p class="note">${r.levy?'Golf Ireland levy included. ':''}The club can confirm the full cost, including any course levy, when you join.${since(7954)}</p></section>`:''}
+<section><h2>Why join</h2><ul class="ticks"><li>Online booking at any time, with great availability</li><li>Trackman driving range, open until 9pm each night</li><li>Reduced green fees for guests</li><li>Reduced green fees at Dungarvan and Gold Coast golf clubs</li><li>Men’s, ladies’ and junior competitions all year</li><li>The Albatross bar and restaurant</li></ul></section>
+<section class="box"><h3>New to golf?</h3><p>Get into Golf programmes for ladies and gents are a relaxed way to learn the game and meet people before joining.</p><a class="btn" href="${esc(mail('Get into Golf','Hello,\n\nWhen does the next Get into Golf programme start?\n\nName:\nPhone:\n'))}">Ask about the next start date</a></section>
+${faq([['Can I pay in instalments?','Yes, membership can be paid in monthly instalments.'],['Do I have to be a good golfer?','No. Golfers of all levels are welcome, and Get into Golf is made for beginners.'],['Can I get a handicap?','Yes. If you join without one, the club will help you get started.'],['Is there a joining fee?','No.']])}</div>`}},
+
+course:{title:'Golf course',html(){
+ const T=[['Blue',6736,'#2f62a8'],['White',6432,'#fff'],['Yellow',5965,'#efc832'],['Red',5383,'#bd3a32']];
+ return`${gal('hills','brickey','bunker','12th','redtree','18th','lake','2nd')}<div class="pg"><section><h1>The course</h1><p class="lead">Eighteen holes of parkland by Eddie Hackett. The river Brickey threatens a few of the back nine, and the Comeragh and Knockmealdown mountains stand behind the front half.</p><div class="acts2">${bookb()}<a class="btn line" href="#/fees">Green fees</a></div></section>
+<section><h2>Par 73, four sets of tees</h2><ul class="tee">${T.map(([n,y,c])=>`<li><span>${n}</span><i style="--c:${c};--w:${(y/6736*100).toFixed(1)}%"></i><b>${y.toLocaleString('en-IE')} yds</b></li>`).join('')}</ul></section>
+<section><h2>Course layout</h2>${pic('map',addSet([P.map]),'').replace('style="','style="aspect-ratio:900/527;')}<p class="note">Tap the map, then turn your phone on its side to see it larger.</p></section>
+<section><blockquote>There are certain courses which sum up the beauty and peacefulness of the Irish landscape, and few do it better than West Waterford.<footer>Destination Golf Ireland, 2023</footer></blockquote></section>
+<a class="btn line" href="#/photos">${ic('pics')}See all course photos</a></div>`}},
+
+fees:{title:'Green fees',html(){const f=read(8120);
+ return`${gal('redflag','reeds','panorama','sun')}<div class="pg"><section><h1>Green fees</h1><p class="lead">Visitors are welcome all year round, with the timesheet open 7 days a week.</p>${bookb()}</section>
+${f?f.map((f,i,a)=>`<section><h2>${f.y} rates</h2><table class="fee"><thead><tr><th></th><th scope="col">18 holes</th>${f.rows.some(r=>r.n)?'<th scope="col">9 holes</th>':''}<th scope="col">Society, over 16 people</th></tr></thead><tbody>${f.rows.map(r=>`<tr><th scope="row">${esc(r.d.replace(/Mon\W+Fri\.?/,'Mon to Fri').replace(/Sat\W+Sun\.?/,'Sat and Sun'))}</th><td>${esc(r.g)}</td>${f.rows.some(x=>x.n)?`<td>${esc(r.n)}</td>`:''}<td>${esc(r.s)}</td></tr>`).join('')}</tbody></table>${i===a.length-1?`<p class="note">Prices per person.${since(8120)}</p>`:''}</section>`).join(''):`<section>${call('Call for prices')}<p class="note">${since(8120)}</p></section>`}
+<section><h2>Hire</h2><p>Club sets, trolleys and buggies are for hire from the Pro Shop. Please book 48 hours ahead.</p>${call()}</section>
+<section class="box"><h3>Play and stay</h3><p>Accommodation packages are available with the Park Hotel, Dungarvan.</p><a class="btn line" href="tel:+3535842899">${ic('tel')}Call the Park Hotel</a></section></div>`}},
+
+range:{title:'Driving range',html(){
+ return`${gal('range','range-bays','range-screen','range-night')}<div class="pg"><section><h1>Trackman driving range</h1><p class="lead">Open until 9pm every night, for members, visitors and anyone picking up a club for the first time.</p><div class="acts2">${call('Call for bucket prices')}<a class="btn line" href="${MAPS}" target="_blank" rel="noopener">${ic('pin')}Directions</a></div></section>
+<section><h2>See every shot</h2><p>Trackman is the radar used on the world’s top tours. After each shot it shows you:</p><ul class="ticks"><li>Ball speed and club speed</li><li>Carry distance</li><li>Launch angle</li><li>Spin</li></ul><p>The free TrackMan app saves your numbers.</p></section>
+<section><h2>Play Adare Manor from the bay</h2><p>Play long and short game challenges, or a virtual round at Adare Manor, the 2027 Ryder Cup venue, for the price of a bucket of balls. It suits a night out with friends or a children’s party too.</p></section>
+<section class="box"><h3>Lessons on the range</h3><p>PGA Professional Colin O’Gorman coaches beginners and experienced players.</p><a class="btn" href="#/proshop">Lessons and the Pro Shop</a></section></div>`}},
+
+societies:{title:'Societies and corporate',html(){const f=(read(8120)||[]).map(x=>({y:x.y,s:x.rows.filter(r=>r.s)})).filter(x=>x.s.length);
+ return`${gal('dusk','evening','clubhouse-air','players','marquee')}<div class="pg"><section><h1>Societies and corporate days</h1><p class="lead">Whatever the size of your group, the club will help you plan an enjoyable, stress-free day. Just 5km from Dungarvan, with easy access from the N25.</p><div class="acts2"><a class="btn" href="${esc(mail('Society or corporate day','Hello,\n\nWe would like to plan a day at West Waterford.\n\nGroup name:\nNumber of people:\nPreferred date:\nFood afterwards (yes/no):\nName and phone:\n'))}">${ic('mail')}Plan your day</a>${call()}</div></section>
+${f.map((x,i)=>`<section><h2>${x.y} society rates</h2>${rows(x.s.map(r=>[r.d.replace(/Mon\W+Fri\.?/,'Monday to Friday').replace(/Sat\W+Sun\.?/,'Saturday and Sunday'),r.s+' a person']))}${i===f.length-1?`<p class="note">18 holes, for groups of more than 16.${since(8120)}</p>`:''}</section>`).join('')}
+<section><h2>What you get</h2><ul class="ticks"><li>18-hole Eddie Hackett course with mountain views</li><li>Trackman range for a warm-up or a challenge</li><li>Food and drinks at The Albatross after the round</li><li>A relaxed welcome for every group</li></ul></section>
+<section class="box"><h3>Weddings and functions</h3><p>The bar and restaurant suit small gatherings, and the grounds can take a marquee for bigger events such as weddings.</p>${emailb('Ask about a function','Function enquiry')}</section>
+${faq([['How big can a group be?','Groups of all sizes. Contact the club to confirm.'],['Can we eat after the round?','Yes, The Albatross looks after food and drinks.'],['Can we have practice and a competition?','Yes. Tell the Pro Shop what you’d like and they will help you plan it.']])}</div>`}},
+
+food:{title:'Bar and restaurant',html(){const t=today(),w=t<=WINTER_TO,sp=SPECIAL.find(x=>t<=x.to);
+ return`${gal('restaurant','clubhouse','clubhouse-top')}<div class="pg"><section><h1>The Albatross</h1><p class="lead">Restaurant and bar at the clubhouse, run by chef Athula KuruppuAchchige, who has over 32 years of international cooking behind him.</p><a class="btn" href="${TEL}">${ic('tel')}Book a table: ${TELT}, option 3</a></section>
+<section><h2>${w?'Winter hours':'Opening hours'}</h2>${w?rows([...(sp?[[`${day(sp.from,{day:'numeric',month:'short'})} to ${day(sp.to,{day:'numeric',month:'short'})}`,sp.txt.replace('Open from','From')+' daily']]:[]),['Monday and Tuesday','Closed'],['Wednesday to Friday','12 noon to 9pm'],['Saturday and Sunday','11am to 9pm'],['Sunday carvery','12 noon to 5pm']]):'<p>Please call for today’s hours.</p>'}</section>
+<section class="box"><h3>Parties and gatherings</h3><p>There is space for celebrations of every kind, five minutes from Dungarvan.</p>${call('Call about an event')}</section></div>`}},
+
+proshop:{title:'Pro Shop and lessons',html(){
+ return`${gal('shop','shop-clubs','shop-ping','shop-balls')}<div class="pg"><section><h1>Pro Shop and lessons</h1><p class="lead">PGA Professional Colin O’Gorman joined the club at the start of 2026. He plays on the PGA in Ireland circuit and has represented Ireland in the TGI Cup.</p><a class="btn" href="${TEL}">${ic('tel')}Book a lesson: ${TELT}</a></section>
+<section><h2>Coaching</h2><ul class="ticks"><li>One-to-one and group lessons for every standard</li><li>Custom club fitting</li><li>Trackman on the driving range</li></ul></section>
+<section><h2>In the shop</h2><p>PING, Callaway, TaylorMade, Titleist and Srixon, along with club repairs, clothing and a coffee before you tee off.</p></section></div>`}},
+
+members:{title:'Members’ area',html(){
+ return`${gal('clubhouse','putting','wide')}<div class="pg"><section><h1>Members’ area</h1><a class="btn" href="${LOGIN}" target="_blank" rel="noopener">${ic('user')}Members’ login (BRS Golf)</a><div class="list"><a href="#/fixtures">Fixtures</a><a href="#/news">Club notes${notes[0]?`<span>${day(notes[0].date,{day:'numeric',month:'long'})}</span>`:''}</a><a href="#/photos">Photos</a></div></section>
+<section><h2>Séamus Power</h2><p>West Waterford is the home club of Séamus Power, a multiple winner on the PGA Tour. He honed his game here before college golf at East Tennessee State University, and played for Ireland at the 2016 Rio Olympics.</p></section>
+<section><h2>Gary Hurley</h2><p>Gary Hurley represented West Waterford through an outstanding amateur career, and was on the winning Great Britain and Ireland Walker Cup team in 2015. He won the Andalucía Open on the Alps Tour in 2022 and qualified for the DP World Tour later that year.</p></section></div>`}},
+
+fixtures:{title:'Fixtures',html(){
+ const f=read(49823)||[],t=today(),i=Math.min(PAGES.fixtures.i??Math.max(0,f.findIndex(x=>x.ev.some(e=>e.to>=t))),Math.max(0,f.length-1)),ev=f[i]?.ev||[],up=ev.filter(e=>e.to>=t),old=PAGES.fixtures.old,show=old?ev:up,yr=(up[0]||ev[ev.length-1])?.from.slice(0,4);let mk='';
+ return`<div class="pg">${onNow().length?`<section><h2>On now</h2><div class="fx">${onNow().map(x=>`<div><b>${x.until}</b>${x.t}. ${x.d}.</div>`).join('')}</div>${bookb()}</section>`:''}
+${f.length?`<section><h2>${up.length||old?'Competitions '+yr:'Next season'}</h2><div class="seg" role="group" aria-label="Choose a list">${f.map((x,k)=>`<button data-fx="${k}" aria-pressed="${k===i}">${esc(x.name)}</button>`).join('')}</div>
+${!up.length?`<p>The ${yr} list has finished. The next one shows here once the club puts it on its website. ${ext(SITE+WEB[49823],'Check the club website')}</p>`:''}
+${show.map(e=>(e.mk!==mk?`<h3 style="margin-top:12px">${mk=e.mk}</h3>`:'')+`<div class="fx"><div><b>${esc(e.w)}</b>${esc(e.t)}</div></div>`).join('')}
+${ev.length>up.length?`<button class="btn line" data-old>${old?'Hide past dates':up.length?'Show past dates':`Show the ${yr} list`}</button>`:''}<p class="note">Dates can change.${since(49823)}</p></section>`:`<p>${ext(SITE+WEB[49823],'See the fixtures on the club website')}</p>`}</div>`}},
+
+contact:{title:'Contact and directions',html(){
+ return`${gal('clubhouse-top','clubhouse-air')}<div class="pg"><section><h1>Find us</h1><p class="lead">Coolcormuck Valley, Dungarvan, Co. Waterford, X35 YP77. Five minutes from Dungarvan town.</p><div class="acts2"><a class="btn" href="${MAPS}" target="_blank" rel="noopener">${ic('pin')}Directions</a>${call()}${emailb(MAIL.replace('@','@<wbr>'),'Enquiry')}</div></section>
+<section><h2>Who to ask for</h2>${rows([['Tee times, lessons and hire','Pro Shop, '+TELT],['A table at The Albatross',TELT+', option 3']])}</section><section><h2>Follow the club</h2>${social()}</section></div>`}}
+};
+
+/* ---------- moving about ---------- */
+let cur=null,fwd=true,installEv=null,after=null,depth=0,dead=new Set();const pos={}; // depth: how many pages back the app itself can go; dead: photos on this page that couldn't be loaded
+const route=()=>{const [p,a]=location.hash.replace(/^#\/?/,'').split('/');return Object.keys(PAGES).includes(p)?[p,a]:['home']};
+function draw(keep){
+ shown=today();dead=new Set();after=null;sets=[];
+ const [k,a]=route(),pg=PAGES[k],y=scrollY,M=$('main'),SL='.gal,.strip,.chips',FO='a,button,summary',all=s=>[...M.querySelectorAll(s)];
+ const was=keep===true&&{g:all(SL).map(e=>e.scrollLeft),o:all('details').map(e=>e.open),f:all(FO).indexOf(document.activeElement),t:document.activeElement?.textContent};
+ $('bar').hidden=k==='home';
+ const top=['photos','news','more'].includes(k),T=top||k==='fixtures'?'h1':'b';
+ $('bar').innerHTML=k==='home'?'':`<div class="${top?'top':''}">${top?'':`<button class="bk" data-back aria-label="Back">${ic('back')}</button>`}<${T}>${pg.title}</${T}><a href="#/" aria-label="Home"><img src="${window.PREVIEW?window.PREVIEW.gold:'icons/swan-gold.png'}" alt="" width="28" height="38"></a></div>`;
+ M.innerHTML=pg.html(a);after?.();
+ for(const i of all('img'))i.addEventListener('error',()=>{dead.add(i.src);(i.closest('.ph')||i).remove()},{once:true});
+ for(const t of document.querySelectorAll('[data-t]'))t.dataset.t===pg.tab?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current');
+ document.title=(pg.title?pg.title+' | ':'')+'West Waterford Golf Club';
+ if(was){all(SL).forEach((e,i)=>e.scrollLeft=was.g[i]||0);all('details').forEach((e,i)=>e.open=!!was.o[i]);const f=all(FO)[was.f];if(f&&f.textContent===was.t)f.focus({preventScroll:true});scrollTo(0,y)}
+}
+function go(){const h=location.hash||'#/';if(h===cur)return;if(history.state?.d==null)history.replaceState({d:cur===null?0:depth+1},'');depth=history.state.d;cur=h;draw();scrollTo(0,fwd?0:pos[h]||0);if(fwd)$('main').focus({preventScroll:true});fwd=false}
+addEventListener('scroll',()=>{if(cur!==null)pos[cur]=scrollY},{passive:true});
+addEventListener('popstate',()=>{for(const i of['lb','book'])if($(i).open)$(i).close();if(history.state?.pop)return history.back();go()}); // an entry left by a closed pop-up is stepped over
+addEventListener('hashchange',go);
+/* a phone set to bigger text: smaller words in the bar at the bottom, so they fit */
+const tabs=document.querySelector('.tabs');
+function fit(){const over=()=>[...tabs.querySelectorAll('a,button')].some(x=>{const r=document.createRange();r.selectNodeContents(x);return r.getBoundingClientRect().width>x.clientWidth-2});tabs.classList.remove('snug','tight');for(const c of['snug','tight'])if(over())tabs.classList.add(c)}
+addEventListener('resize',fit);document.fonts?.ready.then(fit);
+
+/* pop-ups: the phone's Back closes them, and a tap just after one opens or closes is ignored, so a double tap can't reach through */
+let quiet=0;const hush=()=>quiet=performance.now()+350;
+addEventListener('click',e=>{if(e.detail&&performance.now()<quiet){e.preventDefault();e.stopPropagation()}},true);
+function pop(L){
+ const id=Date.now();hush();L.showModal();history.pushState({pop:id,d:depth},'');
+ L.onclose=()=>{hush();const back=()=>{if(history.state?.pop===id)history.back()};if(L.out)setTimeout(back,600);else back();L.out=false;if(stale)redraw()}; // out: a link to the phone or another site was tapped, so let it open first
+}
+
+/* photos full screen */
+let set=[],at=0;
+function openPh(s,k){
+ const full=sets[s]||[],hit=/^\d+$/.test(k)&&!full[0]?.n?full[+k]:full.find(p=>p.n===k),gone=p=>dead.has(new URL(p.s,location.href).href);
+ set=full.filter(p=>p===hit||!gone(p));at=Math.max(0,set.indexOf(hit));if(!set.length)return;
+ const L=$('lb');let aim=at,rest;
+ L.innerHTML=`<div class="hd"><button class="x" aria-label="Close">${ic('x')}</button></div><div class="track">${set.map(()=>'<figure></figure>').join('')}</div><button class="ar p" aria-label="Previous photo">${ic('back')}</button><button class="ar n" aria-label="Next photo">${ic('next')}</button><div class="cap" aria-live="polite"></div>`;
+ pop(L);
+ const T=L.querySelector('.track'),X=L.querySelector('.x');
+ const show=()=>{for(const j of[at,at+1,at-1]){const f=T.children[j];if(f&&!f.firstChild){const i=new Image(),q=set[j];i.onerror=()=>{i.onerror=()=>{f.innerHTML='<p>This photo can’t be shown just now.</p>'};i.src=q.s};i.src=q.b;i.alt=q.c;f.append(i)}} // no signal: the small copy, if that's on the phone
+  const p=set[at],P0=L.querySelector('.p'),N0=L.querySelector('.n');L.querySelector('.cap').innerHTML=`<p>${esc(p.c)}${p.story?` <a href="#/story/${p.story}">Read them</a>`:''}</p><span>${at+1} of ${set.length}</span>`;
+  if(document.activeElement===(at?at<set.length-1?0:N0:P0))X.focus();P0.style.visibility=at?'':'hidden';N0.style.visibility=at<set.length-1?'':'hidden'};
+ show();T.scrollLeft=at*T.clientWidth;
+ T.onscroll=()=>{clearTimeout(rest);rest=setTimeout(()=>aim=at,200);const n=Math.round(T.scrollLeft/T.clientWidth);if(n!==at&&set[n]){at=n;show()}};
+ const mv=d=>{aim=Math.max(0,Math.min(set.length-1,aim+d));T.scrollTo({left:aim*T.clientWidth,behavior:'smooth'})};
+ L.querySelector('.p').onclick=()=>mv(-1);L.querySelector('.n').onclick=()=>mv(1);X.onclick=()=>L.close();
+ L.onkeydown=e=>{if(e.key==='ArrowRight')mv(1);if(e.key==='ArrowLeft')mv(-1)};
+}
+function openBook(){
+ const B=$('book');
+ B.innerHTML=`<button class="x" aria-label="Close">${ic('x')}</button><h2 id="bookh">Book a tee time</h2><div class="acts2"><a class="btn" href="${BOOK}" target="_blank" rel="noopener"><span>Visitors<small>Book online</small></span></a><a class="btn line" href="${LOGIN}" target="_blank" rel="noopener"><span>Members<small>Log in to BRS Golf</small></span></a>${call('Call the Pro Shop')}</div>`;
+ B.querySelector('.x').onclick=()=>B.close();
+ B.onclick=e=>{if(e.target.closest('a')){B.out=true;B.close();return}const r=B.getBoundingClientRect();if(e.target===B&&(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right))B.close()};pop(B);
+}
+document.addEventListener('click',e=>{
+ const q=s=>e.target.closest(s);let x;
+ if(q('a[href^="#/"]')){fwd=true;const a=q('a[href^="#/"]');if($('lb').open){e.preventDefault();$('lb').close();history.replaceState({d:depth+1},'',a.getAttribute('href'));go();return}
+  if(a.getAttribute('href')===(location.hash||'#/')){e.preventDefault();scrollTo({top:0,behavior:'smooth'});fwd=false}return}
+ if(q('[data-book]'))return openBook();
+ if(x=q('[data-ph]')){const v=x.dataset.ph,i=v.indexOf(':');return openPh(+v.slice(0,i),v.slice(i+1))}
+ if(q('[data-back]')){if(depth>0)history.back();else{fwd=true;history.replaceState({d:0},'','#/');go()}return}
+ if(x=q('[data-g]')){PAGES.photos.g=x.dataset.g;draw();scrollTo(0,0);const b=$('main').querySelector(`[data-g="${x.dataset.g}"]`);b.scrollIntoView({inline:'center',block:'nearest'});b.focus({preventScroll:true});return}
+ if(x=q('[data-fx]')){PAGES.fixtures.i=+x.dataset.fx;return draw(true)}
+ if(q('[data-old]')){PAGES.fixtures.old=!PAGES.fixtures.old;return draw(true)}
+ if(q('[data-install]')){installEv?.prompt();installEv=null;return draw(true)}
+ if(x=q('[data-share]')){const n=notes.find(v=>v.id===+x.dataset.share),d={title:'West Waterford Golf Club',text:n.head,url:n.link};
+  if(navigator.share)navigator.share(d).catch(()=>{});else navigator.clipboard?.writeText(n.link).then(()=>x.lastChild.textContent='Link copied',()=>{})}
+});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e;if(route()[0]==='more')draw(true)});
+
+(async()=>{
+ // show what's on the phone straight away, then the copy that comes with the app, then the club website
+ const usable=d=>d&&typeof d.pages==='object'&&d.pages&&Array.isArray(d.posts)&&d.posts.length;
+ const s=store.get('ww-data');if(usable(s))D=s;
+ if('scrollRestoration'in history)history.scrollRestoration='manual';
+ if(history.state?.pop)history.back(); // reopened with a pop-up's entry on top
+ let seed=window.PREVIEW?.seed;if(seed)LOCAL=seed.imgs||{};readNotes();if(!seed||notes.length)go();
+ if(!seed)try{seed=await get('seed.json')}catch{}
+ if(usable(seed)){LOCAL=seed.imgs||{};if(!notes.length||(seed.at||'')>(D.at||''))D=seed;for(const k in seed.pages)if(!read(k))D.pages[k]=seed.pages[k]}
+ ready=true;readNotes();if(cur===null)go();else draw(true);refresh();
+ addEventListener('online',()=>{if(dead.size)redraw();refresh()});document.addEventListener('visibilitychange',()=>{if(!document.hidden){refresh();if(shown!==today())redraw()}});
+ setInterval(()=>{if(shown!==today()&&!stale)redraw()},6e4);
+ if('serviceWorker'in navigator&&location.protocol==='https:'&&!window.PREVIEW){
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{for(const i of document.images)if(i.complete&&i.naturalWidth&&i.src.includes('/photos/'))fetch(i.src).catch(()=>{})},{once:true}); // keep the photos already on screen for when there's no signal
+  navigator.serviceWorker.register('sw.js').catch(()=>{})}
+})();
+</script>
+</body>
+</html>

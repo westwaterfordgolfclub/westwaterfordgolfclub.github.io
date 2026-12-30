@@ -1,0 +1,51 @@
+# Notes for Claude
+
+Standing rules for this app. Read this first, and update it in the same change when a rule or the setup changes.
+This repository is public: nothing private here, no passwords, no personal details.
+
+## What this is
+
+The West Waterford Golf Club app: one HTML file, no build step, on GitHub Pages from `main`.
+Test address: https://westwaterfordgolfclub.github.io/. Final address, once the club's website person has set it up:
+https://app.westwaterfordgolf.com/. Members are told about the app only when the final address works.
+The custom domain is set in GitHub's Pages settings only when the club's website person is ready to add the DNS record
+(CNAME `app` to `westwaterfordgolfclub.github.io`): once it's set, the test address forwards to it and nothing opens until
+the record is there.
+How it works, and what is changed by hand, is in `README.md`.
+
+## Working with the owner
+
+- The owner is not a developer: explain in plain language, no jargon.
+- Visual or feature changes: send screenshots first, and go live only when the owner says so.
+- Bug fixes may go live straight away. Say what changed.
+- No pull requests unless asked. Never ask for, or handle, passwords.
+- Keep this app apart from the Munster GAA apps: never on their address (their staff login is stored there).
+
+## Rules
+
+- The club is happy for its photos to be used, the Junior Sixes group photo and photos in new notes included
+  (30 Dec 2026; the owner checked with the club officers and the club's website person).
+- Children's names are never readable in a photo kept here: in the Junior Sixes photo the names on the certificates are
+  blurred. If a kept photo is replaced, give it a new file name and change `PHOTOS` in `sw.js`, so phones drop the old one.
+- The club website refuses to show its photos on other sites. Don't work around that: the club allows the app's address.
+- Prices come from the club website, never typed in. Its green fees page can hold two years of rates: Home shows this
+  year's, the Green fees and Societies pages show this year's and any later ones, and an old year is never shown.
+  The membership heading takes its year from the page too. If a page can't be read, the app says so and links to it.
+- A note's title gives its date, but the posting date is used when the two are over 20 days apart (the club has typed the
+  wrong year or month). Words hidden on the club website stay hidden (`hid`): that site has had hidden spam.
+- The phone's Back closes a photo or the booking box: `pop()` gives each its own history entry, and `depth` (kept in
+  `history.state.d`) tells the app's own arrow whether there's a page to go back to. Taps within 0.35 seconds of a pop-up
+  opening or closing are ignored: a double tap on Book used to ring the club.
+- A phone set to bigger text gets smaller words in the bottom bar (`fit()`).
+- `redraw()` keeps the reader's place (scroll, open questions, galleries) and waits until a pop-up is closed.
+- `westwaterfordgolf.com` refuses requests that claim to be a browser but aren't: use plain `curl` to read it.
+
+## Waiting on the club
+
+- The last day of the Race to St Patrick's Day (`ONNOW` has 14 March 2027; the notes say only "mid-March").
+- Whether the €25 course levy is on top of the €500 new member price. The Albatross's hours after the winter.
+- Allowing the app's address to show the website's photos.
+
+## Testing
+
+Playwright with a local web server, with westwaterfordgolf.com mocked. `?today=YYYY-MM-DD` sets the date on localhost only.

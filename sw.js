@@ -1,0 +1,44 @@
+// Keeps the app opening with no signal: its files are stored on the phone after the first visit.
+// Change VERSION whenever new files are published.
+const VERSION = 'ww-v6';
+const PHOTOS = 'ww-photos-2'; // photos are kept as they are looked at, the newest 160
+const FILES = ['./', 'index.html', 'manifest.webmanifest',
+  'fonts/alegreya-sans-latin-400-normal.woff2', 'fonts/alegreya-sans-latin-500-normal.woff2',
+  'fonts/alegreya-sans-latin-700-normal.woff2', 'fonts/alegreya-sans-latin-800-normal.woff2',
+  'seed.json', 'icons/swan-gold.png', 'icons/swan-white.png', 'icons/icon-192.png', 'icons/icon-512.png',
+  'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
+self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(f => new Request(f, {cache: 'no-cache'})))).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys()
+  .then(ks => Promise.all(ks.filter(k => k.startsWith('ww-') && k !== VERSION && k !== PHOTOS).map(k => caches.delete(k))))
+  .then(() => self.clients.claim())));
+const HOME = new URL('./', self.registration.scope).pathname;
+self.addEventListener('fetch', e => {
+  const req = e.request, url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== location.origin || !url.pathname.startsWith(HOME)) return;
+  if (req.mode === 'navigate') {
+    if (url.pathname !== HOME && url.pathname !== HOME + 'index.html') return;
+    const saved = () => caches.match('index.html');
+    const net = fetch(req).then(r => {
+      if (r.type === 'opaqueredirect') return r; // the app has moved to a new address: follow it there, don't open the old saved copy
+      if (!r.ok) return saved().then(h => h || r);
+      const copy = r.clone(); caches.open(VERSION).then(c => c.put('index.html', copy)); return r; });
+    net.catch(() => {});
+    const slow = new Promise(r => setTimeout(r, 4000)).then(saved).then(h => h || net); // a weak signal: open the saved app
+    e.respondWith(Promise.race([net, slow]).catch(saved));
+    return;
+  }
+  if (url.pathname.includes('/photos/')) {
+    e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => {
+      if (r.ok) { const copy = r.clone(); caches.open(PHOTOS).then(async c => { await c.put(req, copy);
+        const ks = await c.keys(); for (const k of ks.slice(0, Math.max(0, ks.length - 160))) await c.delete(k); }); }
+      return r; })));
+    return;
+  }
+  if (url.pathname === HOME + 'seed.json') { // the newest copy when there's a signal, so it's never older than the page
+    const saved = () => caches.match('seed.json'), net = fetch(req).then(r => r.ok ? r : saved().then(h => h || r));
+    net.catch(() => {});
+    e.respondWith(Promise.race([net, new Promise(r => setTimeout(r, 4000)).then(saved).then(h => h || net)]).catch(saved));
+    return;
+  }
+  e.respondWith(caches.match(req).then(hit => hit || fetch(req)));
+});
