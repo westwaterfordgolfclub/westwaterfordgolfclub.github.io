@@ -6,8 +6,8 @@ One page (`index.html`), no build step. It installs to a phone's home screen and
 `seed.json` is the copy it starts with.
 
 **Changed by hand, at the top of the script in `index.html`:** booking links, phone and email, The Albatross's hours
-(`HOURS`, `SPECIAL`; after `WINTER_TO` the app says "Call for hours"), and the open events under today's date (`ONNOW`,
-each with its own last day).
+(`HOURS`, `SPECIAL`; after `WINTER_TO` the app says "Call for hours"), the open events under today's date (`ONNOW`,
+each with its own last day), and the club's officers (`OFFICERS`, once a year after the AGMs in October).
 
 **Photos** are in `photos/`: each has a large copy and a small one (`-s`), listed in `PH` with its caption.
 Those in `photos/notes/` have a small copy too. The club website doesn't let other sites show its photos, so photos in new notes appear only once the club

@@ -255,6 +255,9 @@ const ONNOW=[
  {from:'2026-12-20',to:'2027-03-14',t:'Race to St Patrick’s Day',d:'€6 members, €25 visitors',until:'Open singles, any day',home:'Open singles'}];
 // special events, typed in from a poster. fx, hm: the first day on the Fixtures page and in Home's list; they go by themselves after the last day.
 // On the day(s) Home shows that day's competition (home, r) in place of the event's (home, when)
+// the club's officers, typed in from the club notes of 5 and 26 October 2026: change them by hand each year, after the AGMs in October
+const OFFICERS={y:2027,list:[['President','Denis Herlihy'],['Captain','Liam O’Brien'],['Lady Captain','Úna Mulligan'],['Vice Captain','Michael O’Keeffe'],['Lady Vice Captain','Geraldine Curran'],['Junior Captain','Keelan Cotter']],
+ note:'The President serves for 2027 and 2028.'};
 const EVENTS=[{fx:'2026-12-30',hm:'2027-01-02',t:'Dungarvan Lions Club Charity Golf Weekend',home:'Lions Club Golf Weekend',when:'7 to 10 January',d:'€10 per entry. All proceeds go to Dungarvan Lions Club.',img:'photos/lions-2027.webp',w:900,h:1137,days:[
  {from:'2027-01-07',to:'2027-01-09',w:'Thursday 7 to Saturday 9 January',t:'13-Hole Singles',home:'Lions Club 13-Hole Singles',r:'€10 entry'},
  {from:'2027-01-10',to:'2027-01-10',w:'Sunday 10 January',t:'Team Scramble',n:'Draw for partners, shotgun start',home:'Lions Club Team Scramble',r:'€10 entry'}]}];
@@ -529,6 +532,7 @@ ${tile('societies','players','Societies and corporate',wk?.s?`Over 16 people,\nf
 ${tile('food','restaurant','Bar and restaurant','The Albatross')}
 ${tile('proshop','shop','Pro Shop and lessons','PGA Professional\nColin O’Gorman')}
 ${tile('members','clubhouse','Members’ area','Login, fixtures, spotlights')}
+${tile('officers','evening',OFFICERS.y+' Officers','President, Captains and Vice Captains',1)}
 </nav>
 ${notes[0]?`<section class="sec"><div class="shead"><h2>Club notes</h2><a href="#/news">See all notes</a></div>${first(notes[0])}<div>${notes.slice(1,3).map(nrow).join('')}</div></section>`:''}
 <section class="sec"><div class="shead"><h2>Photos</h2><a href="#/photos">See all photos</a></div><div class="strip">${strip.map(n=>pic(n,s,'').replace('style="','style="aspect-ratio:'+P[n].r.toFixed(3)+';')).join('')}</div></section>
@@ -560,7 +564,7 @@ more:{tab:'more',title:'Everything at the club',html(){
  const L=(h,t,s='')=>`<a href="#/${h}">${t}${s?`<span>${s}</span>`:''}${arw('next')}</a>`;
  return`<div class="pg"><section><h2>Play</h2><div class="list"><button data-book>Book a tee time${arw('next')}</button>${L('course','Golf course','Par 73')}${L('fees','Green fees')}${L('range','Driving range','Until 9pm')}${L('proshop','PGA Professional and Pro Shop')}</div></section>
 <section><h2>Visit</h2><div class="list">${L('societies','Societies and corporate')}${L('food','Bar and restaurant',esc(food()))}${L('photos','Photos')}${L('contact','Contact and directions')}</div></section>
-<section><h2>Members</h2><div class="list">${L('membership','Become a member')}${ext(LOGIN,'Members’ login<span>BRS Golf</span>'+arw('out'))}${L('fixtures','Fixtures')}${L('members','Member spotlights')}${L('news','Club notes')}</div></section>
+<section><h2>Members</h2><div class="list">${L('membership','Become a member')}${ext(LOGIN,'Members’ login<span>BRS Golf</span>'+arw('out'))}${L('fixtures','Fixtures')}${L('officers',OFFICERS.y+' Officers')}${L('members','Member spotlights')}${L('news','Club notes')}</div></section>
 <section><h2>Follow the club</h2>${social()}</section>
 ${matchMedia('(display-mode:standalone)').matches||navigator.standalone?'':`<section class="box" id="inst"><h3>Keep the app on your phone</h3>${installEv?`<button class="btn" data-install>Add to home screen</button>`:/iPhone|iPad/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1?'<p>In Safari, tap the Share button, then “Add to Home Screen”.</p>':'<p>Open your browser’s menu and choose “Add to Home screen” or “Install app”.</p>'}</section>`}
 <p class="note">© ${today().slice(0,4)} West Waterford Golf Club. ${ext(SITE+'privacy-policy/','Privacy policy')}</p></div>`}},
@@ -615,6 +619,9 @@ members:{title:'Members’ area',html(){
  return`${gal('clubhouse','putting','wide')}<div class="pg"><section><h1>Members’ area</h1><a class="btn" href="${LOGIN}" target="_blank" rel="noopener">${ic('user')}Members’ login (BRS Golf)</a><div class="list"><a href="#/fixtures">Fixtures${arw('next')}</a><a href="#/news">Club notes${notes[0]?`<span>${day(notes[0].date,{day:'numeric',month:'long'})}</span>`:''}${arw('next')}</a><a href="#/photos">Photos${arw('next')}</a></div></section>
 <section><h2>Séamus Power</h2><p>West Waterford is the home club of Séamus Power, a multiple winner on the PGA Tour. He honed his game here before college golf at East Tennessee State University, and played for Ireland at the 2016 Rio Olympics.</p></section>
 <section><h2>Gary Hurley</h2><p>Gary Hurley represented West Waterford through an outstanding amateur career, and was on the winning Great Britain and Ireland Walker Cup team in 2015. He won the Andalucía Open on the Alps Tour in 2022 and qualified for the DP World Tour later that year.</p></section></div>`}},
+
+officers:{title:OFFICERS.y+' Officers',html(){
+ return`${gal('evening','clubhouse-top','18th')}<div class="pg"><section><h1>${OFFICERS.y} Officers</h1>${rows(OFFICERS.list)}<p class="note">${OFFICERS.note}</p></section></div>`}},
 
 fixtures:{tab:'fixtures',title:'Fixtures',html(){
  const f=read(49823)||[],t=today(),i=Math.min(PAGES.fixtures.i??Math.max(0,f.findIndex(x=>x.ev.some(e=>e.to>=t))),Math.max(0,f.length-1)),ev=f[i]?.ev||[],up=ev.filter(e=>e.to>=t),old=PAGES.fixtures.old,show=old?ev:up,yr=(up[0]||ev[ev.length-1])?.from.slice(0,4);let mk='';
