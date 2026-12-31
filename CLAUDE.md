@@ -218,6 +218,14 @@ How it works, and what is changed by hand, is in `README.md`.
   pulls the page down from the top (iPhone home screen apps have no pull to refresh of their own; nothing shows on screen).
   Until 31 Dec 2026 an open app looked only every 5 minutes: the owner's brother had to close it to see a change. Plain
   reads, not a connection held open: the free plan allows only 100 of those at a time.
+- "Checking The Course…" (live 31 Dec 2026, the owner's choice from a mock-up): when the app opens, or comes back to the
+  screen more than 2 minutes after it last got an answer, the strip says this until the fresh answer is in (`cChk`, `chk()`;
+  about a second and a half for an Open, which waits for the website, and half a second for a Closed). Until then the saved
+  answer showed first, so a morning's Open could show after the course had closed, and each day's first opening said to call
+  the Pro Shop for that moment. If the read fails (up to 12 seconds on a weak signal) the saved answer shows with its "No
+  signal" line; a phone that says it has no signal gets that at once. Never on the reads a timer makes, so the strip
+  doesn't flicker while someone is looking at it. Room is kept for the note the answer will most likely have (`cGuess()`),
+  so the photo and the buttons stay where they are.
 - If a send fails after staff have left the hidden page, it says so when they go back, with what they picked and typed.
 - The hidden page, `#/status`: ten quick taps on the photo at the top of Home, or on the swan at the top right of another
   page. Not linked anywhere. Staff sign in once on each phone. The ten taps are not the protection: the login is.
@@ -237,11 +245,6 @@ How it works, and what is changed by hand, is in `README.md`.
 ## Waiting on the club
 
 - A Course Status page on the club website, and who updates it each morning.
-- The owner to decide (asked 31 Dec 2026): when the app opens it shows the answer it saved last time for a moment (a
-  second or so; up to about 12 on a weak signal) until the fresh one arrives, so a saved Open can show briefly after
-  the course has closed. The other way, Home would say "Is The Course Open? Call the Pro Shop" for that moment on every
-  opening. Left as it is unless the owner says otherwise.
-
 - The last day of the Race to St Patrick's Day (`ONNOW` has 14 March 2027; the notes say only "mid-March").
 - The last day of Colin's Qi4D woods offer (`PROMO` has 31 January 2027; the poster gives none).
 - When the Spider Tour-X putters should come off (`PROMO` has 31 March 2027).

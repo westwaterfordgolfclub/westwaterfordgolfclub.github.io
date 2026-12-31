@@ -65,7 +65,7 @@ img{display:block;max-width:100%}
 @media(max-width:399px){.front .btn svg{display:none}}@media(max-width:345px){.front .btn{font-size:17px}}
 .cst{display:grid;grid-template-columns:1fr fit-content(52%);align-items:center;column-gap:12px;padding:7px 16px;min-height:42px;color:#fff;text-decoration:none}
 .cst b{font-size:19px;line-height:1.2;display:flex;align-items:center;gap:9px}.cst i{width:11px;height:11px;border-radius:50%;background:currentColor;flex:none}.cst span{font-size:16px;font-weight:500}.cst em{grid-column:1/-1;font-style:normal;font-size:16px;font-weight:500;line-height:1.25;margin:1px 0 1px 20px;overflow-wrap:anywhere}
-.ok{background:#2c7a4b}.no{background:#a5342b}.na{background:#5d5346}.cst.na span{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.ok{background:#2c7a4b}.no{background:#a5342b}.na{background:#5d5346}.chk i{animation:chk 1.3s ease-in-out infinite}@keyframes chk{50%{opacity:.25}}.chk{position:relative}.chk::before{content:"\200b";font-size:19px;line-height:1.2}.chk b{position:absolute;inset:0 16px}.chk em{visibility:hidden}@media(prefers-reduced-motion:reduce){.chk i{animation:none}}.cst.na span{font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .st .lock{min-height:clamp(240px,calc(66svh - 202px),370px);padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:13px}.nt .lock{min-height:clamp(0px,calc(66svh - 224px),370px)}.st .lock .sw{height:78px}.front.st .acts{padding-top:12px}.st+.today{padding:11px 16px 16px}.st+.today .tl>a{padding:6.5px 0}
 #stp{display:grid;gap:12px}#stp>*{margin:0}#stp form{display:grid;gap:8px}#stp label{font-weight:700;color:var(--brown);margin-top:4px}#stp input{width:100%;height:50px;padding:8px 12px;border:1.5px solid #8b8273;border-radius:6px;background:#fff;color:var(--ink);font:inherit;font-size:18px}#stp form .btn{margin-top:8px}#stp .stw{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px}#stp input[type=time]{width:160px;-webkit-appearance:none;appearance:none;text-align:left}#stp .hint{margin-top:-4px}
 .stb{display:grid;gap:12px}.stb button{-webkit-tap-highlight-color:transparent;display:flex;align-items:center;gap:14px;height:66px;padding:0 18px;border:0;border-radius:8px;color:#fff;font:inherit;font-weight:800;font-size:23px;text-align:left}.stb i{width:26px;height:26px;border-radius:50%;border:3px solid currentColor;display:grid;place-items:center;flex:none}.stb [aria-pressed=true]{outline:3px solid var(--green);outline-offset:3px}.stb [aria-pressed=true] i::after{content:"";width:12px;height:12px;border-radius:50%;background:currentColor}
@@ -471,6 +471,14 @@ async function refresh(){
  if(changed)readNotes();
  if(changed||was!==JSON.stringify([off,miss]))redraw()}
 /* is the course open today? only ever today's answer: the club website's if it has one, or else the hidden page's */
+/* "Checking The Course…": when the app is opened, or comes back to the screen over 2 minutes after it last got an answer, the
+   answer it has saved isn't shown until it has been read again: a morning's "Open" showed for a second or two (up to 12 on a
+   weak signal) after the course had closed, and each day's first opening said "Call the Pro Shop" for that moment. An answer
+   shows as soon as its own part has come in (cNew), and when the read is over the saved one shows, as before. Not on a phone
+   that says it has no signal (the saved answer shows at once, with its "No signal" line), nor on the reads a timer makes. */
+let cChk=false,cChkAt=0,cGood=0,cNew={}; // cChk: checking; cChkAt: since when (a read begun before that is made again); cGood: when an answer last got through
+const chk=()=>{if(!cChk)return false;const s=course().s;return!(s&&cNew[s.src])},cOld=()=>!window.PREVIEW&&navigator.onLine!==false&&Math.abs(Date.now()-cGood)>12e4,
+ cGuess=()=>{try{const s=course().s;return s?s.note:typeof C.app?.n==='string'?cut(C.app.n):''}catch{return''}}; // the note the answer will most likely have (the saved one, or yesterday's): room is kept for it, so nothing on Home moves when the answer comes
 let C={},cAt=0,cBusy=null,cOff={},cPut=0,cSeen=''; // C: web (the website's page, as text lines, and when it was changed) and app (Firebase's record), saved, so it shows with no signal too; cOff: the last read of each didn't get through
 const hm=(d=new Date())=>{const p={};for(const x of new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Dublin',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d))p[x.type]=x.value;return String(+p.hour%24).padStart(2,'0')+':'+p.minute},h12=x=>`${+x.slice(0,2)%12||12}${x.slice(2,5)}${+x.slice(0,2)<12?'am':'pm'}`,clock=d=>h12(hm(d)); // Irish time: 06:30, and 6:30am
 const lines=h=>{const b=new DOMParser().parseFromString(decode(h).replace(/\[(vc_\w+)\b[^\]]*disable_element=\W?yes[\s\S]*?\[\/\1\]/gi,'\n').replace(/\[\/?[a-z_]+[^\]]*\]/gi,'\n').replace(/<(?:br|\/p|\/div|\/li|\/h\d|\/tr|\/td)\b[^>]*>/gi,'$&\n'),'text/html').body;for(const x of b.querySelectorAll('*'))if(/^(SCRIPT|STYLE|S|STRIKE|DEL)$/.test(x.nodeName)||hid(x)||/line-through/i.test(x.getAttribute('style')||''))x.remove();return b.textContent.split('\n').map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean).slice(0,40)};
@@ -501,20 +509,22 @@ function course(){ // {on: is there anywhere to read it from; s: today's answer,
   if(s?.open&&cOff.web&&a?.s==='shut'&&a.t>0&&ymd(new Date(a.t))+'T'+hm(new Date(a.t))>=String(w.m).slice(0,16))s=null}catch{}
  try{if(!s&&LIVE.db&&a&&/^(open|shut)$/.test(a.s)&&typeof a.n==='string'&&a.t>0&&ymd(new Date(a.t))===today()){const u=/^([01]\d|2[0-3]):[0-5]\d$/.test(a.u)?a.u:'',x={open:a.s==='open',note:cut(a.n),src:'app',at:u?h12(u):clock(new Date(a.t)),off:!!cOff.app};if(u>hm())held=x;else if(!(odd&&x.open))s=x}}catch{}
  return{on,s,odd,held}}
-const cNow=()=>JSON.stringify(course()),cDraw=()=>{const k=route()[0];if(cur!==null&&(k==='status'||k==='home'&&cSeen!==cNow()))redraw()}; // cSeen: what Home was last drawn with
+const cNow=()=>JSON.stringify([course(),chk()]),cDraw=()=>{const k=route()[0];if(cur!==null&&(k==='status'||k==='home'&&cSeen!==cNow()))redraw()}; // cSeen: what Home was last drawn with
 function readCourse(wait=6e4){
- if(cBusy)return cBusy;if(window.PREVIEW||Date.now()-cAt<wait)return Promise.resolve();qAt=Date.now();
- const put=cPut,ns=noSig(),early=()=>{const s=course().s;if(!s?.open||s.src==='web')cDraw()}; // each part is shown as it comes, but an Open from the hidden page waits for the website's answer
- const web=get(API+'pages?slug='+CPAGE+'&_fields=id,modified,content',8e3).then(a=>{if(!Array.isArray(a))throw 0;const h=a[0]?.content?.rendered;C.web=typeof h==='string'?{l:lines(h),m:a[0].modified}:null;cOff.web=false;wAt=Date.now();early()});
- const app=LIVE.db?get(LIVE.db+'/course.json',12e3).then(async r=>{const v=recOf(r);if(v?.s==='open')await web.catch(()=>{});if(put!==cPut)return;C.app=v;cOff.app=false;early()}):Promise.resolve();
- return cBusy=Promise.allSettled([web,app]).then(r=>{cBusy=null;cOff={web:r[0].status!=='fulfilled',app:put===cPut&&r[1].status!=='fulfilled'};if(!cOff.web||LIVE.db&&!cOff.app)cAt=Date.now();store.set('ww-course',C);if(ns!==noSig())redraw();else cDraw()})}
+ if(cBusy)return cBusy;if(window.PREVIEW||Date.now()-cAt<wait){cChk=false;return Promise.resolve()}qAt=Date.now();cNew={};
+ const t0=qAt,put=cPut,ns=noSig(),early=k=>{if(t0>=cChkAt)cNew[k]=true;const s=course().s;if(!s?.open||s.src==='web')cDraw()}; // (cNew: not from a read begun before the app went out of sight) // each part is shown as it comes, but an Open from the hidden page waits for the website's answer
+ const web=get(API+'pages?slug='+CPAGE+'&_fields=id,modified,content',8e3).then(a=>{if(!Array.isArray(a))throw 0;const h=a[0]?.content?.rendered;C.web=typeof h==='string'?{l:lines(h),m:a[0].modified}:null;cOff.web=false;wAt=Date.now();early('web')});
+ const app=LIVE.db?get(LIVE.db+'/course.json',12e3).then(async r=>{const v=recOf(r);if(v?.s==='open')await web.catch(()=>{});if(put!==cPut)return;C.app=v;cOff.app=false;early('app')}):Promise.resolve();
+ return cBusy=Promise.allSettled([web,app]).then(r=>{cBusy=null;cOff={web:r[0].status!=='fulfilled',app:put===cPut&&r[1].status!=='fulfilled'};if(!cOff.web||LIVE.db&&!cOff.app)cAt=cGood=Date.now();store.set('ww-course',C);
+  if(cChk&&t0<cChkAt){cAt=0;return readCourse(0)} // this read began before the app went out of sight: read again
+  cChk=false;if(ns!==noSig())redraw();else cDraw()})}
 /* the app open on Home: the hidden page's record alone (70 letters) every 10 seconds. When it has changed it's shown at once if the club website answered in the last three minutes (it still comes first), or else after a full read */
 let qAt=Date.now(),qBusy=false,wAt=0;const recOf=r=>r&&typeof r==='object'?{s:r.s,n:r.n,t:r.t,u:r.u}:null,same=x=>JSON.stringify(recOf(x));
 async function peek(){
  if(cBusy||qBusy||!LIVE.db||window.PREVIEW||document.hidden||!['home','status'].includes(route()[0])||Date.now()-qAt<3e3)return;
  qBusy=true;qAt=Date.now();const put=cPut;
- try{const r=await get(LIVE.db+'/course.json',8e3);if(put===cPut&&!cBusy&&(same(r)!==same(C.app)||cOff.app)){if(cOff.web||cOff.app||Date.now()-wAt>18e4)readCourse(0);else{C.app=recOf(r);store.set('ww-course',C);cDraw()}}}catch{}qBusy=false}
-const courseStrip=()=>{const {on,s}=course();if(!on)return'';if(!s)return`<a class="cst na" href="${TEL}"><b>Is The Course Open?</b><span>Call the Pro Shop</span></a>`;
+ try{const r=await get(LIVE.db+'/course.json',8e3);cGood=Date.now();if(put===cPut&&!cBusy&&(same(r)!==same(C.app)||cOff.app)){if(cOff.web||cOff.app||Date.now()-wAt>18e4)readCourse(0);else{C.app=recOf(r);store.set('ww-course',C);cDraw()}}}catch{}qBusy=false}
+const courseStrip=()=>{const {on,s}=course();if(!on)return'';if(chk()){const n=cGuess();return`<div class="cst na chk" role="status"><b><i></i>Checking The Course…</b>${n?`<em aria-hidden="true">${esc(n)}</em>`:''}</div>`}if(!s)return`<a class="cst na" href="${TEL}"><b>Is The Course Open?</b><span>Call the Pro Shop</span></a>`;
  return`<div class="cst ${s.open?'ok':'no'}"><b><i></i>Course ${s.open?'Open':'Closed'}</b><span>${s.at?'Updated '+s.at:'Today'}</span>${s.note?`<em>${esc(s.note)}</em>`:''}${s.off?'<em>No signal just now, so this may have changed</em>':''}</div>`}; // a club website that is slow or down isn't mentioned (the owner): it's tried again in the background
 
 /* the hidden page: the club's sign-in and the two buttons */
@@ -613,7 +623,7 @@ const social=()=>`<div class="list">${SOC.map(([u,t])=>ext(u,t+arw('out'))).join
 const PAGES={
 home:{tab:'home',html(){
  const f=read(8120)?.[0],wk=f?.rows.find(r=>/^mon.*fri/i.test(r.d)),we=f?.rows.find(r=>/^sat.*sun/i.test(r.d)),nx=f?.y>thisYear()?' in '+f.y:'',mb=read(7954),strip=['approach','reeds','redtree','range-bays','brickey','12th','bunker','clubhouse-top'],s=addSet(strip.map(n=>P[n]));
- const cs=course();return`<section class="front${cs.on?' st':''}${cs.s?.note||cs.s?.off?' nt':''}"><div class="lock"><img class="bg" src="${P.aerial.b}" alt="" fetchpriority="high"><img class="sw" src="${window.PREVIEW?window.PREVIEW.swan:'icons/swan-white.png'}" alt="" width="76" height="104"><h1>West Waterford<br>Golf Club</h1><p>EST. 1993</p></div>${courseStrip()}
+ const cs=course();return`<section class="front${cs.on?' st':''}${(chk()?cGuess():cs.s?.note||cs.s?.off)?' nt':''}"><div class="lock"><img class="bg" src="${P.aerial.b}" alt="" fetchpriority="high"><img class="sw" src="${window.PREVIEW?window.PREVIEW.swan:'icons/swan-white.png'}" alt="" width="76" height="104"><h1>West Waterford<br>Golf Club</h1><p>EST. 1993</p></div>${courseStrip()}
 <div class="acts"><button class="btn gold" data-book><img src="${P.approach.s}" alt="" decoding="async"><span>Book a tee time</span></button><a class="btn line" href="${LOGIN}" target="_blank" rel="noopener"><img class="sw" src="icons/swan-pale.png" alt=""><span>Members’ login</span></a></div></section>
 <section class="today"><h2>${day(today(),{weekday:'long',day:'numeric',month:'long'})}</h2><div class="tl">
 <a href="#/range"><span class="tml">${TM}</span><b>Open Until 9pm</b></a><a href="#/food"><span>The Albatross Restaurant</span><b>${esc(caps(food()))}</b></a><a class="two" href="#/proshop"><span>Pro Shop And Lessons</span><b>Book A Lesson</b><small>Colin O’Gorman, PGA Professional</small></a>
@@ -862,14 +872,14 @@ setTimeout(()=>{tipReady=true;tip()},2500); // once the page is on screen
  let was=0;try{if(performance.getEntriesByType('navigation')[0]?.type==='reload'){Object.assign(pos,JSON.parse(sessionStorage.getItem('ww-pos')));fwd=false;was=+pos[location.hash||'#/']||0}}catch{} // refreshed: keep the reader's place
  addEventListener('pagehide',()=>{try{sessionStorage.setItem('ww-pos',JSON.stringify(pos))}catch{}});
  if(history.state?.pop)history.back(); // reopened with a pop-up's entry on top
- let seed=window.PREVIEW?.seed;if(seed)LOCAL=seed.imgs||{};readNotes();if(!seed||notes.length)go();readCourse();
+ let seed=window.PREVIEW?.seed;if(seed)LOCAL=seed.imgs||{};readNotes();cChk=cOld();if(!seed||notes.length)go();readCourse();
  const at0=cur;let moved=false;for(const e of['pointerdown','wheel','keydown'])addEventListener(e,()=>moved=true,{once:true,passive:true});
  if(!seed)try{seed=await get('seed.json')}catch{}
  if(usable(seed)){LOCAL=seed.imgs||{};if(!notes.length||(seed.at||'')>(D.at||''))D=seed;for(const k in seed.pages)if(!read(k))D.pages[k]=seed.pages[k]}
  ready=true;readNotes();if(cur===null)go();else redraw();if(was&&!moved&&cur===at0&&scrollY<was){scrollTo(0,was);document.fonts?.ready.then(()=>{if(!moved&&cur===at0)scrollTo(0,was)})}refresh();
  addEventListener('online',()=>{if(dead.size)redraw();refresh();readCourse(0)});document.addEventListener('visibilitychange',()=>{if(!document.hidden){
   if(Date.now()-born>432e5&&navigator.onLine!==false&&!$('lb').open&&!$('book').open&&route()[0]!=='status')return location.reload(); // left in the phone's app switcher for over 12 hours: pick up a new version
-  refresh();readCourse();peek();if(shown!==today())redraw();else{cDraw();stTime()}}});
+  refresh();if(cOld()){cChk=true;cChkAt=Date.now();readCourse(0)}else readCourse();peek();if(shown!==today())redraw();else{cDraw();stTime()}}});
  setInterval(()=>{if(!document.hidden){cDraw();stTime();peek()}},1e4);
  setInterval(()=>{if(shown!==today()&&!stale)redraw();if(!document.hidden){readCourse(cOff.web?3e4:12e4);if(off.pages||off.posts)refresh()}},6e4);
  // pulling the page down from the top looks for what's new: an iPhone's home screen apps have no pull to refresh of their own
