@@ -220,7 +220,8 @@ How it works, and what is changed by hand, is in `README.md`.
   reads, not a connection held open: the free plan allows only 100 of those at a time.
 - "Checking The Course…" (live 31 Dec 2026, the owner's choice from a mock-up): when the app opens, or comes back to the
   screen more than 2 minutes after it last got an answer, the strip says this until the fresh answer is in (`cChk`, `chk()`;
-  about a second and a half for an Open, which waits for the website, and half a second for a Closed). Until then the saved
+  timed on the live app: 1.4 to 2.8 seconds for an Open, which waits for the website, and it answers in about 1.2 seconds
+  alone but 2.4 beside the fixtures and news look-ups; a Closed needs only Firebase, about 0.4). Before this the saved
   answer showed first, so a morning's Open could show after the course had closed, and each day's first opening said to call
   the Pro Shop for that moment. If the read fails (up to 12 seconds on a weak signal) the saved answer shows with its "No
   signal" line; a phone that says it has no signal gets that at once. Never on the reads a timer makes, so the strip
