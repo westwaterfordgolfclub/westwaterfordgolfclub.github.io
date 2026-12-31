@@ -20,6 +20,8 @@ How it works, and what is changed by hand, is in `README.md`.
 - Bug fixes may go live straight away. Say what changed.
 - No pull requests unless asked. Never ask for, or handle, passwords.
 - Keep this app apart from the Munster GAA apps: never on their address (their staff login is stored there).
+- A request in the golf chat means this app only (the owner, 31 Dec 2026): a "code check" asked for there once took in the
+  three Munster GAA apps as well, unasked. Leave those alone unless the owner names them.
 
 ## Rules
 
