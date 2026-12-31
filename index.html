@@ -457,9 +457,13 @@ function readNotes(){
  for(const o of [...own].reverse()){const i=notes.findIndex(n=>n.date<=o.date);if(i>=0)notes.splice(i,0,o)}}
 const API=SITE+'wp-json/wp/v2/';
 async function get(u,ms=25e3){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw r.status;return await r.json()}finally{clearTimeout(t)}}
+/* The club website answers slowly when it's asked for several things at once (about 1.2 seconds for the course alone, 2.4 beside
+   these two), so the fixtures and news wait for its answer about the course: 3 seconds at most, and not at all when it isn't being asked. */
+let cWeb=null; // the website's answer about the course, while it's on its way
 let last=0,busy=false,off={},miss={}; // off: the last try didn't get through; miss: pages that came back missing or not readable
 async function refresh(){
- if(busy||window.PREVIEW||Date.now()-last<6e5)return;busy=true;const was=JSON.stringify([off,miss]);let changed=false;
+ if(busy||window.PREVIEW||Date.now()-last<6e5)return;busy=true;if(cWeb)await Promise.race([cWeb,new Promise(z=>setTimeout(z,3e3))]);
+ const was=JSON.stringify([off,miss]);let changed=false;
  const tag=a=>a.map(p=>p.id+(p.modified||'')).join();
  const pages=get(API+'pages?include=8120,7954,49823&_fields=id,modified').then(async a=>{if(!Array.isArray(a))throw 0;const no={},same=Object.keys(READ).every(id=>{const m=a.find(x=>x?.id===+id)?.modified;return m&&m===D.pages[id]?.m&&read(id)});if(same){miss={};return}
   a=await get(API+'pages?include=8120,7954,49823&_fields=id,modified,content');if(!Array.isArray(a))throw 0;for(const id in READ){const p=a.find(x=>x?.id===+id),h=p?.content?.rendered;let ok;try{ok=typeof h==='string'&&READ[id](h)}catch{}
@@ -514,6 +518,7 @@ function readCourse(wait=6e4){
  if(cBusy)return cBusy;if(window.PREVIEW||Date.now()-cAt<wait){cChk=false;return Promise.resolve()}qAt=Date.now();cNew={};
  const t0=qAt,put=cPut,ns=noSig(),early=k=>{if(t0>=cChkAt)cNew[k]=true;const s=course().s;if(!s?.open||s.src==='web')cDraw()}; // (cNew: not from a read begun before the app went out of sight) // each part is shown as it comes, but an Open from the hidden page waits for the website's answer
  const web=get(API+'pages?slug='+CPAGE+'&_fields=id,modified,content',8e3).then(a=>{if(!Array.isArray(a))throw 0;const h=a[0]?.content?.rendered;C.web=typeof h==='string'?{l:lines(h),m:a[0].modified}:null;cOff.web=false;wAt=Date.now();early('web')});
+ const w=cWeb=web.catch(()=>{}).then(()=>{if(cWeb===w)cWeb=null});
  const app=LIVE.db?get(LIVE.db+'/course.json',12e3).then(async r=>{const v=recOf(r);if(v?.s==='open')await web.catch(()=>{});if(put!==cPut)return;C.app=v;cOff.app=false;early('app')}):Promise.resolve();
  return cBusy=Promise.allSettled([web,app]).then(r=>{cBusy=null;cOff={web:r[0].status!=='fulfilled',app:put===cPut&&r[1].status!=='fulfilled'};if(!cOff.web||LIVE.db&&!cOff.app)cAt=cGood=Date.now();store.set('ww-course',C);
   if(cChk&&t0<cChkAt){cAt=0;return readCourse(0)} // this read began before the app went out of sight: read again
@@ -877,9 +882,9 @@ setTimeout(()=>{tipReady=true;tip()},2500); // once the page is on screen
  if(!seed)try{seed=await get('seed.json')}catch{}
  if(usable(seed)){LOCAL=seed.imgs||{};if(!notes.length||(seed.at||'')>(D.at||''))D=seed;for(const k in seed.pages)if(!read(k))D.pages[k]=seed.pages[k]}
  ready=true;readNotes();if(cur===null)go();else redraw();if(was&&!moved&&cur===at0&&scrollY<was){scrollTo(0,was);document.fonts?.ready.then(()=>{if(!moved&&cur===at0)scrollTo(0,was)})}refresh();
- addEventListener('online',()=>{if(dead.size)redraw();refresh();readCourse(0)});document.addEventListener('visibilitychange',()=>{if(!document.hidden){
+ addEventListener('online',()=>{if(dead.size)redraw();readCourse(0);refresh()});document.addEventListener('visibilitychange',()=>{if(!document.hidden){
   if(Date.now()-born>432e5&&navigator.onLine!==false&&!$('lb').open&&!$('book').open&&route()[0]!=='status')return location.reload(); // left in the phone's app switcher for over 12 hours: pick up a new version
-  refresh();if(cOld()){cChk=true;cChkAt=Date.now();readCourse(0)}else readCourse();peek();if(shown!==today())redraw();else{cDraw();stTime()}}});
+  if(cOld()){cChk=true;cChkAt=Date.now();readCourse(0)}else readCourse();refresh();peek();if(shown!==today())redraw();else{cDraw();stTime()}}});
  setInterval(()=>{if(!document.hidden){cDraw();stTime();peek()}},1e4);
  setInterval(()=>{if(shown!==today()&&!stale)redraw();if(!document.hidden){readCourse(cOff.web?3e4:12e4);if(off.pages||off.posts)refresh()}},6e4);
  // pulling the page down from the top looks for what's new: an iPhone's home screen apps have no pull to refresh of their own

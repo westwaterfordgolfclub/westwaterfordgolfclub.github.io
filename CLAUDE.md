@@ -220,13 +220,16 @@ How it works, and what is changed by hand, is in `README.md`.
   reads, not a connection held open: the free plan allows only 100 of those at a time.
 - "Checking The Course…" (live 31 Dec 2026, the owner's choice from a mock-up): when the app opens, or comes back to the
   screen more than 2 minutes after it last got an answer, the strip says this until the fresh answer is in (`cChk`, `chk()`;
-  timed on the live app: 1.4 to 2.8 seconds for an Open, which waits for the website, and it answers in about 1.2 seconds
-  alone but 2.4 beside the fixtures and news look-ups; a Closed needs only Firebase, about 0.4). Before this the saved
+  about 1 second for an Open, which waits for the website; a Closed needs only Firebase, about 0.4). Before this the saved
   answer showed first, so a morning's Open could show after the course had closed, and each day's first opening said to call
   the Pro Shop for that moment. If the read fails (up to 12 seconds on a weak signal) the saved answer shows with its "No
   signal" line; a phone that says it has no signal gets that at once. Never on the reads a timer makes, so the strip
   doesn't flicker while someone is looking at it. Room is kept for the note the answer will most likely have (`cGuess()`),
   so the photo and the buttons stay where they are.
+- The course is asked about first, the fixtures and news after it (`cWeb`, in `refresh()`; the owner, 31 Dec 2026): the club
+  website answers in about 1.2 seconds when asked for one thing and 2.4 when asked for three at once, so an Open used to take
+  about 2 seconds to show (1.4 to 2.8, timed on the real website). They wait 3 seconds at most, so a slow website can't hold
+  up the news, and the saved ones show meanwhile. So call `readCourse()` before `refresh()`, never after.
 - If a send fails after staff have left the hidden page, it says so when they go back, with what they picked and typed.
 - The hidden page, `#/status`: ten quick taps on the photo at the top of Home, or on the swan at the top right of another
   page. Not linked anywhere. Staff sign in once on each phone. The ten taps are not the protection: the login is.
