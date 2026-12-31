@@ -118,6 +118,11 @@ How it works, and what is changed by hand, is in `README.md`.
   headline is ours. Pictures go in `photos/notes/` with a small copy (`-s`, 760 high), and are kept out of Photos (cards and
   posters). A post drops off the list once it is older than the oldest club note there, but its link still opens it. Share sends
   the app's own link (`#/story/900001`), as there is no page on the club website. Never use an id twice.
+- The driving range's main sponsors (`SPONSORS`; the owner, 31 Dec 2026): at the foot of the Driving Range page, A to Z, as the
+  club calls each "a main sponsor"; not on Home. Each is its real sign at the range, cut out of a photo and straightened
+  (`photos/sponsors/{id}.webp`, 1080 x 440). A tap opens its page (`#/sponsor/{id}`): the club's own words from Facebook, less
+  emojis and hashtags, a button to its website (the address in the post) and a photo (`{id}-bay.webp`). More are on the way from
+  the owner: add each to `SPONSORS` in its place, with its two pictures.
 - A phone set to bigger text gets smaller words in the bottom bar (`fit()`).
 - Lists (More, Members' area, Follow the club): every line ends in an arrow (`arw()`), a plain one for a page in the app,
   an up-and-out one for a line that leaves it (Facebook, Instagram, X, the club website, Members' login). The word
