@@ -73,7 +73,8 @@ How it works, and what is changed by hand, is in `README.md`.
   in place of "Book A Lesson" if the owner sends them. All five lines fit above the bottom bar on the owner's phone
   (360 x 697), so keep that when changing the photo's height. Each line ends in a small arrow, to show it can be tapped
   (the owner, 30 Dec 2026): slimmer from 360 to 374px wide, none under 360, so the arrow never pushes a line onto two.
-  The names are bold and the gold words beside them lighter, both 17px (18 before; the small line 15px): with the arrows
+  The names are bold, 17px; the gold words beside them lighter and a little smaller, 15.5px (the owner, 31 Dec 2026; the small line 15px).
+  Dates read "1 January", with no raised "st" (shown to the owner, not chosen). Names and gold words were both 18px, then 17px: with the arrows
   the list looked crowded on the owner's Samsung S25, which is 360px wide (the owner's idea, 30 Dec 2026; one size smaller
   again was shown and not chosen). At 360px the words now have 25px or more between them. Check a new line at 360px.
 - Trackman's logo on Home (`TM`, `icons/trackman-range.webp`; the owner, 30 Dec 2026): the orange and white one, for dark
