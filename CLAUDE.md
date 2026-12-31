@@ -69,6 +69,9 @@ How it works, and what is changed by hand, is in `README.md`.
   words too: "€50 Weekends In 2027" (`caps()`; the owner, 30 Dec 2026). The tiles' small lines are 16px (16.5 before), so
   the capitals push no line onto another row on any phone from 320 to 440px wide: check that when a line changes. On the
   Pro Shop tile "Colin O'Gorman" has the second line to himself, under "PGA Professional" (the owner).
+- Page headings have a capital on each word, small words too: "Club Notes", "Contact And Directions" (the owner, 31 Dec
+  2026). That is the bar at the top of each page, the page's own name under it, and Club Notes and Find Us on Home. Not the
+  headings inside a page ("Winter hours"), the headlines of notes, or the buttons on More.
 - Today's list shows every day: the driving range, the restaurant, and Pro Shop And Lessons with "Colin O'Gorman, PGA
   Professional" small underneath and "Book A Lesson" level with the middle of the two lines; then the competitions on now
   (`ONNOW`; `home` is a shorter wording for this list). The club website gives no opening hours for the Pro Shop: they go

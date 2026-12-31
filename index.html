@@ -648,10 +648,10 @@ ${tile('proshop','shop','Pro Shop and lessons','PGA Professional\nColin O’Gorm
 ${tile('members','clubhouse','Members’ area','Login, fixtures, spotlights')}
 ${tile('officers','evening',OFFICERS.y+' Officers','President, Captains and Vice Captains',1)}
 </nav>
-${notes[0]?`<section class="sec"><div class="shead"><h2>Club notes</h2><a href="#/news">See all notes</a></div>${first(notes[0])}<div>${notes.slice(1,3).map(nrow).join('')}</div></section>`:''}
+${notes[0]?`<section class="sec"><div class="shead"><h2>Club Notes</h2><a href="#/news">See all notes</a></div>${first(notes[0])}<div>${notes.slice(1,3).map(nrow).join('')}</div></section>`:''}
 <section class="sec"><div class="shead"><h2>Photos</h2><a href="#/photos">See all photos</a></div><div class="strip">${strip.map(n=>pic(n,s,'').replace('style="','style="aspect-ratio:'+P[n].r.toFixed(3)+';')).join('')}</div></section>
 <section class="sec"><blockquote>“The best course in County Waterford, in my opinion, and there are a few good ones.”<footer>Ivan Morris</footer></blockquote></section>
-<section class="sec end"><div class="shead"><h2>Find us</h2></div><p>Coolcormuck Valley, Dungarvan, Co. Waterford, X35 YP77</p><div class="acts2" style="margin-top:14px"><a class="btn" href="${MAPS}" target="_blank" rel="noopener">${ic('pin')}Directions</a>${call()}${emailb('Email the club','Enquiry')}</div></section>`}},
+<section class="sec end"><div class="shead"><h2>Find Us</h2></div><p>Coolcormuck Valley, Dungarvan, Co. Waterford, X35 YP77</p><div class="acts2" style="margin-top:14px"><a class="btn" href="${MAPS}" target="_blank" rel="noopener">${ic('pin')}Directions</a>${call()}${emailb('Email the club','Enquiry')}</div></section>`}},
 
 photos:{tab:'photos',title:'Photos',html(){
  const alb=ALBUMS.map(a=>({t:a.t,a:Array.from({length:a.n},(_,i)=>{const u=`photos/${a.id}-${String(i+1).padStart(2,'0')}`;return{s:u+'-s.webp',b:u+'.webp',r:a.w/(i?a.h:a.first),c:a.t+(a.c[i+1]?': '+a.c[i+1]:''),story:notes.some(n=>n.id===a.post)?a.post:0,go:'Read about it'}})}));
@@ -661,11 +661,11 @@ photos:{tab:'photos',title:'Photos',html(){
   const grid=a=>{const s=addSet(a);return`<div class="just">${a.map((p,i)=>p.n?pic(p.n,s).replace('class="ph"',i%5===0&&p.r>1.1?'class="ph big"':'class="ph"'):`<button class="ph${i%5===0&&p.r>1.1?' big':''}" data-ph="${s}:${i}" style="--r:${p.r.toFixed(3)}" aria-label="${esc(p.c)}, enlarge"><img src="${esc(p.s)}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>`},H=g==='all'?'h3':'h2';
   return`<section>${g==='all'?`<h2>${t}</h2>`:''}${k==='days'?alb.map(x=>`<${H} class="alb">${esc(x.t)}</${H}>${grid(x.a)}`).join('')+(days.length?`<${H} class="alb">From the club notes</${H}>${grid(days)}`:''):grid(PH.filter(x=>x[1]===k).map(x=>P[x[0]]))}</section>`}).join('')}</div><div style="height:24px"></div>`}},
 
-news:{tab:'news',title:'Club notes',html(){
+news:{tab:'news',title:'Club Notes',html(){
  return`<div class="pg">${notes.length?`${first(notes[0])}<div>${notes.slice(1).map(nrow).join('')}</div>`:'<p>The club notes show here once the app can reach the club website.</p>'}
 ${off.posts&&noSig()?`<p class="note">No signal just now. These are the notes saved on this phone${D.at?' on '+day(D.at):''}.</p>`:''}<p>${ext(SITE+'club-news/','Older notes on the club website')}</p></div>`}},
 
-story:{tab:'news',title:'Club notes',html(id){
+story:{tab:'news',title:'Club Notes',html(id){
  const p=[...D.posts,...OWNP].find(x=>String(x.id)===id),n=[...notes,...own].find(x=>String(x.id)===id);
  if(!ready&&!n)return'<div class="pg"><p>Opening the notes…</p></div>';
  if(!p||!n)return`<div class="pg"><h1>These notes aren’t on this phone</h1><p>${ext(SITE+'club-news/','Read the notes on the club website')}</p></div>`;
@@ -675,7 +675,7 @@ story:{tab:'news',title:'Club notes',html(id){
  return`<article class="story"><span class="when">${day(n.date)}</span><h1>${esc(n.head)}</h1><nav class="toc" id="toc" aria-label="In these notes" hidden></nav><div class="txt" id="txt"></div>
 <div class="acts2"><button class="btn line" data-share="${n.id}">${ic('share')}${n.own?'Share this':'Share these notes'}</button>${n.own?'':`<a class="btn line" href="${esc(n.link)}" target="_blank" rel="noopener">Read on the club website</a>`}</div></article>`}},
 
-more:{tab:'more',title:'Everything at the club',html(){
+more:{tab:'more',title:'Everything At The Club',html(){
  const im=(p,y)=>`<img src="${P[p].s}" alt="" decoding="async" style="object-position:${y}">`,L=(h,t,p,y)=>`<a href="#/${h}">${im(p,y)}<span>${t}</span></a>`; // the photo is drawn behind the words, fading into the green on the left; Photos, Fixtures and News are in the bar below, so they aren't here
  return`<div class="pg mr"><section><h2>Play</h2><div class="mg"><button data-book>${im('approach','0 78%;transform:scale(1.65);transform-origin:0 65%')}<span>Book a tee time</span></button>${L('course','Golf course','bunker','60% 62%')}${L('fees','Green fees','redflag','80% 42%')}${L('range','Driving range','range','60% 47%')}</div></section>
 <section><h2>Visit</h2><div class="mg">${L('proshop','Pro Shop and lessons','shop','50% 62%')}${L('food','Bar and restaurant','restaurant','70% 62%')}${L('societies','Societies and corporate','players','0 62%;transform:scale(1.6);transform-origin:100% 60%')}${L('contact','Contact and directions','clubhouse-top','55% 55%')}</div></section>
@@ -692,52 +692,52 @@ ${r?`<section><h2>${r.y?'Membership to the end of '+r.y:'Membership prices'}</h2
 <section class="box"><h3>New to golf?</h3><p>Get into Golf programmes for ladies and gents are a relaxed way to learn the game and meet people before joining.</p><a class="btn" href="${esc(mail('Get into Golf','Hello,\n\nWhen does the next Get into Golf programme start?\n\nName:\nPhone:\n'))}">Ask about the next start date</a></section>
 ${faq([['Can I pay in instalments?','Yes, membership can be paid in monthly instalments.'],['Do I have to be a good golfer?','No. Golfers of all levels are welcome, and Get into Golf is made for beginners.'],['Can I get a handicap?','Yes. If you join without one, the club will help you get started.'],['Is there a joining fee?','No.']])}</div>`}},
 
-course:{title:'Golf course',html(){
+course:{title:'Golf Course',html(){
  const T=[['Blue',6736,'#2f62a8'],['White',6432,'#fff'],['Yellow',5965,'#efc832'],['Red',5383,'#bd3a32']];
- return`${gal('hills','brickey','bunker','12th','redtree','18th','lake','2nd')}<div class="pg"><section><h1>The course</h1><p class="lead">Eighteen holes of parkland by Eddie Hackett. The river Brickey threatens a few of the back nine, and the Comeragh and Knockmealdown mountains stand behind the front half.</p><div class="acts2">${bookb()}<a class="btn line" href="#/fees">Green fees</a></div></section>
+ return`${gal('hills','brickey','bunker','12th','redtree','18th','lake','2nd')}<div class="pg"><section><h1>The Course</h1><p class="lead">Eighteen holes of parkland by Eddie Hackett. The river Brickey threatens a few of the back nine, and the Comeragh and Knockmealdown mountains stand behind the front half.</p><div class="acts2">${bookb()}<a class="btn line" href="#/fees">Green fees</a></div></section>
 <section><h2>Par 73, four sets of tees</h2><ul class="tee">${T.map(([n,y,c])=>`<li><span>${n}</span><i style="--c:${c};--w:${(y/6736*100).toFixed(1)}%"></i><b>${y.toLocaleString('en-IE')} yds</b></li>`).join('')}</ul></section>
 <section><h2>Course layout</h2>${pic('map',addSet([P.map]),'').replace('style="','style="aspect-ratio:900/527;')}<p class="note">Tap the map, then turn your phone on its side to see it larger.</p></section>
 <section><blockquote>There are certain courses which sum up the beauty and peacefulness of the Irish landscape, and few do it better than West Waterford.<footer>Destination Golf Ireland, 2023</footer></blockquote></section>
 <a class="btn line" href="#/photos">${ic('pics')}See all course photos</a></div>`}},
 
-fees:{title:'Green fees',html(){const f=read(8120);
- return`${gal('redflag','reeds','panorama','sun')}<div class="pg"><h1>Green fees</h1>
+fees:{title:'Green Fees',html(){const f=read(8120);
+ return`${gal('redflag','reeds','panorama','sun')}<div class="pg"><h1>Green Fees</h1>
 ${f?f.map((f,i,a)=>`<section><h2>${f.y} rates</h2><table class="fee"><thead><tr><th></th><th scope="col">18 holes</th>${f.rows.some(r=>r.n)?'<th scope="col">9 holes</th>':''}<th scope="col">Society, over 16 people</th></tr></thead><tbody>${f.rows.map(r=>`<tr><th scope="row">${esc(r.d.replace(/Mon\W+Fri\.?/,'Mon to Fri').replace(/Sat\W+Sun\.?/,'Sat and Sun'))}</th><td>${esc(r.g)}</td>${f.rows.some(x=>x.n)?`<td>${esc(r.n)}</td>`:''}<td>${esc(r.s)}</td></tr>`).join('')}</tbody></table>${i===a.length-1?`<p class="note">Prices per person.${since(8120)}</p>`:''}</section>`).join(''):`<section>${call('Call for prices')}<p class="note">${since(8120)}</p></section>`}
 <section><p class="lead">Visitors are welcome all year round, with the timesheet open 7 days a week.</p>${bookb()}</section>
 <section><h2>Hire</h2><p>Club sets, trolleys and buggies are for hire from the Pro Shop. Please book 48 hours ahead.</p>${call()}</section>
 <section class="box"><h3>Play and stay</h3><p>Accommodation packages are available with the Park Hotel, Dungarvan.</p><a class="btn line" href="tel:+3535842899">${ic('tel')}Call the Park Hotel</a></section></div>`}},
 
-range:{title:'Driving range',html(){
+range:{title:'Driving Range',html(){
  return`${gal('range','range-bays','range-screen','range-night')}<div class="pg"><section><h1><img class="tm" src="icons/trackman-range-grey.webp" alt="Trackman Range" width="1080" height="72"></h1><p class="lead">Open until 9pm every night, for members, visitors and anyone picking up a club for the first time.</p><div class="acts2">${call('Call for bucket prices')}<a class="btn line" href="${MAPS}" target="_blank" rel="noopener">${ic('pin')}Directions</a></div></section>
 <section><button class="ph play" data-ph="${addSet([{s:'photos/range-play.webp',b:'photos/range-play.webp',c:'Play. Practice. Improve. Trackman on the driving range'}])}:0" aria-label="Play. Practice. Improve. Trackman on the driving range, enlarge"><img src="photos/range-play.webp" alt="" width="1080" height="1350" loading="lazy" decoding="async"></button><h2>See every shot</h2><p>Trackman is the radar used on the world’s top tours. After each shot it shows you:</p><ul class="ticks"><li>Ball speed and club speed</li><li>Carry distance</li><li>Launch angle</li><li>Spin</li></ul><p>The free TrackMan app saves your numbers.</p></section>
 <section><h2>Play Adare Manor from the bay</h2><p>Play long and short game challenges, or a virtual round at Adare Manor, the 2027 Ryder Cup venue, for the price of a bucket of balls. It suits a night out with friends or a children’s party too.</p></section>
 <section class="box"><h3>Lessons on the range</h3><p>PGA Professional Colin O’Gorman coaches beginners and experienced players.</p><a class="btn" href="#/proshop">Lessons and the Pro Shop</a></section>
 <section><h2>Our main sponsors</h2><p>Thank you to the local businesses supporting our driving range. Tap a sign to read more.</p><div class="spon">${SPONSORS.map(s=>`<a href="#/sponsor/${s.id}"><img src="photos/sponsors/${s.id}.webp" alt="${s.n}" width="1080" height="440" loading="lazy" decoding="async"></a>`).join('')}</div></section></div>`}},
 
-sponsor:{title:'Driving range sponsor',html(id){
+sponsor:{title:'Driving Range Sponsor',html(id){
  const s=SPONSORS.find(x=>x.id===id);if(!s)return`<div class="pg"><p><a href="#/range">Our driving range and its sponsors</a></p></div>`;
  const b=`photos/sponsors/${s.id}-bay.webp`;
  return`<div class="pg"><section><div class="spon"><img src="photos/sponsors/${s.id}.webp" alt="" width="1080" height="440"></div><h1>${s.n}</h1><div class="txt">${s.t.map(x=>`<p>${x}</p>`).join('')}</div><a class="btn" href="http://${s.web}/" target="_blank" rel="noopener">${s.web}${ic('out')}</a></section><button class="ph" data-ph="${addSet([{s:b,b,c:s.c}])}:0" style="aspect-ratio:${s.w}/${s.h}" aria-label="${s.c}, enlarge"><img src="${b}" alt="" width="${s.w}" height="${s.h}" loading="lazy" decoding="async"></button></div>`}},
 
-societies:{title:'Societies and corporate',html(){const f=(read(8120)||[]).map(x=>({y:x.y,s:x.rows.filter(r=>r.s)})).filter(x=>x.s.length);
- return`${gal('dusk','evening','clubhouse-air','players','marquee')}<div class="pg"><section><h1>Societies and corporate days</h1><p class="lead">Whatever the size of your group, the club will help you plan an enjoyable, stress-free day. Just 5km from Dungarvan, with easy access from the N25.</p><div class="acts2"><a class="btn" href="${esc(mail('Society or corporate day','Hello,\n\nWe would like to plan a day at West Waterford.\n\nGroup name:\nNumber of people:\nPreferred date:\nFood afterwards (yes/no):\nName and phone:\n'))}">${ic('mail')}Plan your day</a>${call()}</div></section>
+societies:{title:'Societies And Corporate',html(){const f=(read(8120)||[]).map(x=>({y:x.y,s:x.rows.filter(r=>r.s)})).filter(x=>x.s.length);
+ return`${gal('dusk','evening','clubhouse-air','players','marquee')}<div class="pg"><section><h1>Societies And Corporate Days</h1><p class="lead">Whatever the size of your group, the club will help you plan an enjoyable, stress-free day. Just 5km from Dungarvan, with easy access from the N25.</p><div class="acts2"><a class="btn" href="${esc(mail('Society or corporate day','Hello,\n\nWe would like to plan a day at West Waterford.\n\nGroup name:\nNumber of people:\nPreferred date:\nFood afterwards (yes/no):\nName and phone:\n'))}">${ic('mail')}Plan your day</a>${call()}</div></section>
 ${f.map((x,i)=>`<section><h2>${x.y} society rates</h2>${rows(x.s.map(r=>[r.d.replace(/Mon\W+Fri\.?/,'Monday to Friday').replace(/Sat\W+Sun\.?/,'Saturday and Sunday'),r.s+' a person']))}${i===f.length-1?`<p class="note">18 holes, for groups of more than 16.${since(8120)}</p>`:''}</section>`).join('')}
 <section><h2>What you get</h2><ul class="ticks"><li>18-hole Eddie Hackett course with mountain views</li><li>Trackman range for a warm-up or a challenge</li><li>Food and drinks at The Albatross after the round</li><li>A relaxed welcome for every group</li></ul></section>
 <section class="box"><h3>Weddings and functions</h3><p>The bar and restaurant suit small gatherings, and the grounds can take a marquee for bigger events such as weddings.</p>${emailb('Ask about a function','Function enquiry')}</section>
 ${faq([['How big can a group be?','Groups of all sizes. Contact the club to confirm.'],['Can we eat after the round?','Yes, The Albatross looks after food and drinks.'],['Can we have practice and a competition?','Yes. Tell the Pro Shop what you’d like and they will help you plan it.']])}</div>`}},
 
-food:{title:'Bar and restaurant',html(){const t=today(),w=t<=WINTER_TO,sp=SPECIAL.filter(x=>t<=x.to);
+food:{title:'Bar And Restaurant',html(){const t=today(),w=t<=WINTER_TO,sp=SPECIAL.filter(x=>t<=x.to);
  return`${gal('restaurant','clubhouse','clubhouse-top')}<div class="pg"><section><h1>The Albatross</h1><p class="lead">Restaurant and bar at the clubhouse, run by chef Athula KuruppuAchchige, who has over 32 years of international cooking behind him.</p><a class="btn" href="${TEL}">${ic('tel')}Book a table: ${TELT}, option 3</a></section>${promo('food')}
 <section><h2>${w?'Winter hours':'Opening hours'}</h2>${w?rows([...sp.map(x=>[`${day(x.from,{day:'numeric',month:'short'})} to ${day(x.to,{day:'numeric',month:'short'})}`,x.txt.replace('Open from','From')+' daily']),['Monday and Tuesday','Closed'],['Wednesday to Friday','12 noon to 9pm'],['Saturday and Sunday','11am to 9pm']]):'<p>Please call for today’s hours.</p>'}</section>
 <section class="box"><h3>Parties and gatherings</h3><p>There is space for celebrations of every kind, five minutes from Dungarvan.</p>${call('Call about an event')}</section></div>`}},
 
-proshop:{title:'Pro Shop and lessons',html(){
- return`${gal('shop','shop-clubs','shop-ping','shop-balls')}<div class="pg"><section><h1>Pro Shop and lessons</h1><p class="lead">PGA Professional Colin O’Gorman joined the club at the start of 2026. He plays on the PGA in Ireland circuit and has represented Ireland in the TGI Cup.</p><a class="btn" href="${TEL}">${ic('tel')}Book a lesson: ${TELT}</a></section>${promo('shop')}
+proshop:{title:'Pro Shop And Lessons',html(){
+ return`${gal('shop','shop-clubs','shop-ping','shop-balls')}<div class="pg"><section><h1>Pro Shop And Lessons</h1><p class="lead">PGA Professional Colin O’Gorman joined the club at the start of 2026. He plays on the PGA in Ireland circuit and has represented Ireland in the TGI Cup.</p><a class="btn" href="${TEL}">${ic('tel')}Book a lesson: ${TELT}</a></section>${promo('shop')}
 <section><h2>Coaching</h2><ul class="ticks"><li>One-to-one and group lessons for every standard</li><li>Custom club fitting</li><li>Trackman on the driving range</li></ul></section>
 <section><h2>In the shop</h2><p>PING, Callaway, TaylorMade, Titleist and Srixon, along with club repairs, clothing and a coffee before you tee off.</p>${stock()}</section></div>`}},
 
-members:{title:'Members’ area',html(){
- return`${gal('clubhouse','putting','wide')}<div class="pg"><section><h1>Members’ area</h1><a class="btn" href="${LOGIN}" target="_blank" rel="noopener">${ic('user')}Members’ login (BRS Golf)</a><div class="list"><a href="#/fixtures">Fixtures${arw('next')}</a><a href="#/news">Club notes${notes[0]?`<span>${day(notes[0].date,{day:'numeric',month:'long'})}</span>`:''}${arw('next')}</a><a href="#/photos">Photos${arw('next')}</a></div></section>
+members:{title:'Members’ Area',html(){
+ return`${gal('clubhouse','putting','wide')}<div class="pg"><section><h1>Members’ Area</h1><a class="btn" href="${LOGIN}" target="_blank" rel="noopener">${ic('user')}Members’ login (BRS Golf)</a><div class="list"><a href="#/fixtures">Fixtures${arw('next')}</a><a href="#/news">Club Notes${notes[0]?`<span>${day(notes[0].date,{day:'numeric',month:'long'})}</span>`:''}${arw('next')}</a><a href="#/photos">Photos${arw('next')}</a></div></section>
 <section><h2>Séamus Power</h2><p>West Waterford is the home club of Séamus Power, a multiple winner on the PGA Tour. He honed his game here before college golf at East Tennessee State University, and played for Ireland at the 2016 Rio Olympics.</p></section>
 <section><h2>Gary Hurley</h2><p>Gary Hurley represented West Waterford through an outstanding amateur career, and was on the winning Great Britain and Ireland Walker Cup team in 2015. He won the Andalucía Open on the Alps Tour in 2022 and qualified for the DP World Tour later that year.</p></section></div>`}},
 
@@ -757,10 +757,10 @@ ${f.length?`<section><h2>${up.length||old?'Competitions '+yr:ny+' fixtures'}</h2
 ${show.map(e=>(e.mk!==mk?`<h3 style="margin-top:12px">${mk=e.mk}</h3>`:'')+`<div class="fx"><div><b>${esc(e.w)}</b>${esc(e.t)}</div></div>`).join('')}
 ${ev.length>up.length?`<button class="${any||old?'btn line':'lnk'}" data-old>${old?'Hide past dates':up.length?'Show past dates':`Show the ${yr} list`}</button>`:''}${any||old?`<p class="note">Dates can change.${since(49823)}</p>`:lost(49823)?`<p class="note">${lost(49823)}</p>`:''}</section>`:`<p>${ext(SITE+WEB[49823],'See the fixtures on the club website')}</p>`}</div>`}},
 
-status:{title:'Course status',html(){after=()=>{if(!ST.msg&&!ST.busy)Object.assign(ST,{edit:false,pick:'',note:'',time:''});drawStatus(true);ST.msg='';readCourse(2e3)};return'<div class="pg"><section id="stp"></section></div>'}},
+status:{title:'Course Status',html(){after=()=>{if(!ST.msg&&!ST.busy)Object.assign(ST,{edit:false,pick:'',note:'',time:''});drawStatus(true);ST.msg='';readCourse(2e3)};return'<div class="pg"><section id="stp"></section></div>'}},
 
-contact:{title:'Contact and directions',html(){
- return`${gal('clubhouse-top','clubhouse-air')}<div class="pg"><section><h1>Find us</h1><p class="lead">Coolcormuck Valley, Dungarvan, Co. Waterford, X35 YP77. Five minutes from Dungarvan town.</p><div class="acts2"><a class="btn" href="${MAPS}" target="_blank" rel="noopener">${ic('pin')}Directions</a>${call()}${emailb(MAIL.replace('@','@<wbr>'),'Enquiry')}</div></section>
+contact:{title:'Contact And Directions',html(){
+ return`${gal('clubhouse-top','clubhouse-air')}<div class="pg"><section><h1>Find Us</h1><p class="lead">Coolcormuck Valley, Dungarvan, Co. Waterford, X35 YP77. Five minutes from Dungarvan town.</p><div class="acts2"><a class="btn" href="${MAPS}" target="_blank" rel="noopener">${ic('pin')}Directions</a>${call()}${emailb(MAIL.replace('@','@<wbr>'),'Enquiry')}</div></section>
 <section><h2>Who to ask for</h2>${rows([['Tee times, lessons and hire','Pro Shop, '+TELT],['A table at The Albatross',TELT+', option 3']])}</section><section><h2>Follow the club</h2>${social()}</section></div>`}}
 };
 
