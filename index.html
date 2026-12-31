@@ -186,7 +186,7 @@ details p{padding:0 0 15px}
 /* tab bar */
 /* a tip to add the app to the home screen: above the bar at the bottom until it is closed or the app is added */
 .tip{position:fixed;left:10px;right:10px;bottom:calc(var(--tabs) + 9px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;z-index:4;display:flex;align-items:center;gap:11px;background:var(--paper);color:var(--ink);border-radius:8px;padding:8px 2px 11px 10px;box-shadow:0 5px 22px #0d211a73,inset 0 -3px 0 var(--gold)}
-.tip img{flex:none;width:42px;height:42px;border-radius:8px;box-shadow:0 0 0 1px var(--line)}.tip p{flex:1;font-size:16px;font-weight:500;line-height:1.2}.tip p .i{display:inline;width:18px;height:18px;vertical-align:-3px;color:var(--golddeep)}
+.tip img{flex:none;width:42px;height:42px;border-radius:8px;box-shadow:0 0 0 1px var(--line)}.tip p{flex:1;font-size:16px;font-weight:500;line-height:1.2}.nb{white-space:nowrap}.tip p .i,#inst p .i{display:inline;width:18px;height:18px;vertical-align:-3px;color:var(--golddeep)}
 .tip .btn{flex:none;min-height:42px;padding:6px 15px;font-size:17px}.tip .tx{flex:none;width:42px;height:44px;border:0;background:none;color:var(--soft);display:grid;place-items:center}.tip .tx .i{width:20px;height:20px}
 .tipon #app{padding-bottom:calc(var(--tabs) + 78px + env(safe-area-inset-bottom))} /* so the tip never covers the last lines of a page */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--paper);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
@@ -584,7 +584,7 @@ more:{tab:'more',title:'Everything at the club',html(){
 <section><h2>Visit</h2><div class="list">${L('societies','Societies and corporate')}${L('food','Bar and restaurant',esc(food()))}${L('photos','Photos')}${L('contact','Contact and directions')}</div></section>
 <section><h2>Members</h2><div class="list">${L('membership','Become a member')}${ext(LOGIN,'Members’ login<span>BRS Golf</span>'+arw('out'))}${L('fixtures','Fixtures')}${L('officers',OFFICERS.y+' Officers')}${L('members','Member spotlights')}${L('news','Club notes')}</div></section>
 <section><h2>Follow the club</h2>${social()}</section>
-${added()?'':`<section class="box" id="inst"><h3>Keep the app on your phone</h3>${installEv?`<button class="btn" data-install>Add to home screen</button>`:IOS?`<p>In Safari, tap ${DOTS?'•••, then ':''}the Share button, then “Add to Home Screen”.</p>`:'<p>Open your browser’s menu and choose “Add to Home screen” or “Install app”.</p>'}</section>`}
+${added()?'':`<section class="box" id="inst"><h3>Keep the app on your phone</h3>${installEv?`<button class="btn" data-install>Add to home screen</button>`:IOS?`<p>In Safari, ${HOWTO}.</p>`:'<p>Open your browser’s menu and choose “Add to Home screen” or “Install app”.</p>'}</section>`}
 <p class="note">© ${today().slice(0,4)} West Waterford Golf Club. ${ext(SITE+'privacy-policy/','Privacy policy')}<br>App designed by Richard Tobin</p></div>`}},
 
 membership:{title:'Membership',html(){const r=read(7954);
@@ -660,14 +660,15 @@ contact:{title:'Contact and directions',html(){
 // How to add the app, until the tip is closed or the app is added. Not in the app once added, on a computer, on the
 // More page (it has its own box) or the hidden page, or inside another app's own browser (Facebook, Instagram, X…), which can't add it.
 const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||/Macintosh/.test(UA)&&navigator.maxTouchPoints>1,
- DOTS=/iPhone/.test(UA)&&/Version\/(\d+)/.test(UA)&&RegExp.$1>=26, // Safari on iPhones since iOS 26 keeps Share behind its ••• button
+ SAF=/iPhone/.test(UA)&&/Version\/(\d+)/.test(UA)?+RegExp.$1:0, // which Safari, on an iPhone. 26 keeps Share behind its ••• button; 27 has no •••, and keeps it behind the three lines beside the address (Page Menu)
+ HOWTO=(SAF>=27?'<span class="nb">tap <svg class="i" viewBox="0 0 24 24" role="img" aria-label="the Page Menu button"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span> by the web address, then ':SAF===26?'tap •••, then ':'tap ')+`<span class="nb">Share ${ic('share')},</span> then scroll down to “Add to Home Screen”`,
  added=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone===true,
  INAPP=/FBAN|FBAV|FB_IAB|Instagram|Twitter|TikTok|Snapchat|LinkedInApp|Line\//i.test(UA);
 let tipReady=false;
 function tip(){
  const T=$('tip'),on=tipReady&&!store.get('ww-tip')&&!added()&&!INAPP&&matchMedia('(pointer:coarse)').matches&&!['more','status'].includes(route()[0]);
  document.body.classList.toggle('tipon',on);T.hidden=!on;if(!on)return;
- const h=`<img src="icons/club-192.png" alt="" width="42" height="42"><p>${installEv?'Add West Waterford to your home screen':IOS?`Add this app to your home screen: tap ${DOTS?'•••, then ':''}Share ${ic('share')} then “Add to Home Screen”`:'Add this app to your home screen from your browser’s menu'}</p>${installEv?'<button class="btn" data-install>Add</button>':''}<button class="tx" data-tipx aria-label="Close this tip">${ic('x')}</button>`;
+ const h=`<img src="icons/club-192.png" alt="" width="42" height="42"><p>${installEv?'Add West Waterford to your home screen':IOS?'Add this app: '+HOWTO:'Add this app to your home screen from your browser’s menu'}</p>${installEv?'<button class="btn" data-install>Add</button>':''}<button class="tx" data-tipx aria-label="Close this tip">${ic('x')}</button>`;
  if(T.dataset.h!==h){T.dataset.h=h;T.innerHTML=h}
 }
 const tipDone=()=>{hush();store.set('ww-tip',1);tip()}; // hush: a double tap mustn't reach the line under the tip

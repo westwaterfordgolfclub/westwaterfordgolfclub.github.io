@@ -90,8 +90,10 @@ How it works, and what is changed by hand, is in `README.md`.
 - Home screen tip (the owner, 30 Dec 2026, as on the Munster GAA Fixtures app): a white strip above the bottom bar says how
   to add the app, 2.5 seconds after it opens, until its X is tapped or the app is added (`ww-tip`). Android phones that
   offer their own "add" box get an Add button (`beforeinstallprompt`); others, "from your browser's menu". iPhones are told
-  to tap Share, then "Add to Home Screen"; Safari from version 26 keeps Share behind its ••• button, so they are told that
-  first (`DOTS`; the More page's box says the same). Not shown in the added app, on a computer, inside Facebook's,
+  to tap Share, then scroll down to "Add to Home Screen" (`HOWTO`; the More page's box says the same). Where Share is depends
+  on the Safari (`SAF`): 26 keeps it behind its ••• button; 27 has no ••• and keeps it behind the three lines beside the web
+  address (seen on a real iPhone, 31 Dec 2026, which had been told to tap •••). Check this again when a new iPhone version
+  comes out each September. Not shown in the added app, on a computer, inside Facebook's,
   Instagram's or another app's own browser, on More (it has its own box) or on the hidden page. It is kept by address, so it
   shows again at the final address, where anyone who added the app before the move will probably need to add it again.
 - 2027 Officers (the owner, 30 Dec 2026): a wide tile, last of Home's tiles, a page with a table of six names
