@@ -440,11 +440,16 @@ function course(){ // {on: is there anywhere to read it from; s: today's answer,
  return{on,s,odd,held}}
 const cNow=()=>JSON.stringify(course()),cDraw=()=>{const k=route()[0];if(cur!==null&&(k==='status'||k==='home'&&cSeen!==cNow()))redraw()}; // cSeen: what Home was last drawn with
 function readCourse(wait=6e4){
- if(cBusy)return cBusy;if(window.PREVIEW||Date.now()-cAt<wait)return Promise.resolve();
+ if(cBusy)return cBusy;if(window.PREVIEW||Date.now()-cAt<wait)return Promise.resolve();qAt=Date.now();
  const put=cPut,early=()=>{const s=course().s;if(!s?.open||s.src==='web')cDraw()}; // each part is shown as it comes, but an Open from the hidden page waits for the website's answer
  const web=get(API+'pages?slug='+CPAGE+'&_fields=id,modified,content',8e3).then(a=>{if(!Array.isArray(a))throw 0;const h=a[0]?.content?.rendered;C.web=typeof h==='string'?{l:lines(h),m:a[0].modified}:null;cOff.web=false;early()});
  const app=LIVE.db?get(LIVE.db+'/course.json',12e3).then(async r=>{const v=r&&typeof r==='object'?{s:r.s,n:r.n,t:r.t,u:r.u}:null;if(v?.s==='open')await web.catch(()=>{});if(put!==cPut)return;C.app=v;cOff.app=false;early()}):Promise.resolve();
  return cBusy=Promise.allSettled([web,app]).then(r=>{cBusy=null;cOff={web:r[0].status!=='fulfilled',app:put===cPut&&r[1].status!=='fulfilled'};if(!cOff.web||LIVE.db&&!cOff.app)cAt=Date.now();store.set('ww-course',C);cDraw()})}
+/* the app open on Home: the hidden page's record alone (70 letters) every 10 seconds, and when it has changed, a full read. So the club website isn't asked every time */
+let qAt=Date.now(),qBusy=false;const same=x=>x&&typeof x==='object'?JSON.stringify([x.s,x.n,x.t,x.u]):'';
+async function peek(){
+ if(cBusy||qBusy||!LIVE.db||window.PREVIEW||document.hidden||!['home','status'].includes(route()[0])||Date.now()-qAt<3e3)return;
+ qBusy=true;qAt=Date.now();try{const r=await get(LIVE.db+'/course.json',8e3);if(same(r)!==same(C.app)||cOff.app)readCourse(0)}catch{}qBusy=false}
 const courseStrip=()=>{const {on,s}=course();if(!on)return'';if(!s)return`<a class="cst na" href="${TEL}"><b>Is The Course Open?</b><span>Call the Pro Shop</span></a>`;
  return`<div class="cst ${s.open?'ok':'no'}"><b><i></i>Course ${s.open?'Open':'Closed'}</b><span>${s.at?'Updated '+s.at:'Today'}</span>${s.note?`<em>${esc(s.note)}</em>`:''}${s.off?'<em>No signal just now, so this may have changed</em>':s.noweb?'<em>The club website couldn’t be checked just now</em>':''}</div>`};
 
@@ -683,7 +688,7 @@ function draw(keep){
  $('bar').hidden=k==='home';
  const top=['photos','fixtures','news','more'].includes(k),T=top?'h1':'b';
  $('bar').innerHTML=k==='home'?'':`<div class="${top?'top':''}">${top?'':`<button class="bk" data-back aria-label="Back">${ic('back')}</button>`}<${T}>${pg.title}</${T}><a href="#/" aria-label="Home"><img src="${window.PREVIEW?window.PREVIEW.gold:'icons/swan-gold.png'}" alt="" width="28" height="38"></a></div>`;
- M.innerHTML=pg.html(a);after?.();tip();
+ M.innerHTML=pg.html(a);after?.();tip();peek();
  for(const i of all('img'))i.addEventListener('error',()=>{if(i.className==='tm')return i.replaceWith(i.closest('.tile')?Object.assign(document.createElement('b'),{textContent:i.alt}):i.alt);dead.add(i.src);(i.closest('.ph')||i).remove()},{once:true});
  for(const t of document.querySelectorAll('[data-t]'))t.dataset.t===pg.tab?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current');
  document.title=(pg.title?pg.title+' | ':'')+'West Waterford Golf Club';
@@ -768,8 +773,12 @@ setTimeout(()=>{tipReady=true;tip()},2500); // once the page is on screen
  ready=true;readNotes();if(cur===null)go();else redraw();if(was&&!moved&&cur===at0&&scrollY<was){scrollTo(0,was);document.fonts?.ready.then(()=>{if(!moved&&cur===at0)scrollTo(0,was)})}refresh();
  addEventListener('online',()=>{if(dead.size)redraw();refresh();readCourse(0)});document.addEventListener('visibilitychange',()=>{if(!document.hidden){
   if(Date.now()-born>432e5&&navigator.onLine!==false&&!$('lb').open&&!$('book').open&&route()[0]!=='status')return location.reload(); // left in the phone's app switcher for over 12 hours: pick up a new version
-  refresh();readCourse();if(shown!==today())redraw();else{cDraw();stTime()}}});
- setInterval(()=>{if(shown!==today()&&!stale)redraw();if(!document.hidden){cDraw();stTime();readCourse(3e5);if(off.pages||off.posts)refresh()}},6e4);
+  refresh();readCourse();peek();if(shown!==today())redraw();else{cDraw();stTime()}}});
+ setInterval(()=>{if(!document.hidden){cDraw();stTime();peek()}},1e4);
+ setInterval(()=>{if(shown!==today()&&!stale)redraw();if(!document.hidden){readCourse(12e4);if(off.pages||off.posts)refresh()}},6e4);
+ // pulling the page down from the top looks for what's new: an iPhone's home screen apps have no pull to refresh of their own
+ let pull=null;addEventListener('touchstart',e=>{const x=e.touches[0];pull=e.touches.length===1&&scrollY<=0&&!$('lb').open&&!$('book').open?[x.clientX,x.clientY]:null},{passive:true});
+ addEventListener('touchend',e=>{if(!pull)return;const x=e.changedTouches[0],dy=x.clientY-pull[1];if(dy>60&&dy>2*Math.abs(x.clientX-pull[0])&&scrollY<=0){readCourse(3e3);if(Date.now()-last>3e4)last=0;refresh()}pull=null},{passive:true});
  if('serviceWorker'in navigator&&location.protocol==='https:'&&!window.PREVIEW){
   navigator.serviceWorker.addEventListener('controllerchange',()=>{for(const i of document.images)if(i.complete&&i.naturalWidth&&i.src.includes('/photos/'))fetch(i.src).catch(()=>{})},{once:true}); // keep the photos already on screen for when there's no signal
   navigator.serviceWorker.register('sw.js').catch(()=>{})}
