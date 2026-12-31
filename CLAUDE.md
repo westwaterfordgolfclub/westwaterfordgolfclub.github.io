@@ -123,6 +123,10 @@ How it works, and what is changed by hand, is in `README.md`.
   (`photos/sponsors/{id}.webp`, 1080 x 440). A tap opens its page (`#/sponsor/{id}`): the club's own words from Facebook, less
   emojis and hashtags, a button to its website (the address in the post) and a photo (`{id}-bay.webp`). More are on the way from
   the owner: add each to `SPONSORS` in its place, with its two pictures.
+- Two pictures from the club's Facebook page (the owner, 31 Dec 2026). "Play. Practice. Improve." (`photos/range-play.webp`) is on
+  the Driving Range page over "See every shot", cut to a band with its words showing; not on Home's tile, which has words of its
+  own. The Race to St Patrick's Day poster (`photos/race-st-patricks.webp`) is small beside its line under On now on Fixtures, as
+  the Lions Club one is: `img` and `more` on an `ONNOW` line do this. A tap opens either large. Neither is in Photos.
 - A phone set to bigger text gets smaller words in the bottom bar (`fit()`).
 - Lists (More, Members' area, Follow the club): every line ends in an arrow (`arw()`), a plain one for a page in the app,
   an up-and-out one for a line that leaves it (Facebook, Instagram, X, the club website, Members' login). The word

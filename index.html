@@ -178,9 +178,11 @@ details p{padding:0 0 15px}
 .fx b{display:block;color:var(--golddeep);font-size:17px}
 .seg{display:flex;gap:3px}.seg button{flex:1;min-height:46px;border:0;background:var(--mist);font-weight:700;color:var(--brown)}
 .seg [aria-pressed=true]{background:var(--green);color:#fff}
+.fx .wp{display:flex;gap:16px;justify-content:space-between}.wp>span{flex:1}.wp small{display:block;margin-top:4px;font-size:17px;color:var(--soft)}.wp .ph{flex:none;align-self:flex-start;width:84px;margin-top:6px;box-shadow:0 0 0 1px var(--line)}
 .evh{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-bottom:12px}.evh h2{margin:0;flex:1}.evh .ph{flex:none;width:84px}
 .ev strong{display:block;font-size:22px;line-height:1.2;color:var(--brown)}.ev .fx span{display:block;font-size:17px}.ev p{margin:2px 0 14px}
 .ev .acts2{grid-template-columns:1fr 1fr}.ev .btn{padding:8px 6px}@media(max-width:479px){.ev .btn{font-size:17.5px}.ev .btn svg{display:none}}
+.play{width:100%;aspect-ratio:1.6;margin-bottom:0}.play img{object-position:50% 62%}
 .spon{display:grid;gap:14px}.spon+h1{margin-top:20px}.spon a{display:block}.spon img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 0 0 1px var(--line),0 2px 8px #0000001f}@media(min-width:600px){.spon:has(a){grid-template-columns:1fr 1fr}}
 .box{background:var(--mist);padding:16px}
 
@@ -261,7 +263,8 @@ const SPECIAL=[{from:'2026-12-26',to:'2026-12-31',txt:'10:30am to 8pm'},{from:'2
 const ONNOW=[
  {from:'2026-12-26',to:'2026-12-28',t:'Open 4-person Champagne Scramble',d:'€6 members, €20 visitors',until:'Until 28 December'},
  {from:'2026-12-30',to:'2027-01-01',t:'Open 3-person Scramble',d:'€6 members, €20 visitors',until:'Until 1 January'},
- {from:'2026-12-20',to:'2027-03-14',t:'Race to St Patrick’s Day',d:'€6 members, €25 visitors',until:'Open singles, any day',home:'Open singles'}];
+ {from:'2026-12-20',to:'2027-03-14',t:'Race to St Patrick’s Day',d:'€6 members, €25 visitors',until:'Open singles, any day',home:'Open singles',
+  more:'13 holes, ladies and gents. A new qualifier starts each Monday. Visitors can play all 18 holes.',img:'photos/race-st-patricks.webp',w:900,h:1125}]; // more, img: on the Fixtures page only, from the club's poster (a tap opens it large)
 // special events, typed in from a poster. fx, hm: the first day on the Fixtures page and in Home's list; they go by themselves after the last day.
 // On the day(s) Home shows that day's competition (home, r) in place of the event's (home, when)
 // the club's officers, typed in from the club notes of 5 and 26 October 2026: change them by hand each year, after the AGMs in October
@@ -638,7 +641,7 @@ ${f?f.map((f,i,a)=>`<section><h2>${f.y} rates</h2><table class="fee"><thead><tr>
 
 range:{title:'Driving range',html(){
  return`${gal('range','range-bays','range-screen','range-night')}<div class="pg"><section><h1><img class="tm" src="icons/trackman-range-grey.webp" alt="Trackman Range" width="1080" height="72"></h1><p class="lead">Open until 9pm every night, for members, visitors and anyone picking up a club for the first time.</p><div class="acts2">${call('Call for bucket prices')}<a class="btn line" href="${MAPS}" target="_blank" rel="noopener">${ic('pin')}Directions</a></div></section>
-<section><h2>See every shot</h2><p>Trackman is the radar used on the world’s top tours. After each shot it shows you:</p><ul class="ticks"><li>Ball speed and club speed</li><li>Carry distance</li><li>Launch angle</li><li>Spin</li></ul><p>The free TrackMan app saves your numbers.</p></section>
+<section><button class="ph play" data-ph="${addSet([{s:'photos/range-play.webp',b:'photos/range-play.webp',c:'Play. Practice. Improve. Trackman on the driving range'}])}:0" aria-label="Play. Practice. Improve. Trackman on the driving range, enlarge"><img src="photos/range-play.webp" alt="" width="1080" height="1350" loading="lazy" decoding="async"></button><h2>See every shot</h2><p>Trackman is the radar used on the world’s top tours. After each shot it shows you:</p><ul class="ticks"><li>Ball speed and club speed</li><li>Carry distance</li><li>Launch angle</li><li>Spin</li></ul><p>The free TrackMan app saves your numbers.</p></section>
 <section><h2>Play Adare Manor from the bay</h2><p>Play long and short game challenges, or a virtual round at Adare Manor, the 2027 Ryder Cup venue, for the price of a bucket of balls. It suits a night out with friends or a children’s party too.</p></section>
 <section class="box"><h3>Lessons on the range</h3><p>PGA Professional Colin O’Gorman coaches beginners and experienced players.</p><a class="btn" href="#/proshop">Lessons and the Pro Shop</a></section>
 <section><h2>Our main sponsors</h2><p>Thank you to the local businesses supporting our driving range. Tap a sign to read more.</p><div class="spon">${SPONSORS.map(s=>`<a href="#/sponsor/${s.id}"><img src="photos/sponsors/${s.id}.webp" alt="${s.n}" width="1080" height="440" loading="lazy" decoding="async"></a>`).join('')}</div></section></div>`}},
@@ -675,7 +678,7 @@ officers:{title:OFFICERS.y+' Officers',html(){
 
 fixtures:{tab:'fixtures',title:'Fixtures',html(){
  const f=read(49823)||[],t=today(),i=Math.min(PAGES.fixtures.i??Math.max(0,f.findIndex(x=>x.ev.some(e=>e.to>=t))),Math.max(0,f.length-1)),ev=f[i]?.ev||[],up=ev.filter(e=>e.to>=t),old=PAGES.fixtures.old,show=old?ev:up,yr=(up[0]||ev[ev.length-1])?.from.slice(0,4);let mk='';
- return`<div class="pg">${events('fx').map(e=>`<section class="ev"><div class="evh"><h2>${e.t}</h2><button class="ph" data-ph="${addSet([{s:e.img,b:e.img,c:e.t}])}:0" style="aspect-ratio:${e.w}/${e.h}" aria-label="Poster for the ${esc(e.t)}, enlarge"><img src="${e.img}" alt="" width="${e.w}" height="${e.h}"></button></div><div class="fx">${e.days.filter(x=>x.to>=t).map(x=>`<div><b>${x.w}</b><strong>${x.t}</strong>${x.n?`<span>${x.n}</span>`:''}</div>`).join('')}</div><p>${e.d}</p><div class="acts2">${bookb().replace('Book a tee time','Book on BRS')}${call('Call the Pro Shop')}</div></section>`).join('')}${onNow().length?`<section><h2>On now</h2><div class="fx">${onNow().map(x=>`<div><b>${x.until}</b>${x.t}. ${x.d}.</div>`).join('')}</div>${bookb()}</section>`:events('fx').length?'':`<section>${bookb()}</section>`}
+ return`<div class="pg">${events('fx').map(e=>`<section class="ev"><div class="evh"><h2>${e.t}</h2><button class="ph" data-ph="${addSet([{s:e.img,b:e.img,c:e.t}])}:0" style="aspect-ratio:${e.w}/${e.h}" aria-label="Poster for the ${esc(e.t)}, enlarge"><img src="${e.img}" alt="" width="${e.w}" height="${e.h}"></button></div><div class="fx">${e.days.filter(x=>x.to>=t).map(x=>`<div><b>${x.w}</b><strong>${x.t}</strong>${x.n?`<span>${x.n}</span>`:''}</div>`).join('')}</div><p>${e.d}</p><div class="acts2">${bookb().replace('Book a tee time','Book on BRS')}${call('Call the Pro Shop')}</div></section>`).join('')}${onNow().length?`<section><h2>On now</h2><div class="fx">${onNow().map(x=>x.img?`<div class="wp"><span><b>${x.until}</b>${x.t}<br>${x.d}<small>${x.more}</small></span><button class="ph" data-ph="${addSet([{s:x.img,b:x.img,c:x.t}])}:0" style="aspect-ratio:${x.w}/${x.h}" aria-label="Poster for the ${esc(x.t)}, enlarge"><img src="${x.img}" alt="" width="${x.w}" height="${x.h}" loading="lazy"></button></div>`:`<div><b>${x.until}</b>${x.t}. ${x.d}.</div>`).join('')}</div>${bookb()}</section>`:events('fx').length?'':`<section>${bookb()}</section>`}
 ${f.length?`<section><h2>${up.length||old?'Competitions '+yr:'Next season'}</h2><div class="seg" role="group" aria-label="Choose a list">${f.map((x,k)=>`<button data-fx="${k}" aria-pressed="${k===i}">${esc(x.name)}</button>`).join('')}</div>
 ${!up.length?`<p>The ${yr} list has finished. The next one shows here once the club puts it on its website. ${ext(SITE+WEB[49823],'Check the club website')}</p>`:''}
 ${show.map(e=>(e.mk!==mk?`<h3 style="margin-top:12px">${mk=e.mk}</h3>`:'')+`<div class="fx"><div><b>${esc(e.w)}</b>${esc(e.t)}</div></div>`).join('')}
