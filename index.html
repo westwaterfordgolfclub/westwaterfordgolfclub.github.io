@@ -719,20 +719,20 @@ sponsor:{title:'Driving Range Sponsor',html(id){
  const b=`photos/sponsors/${s.id}-bay.webp`;
  return`<div class="pg"><section><div class="spon"><img src="photos/sponsors/${s.id}.webp" alt="" width="1080" height="440"></div><h1>${s.n}</h1><div class="txt">${s.t.map(x=>`<p>${x}</p>`).join('')}</div><a class="btn" href="http://${s.web}/" target="_blank" rel="noopener">${s.web}${ic('out')}</a></section><button class="ph" data-ph="${addSet([{s:b,b,c:s.c}])}:0" style="aspect-ratio:${s.w}/${s.h}" aria-label="${s.c}, enlarge"><img src="${b}" alt="" width="${s.w}" height="${s.h}" loading="lazy" decoding="async"></button></div>`}},
 
-societies:{title:'Societies And Corporate',html(){const f=(read(8120)||[]).map(x=>({y:x.y,s:x.rows.filter(r=>r.s)})).filter(x=>x.s.length);
- return`${gal('dusk','evening','clubhouse-air','players','marquee')}<div class="pg"><section><h1>Societies And Corporate Days</h1><p class="lead">Whatever the size of your group, the club will help you plan an enjoyable, stress-free day. Just 5km from Dungarvan, with easy access from the N25.</p><div class="acts2"><a class="btn" href="${esc(mail('Society or corporate day','Hello,\n\nWe would like to plan a day at West Waterford.\n\nGroup name:\nNumber of people:\nPreferred date:\nFood afterwards (yes/no):\nName and phone:\n'))}">${ic('mail')}Plan your day</a>${call()}</div></section>
+societies:{title:'Societies & Corporate',html(){const f=(read(8120)||[]).map(x=>({y:x.y,s:x.rows.filter(r=>r.s)})).filter(x=>x.s.length);
+ return`${gal('dusk','evening','clubhouse-air','players','marquee')}<div class="pg"><section><h1>Societies &amp; Corporate Days</h1><p class="lead">Whatever the size of your group, the club will help you plan an enjoyable, stress-free day. Just 5km from Dungarvan, with easy access from the N25.</p><div class="acts2"><a class="btn" href="${esc(mail('Society or corporate day','Hello,\n\nWe would like to plan a day at West Waterford.\n\nGroup name:\nNumber of people:\nPreferred date:\nFood afterwards (yes/no):\nName and phone:\n'))}">${ic('mail')}Plan your day</a>${call()}</div></section>
 ${f.map((x,i)=>`<section><h2>${x.y} society rates</h2>${rows(x.s.map(r=>[r.d.replace(/Mon\W+Fri\.?/,'Monday to Friday').replace(/Sat\W+Sun\.?/,'Saturday and Sunday'),r.s+' a person']))}${i===f.length-1?`<p class="note">18 holes, for groups of more than 16.${since(8120)}</p>`:''}</section>`).join('')}
 <section><h2>What you get</h2><ul class="ticks"><li>18-hole Eddie Hackett course with mountain views</li><li>Trackman range for a warm-up or a challenge</li><li>Food and drinks at The Albatross after the round</li><li>A relaxed welcome for every group</li></ul></section>
 <section class="box"><h3>Weddings and functions</h3><p>The bar and restaurant suit small gatherings, and the grounds can take a marquee for bigger events such as weddings.</p>${emailb('Ask about a function','Function enquiry')}</section>
 ${faq([['How big can a group be?','Groups of all sizes. Contact the club to confirm.'],['Can we eat after the round?','Yes, The Albatross looks after food and drinks.'],['Can we have practice and a competition?','Yes. Tell the Pro Shop what you’d like and they will help you plan it.']])}</div>`}},
 
-food:{title:'Bar And Restaurant',html(){const t=today(),w=t<=WINTER_TO,sp=SPECIAL.filter(x=>t<=x.to);
+food:{title:'Bar & Restaurant',html(){const t=today(),w=t<=WINTER_TO,sp=SPECIAL.filter(x=>t<=x.to);
  return`${gal('restaurant','clubhouse','clubhouse-top')}<div class="pg"><section><h1>The Albatross</h1><p class="lead">Restaurant and bar at the clubhouse, run by chef Athula KuruppuAchchige, who has over 32 years of international cooking behind him.</p><a class="btn" href="${TEL}">${ic('tel')}Book a table: ${TELT}, option 3</a></section>${promo('food')}
 <section><h2>${w?'Winter hours':'Opening hours'}</h2>${w?rows([...sp.map(x=>[`${day(x.from,{day:'numeric',month:'short'})} to ${day(x.to,{day:'numeric',month:'short'})}`,x.txt.replace('Open from','From')+' daily']),['Monday and Tuesday','Closed'],['Wednesday to Friday','12 noon to 9pm'],['Saturday and Sunday','11am to 9pm']]):'<p>Please call for today’s hours.</p>'}</section>
 <section class="box"><h3>Parties and gatherings</h3><p>There is space for celebrations of every kind, five minutes from Dungarvan.</p>${call('Call about an event')}</section></div>`}},
 
-proshop:{title:'Pro Shop And Lessons',html(){
- return`${gal('shop','shop-clubs','shop-ping','shop-balls')}<div class="pg"><section><h1>Pro Shop And Lessons</h1><p class="lead">PGA Professional Colin O’Gorman joined the club at the start of 2026. He plays on the PGA in Ireland circuit and has represented Ireland in the TGI Cup.</p><a class="btn" href="${TEL}">${ic('tel')}Book a lesson: ${TELT}</a></section>${promo('shop')}
+proshop:{title:'Pro Shop & Lessons',html(){
+ return`${gal('shop','shop-clubs','shop-ping','shop-balls')}<div class="pg"><section><h1>Pro Shop &amp; Lessons</h1><p class="lead">PGA Professional Colin O’Gorman joined the club at the start of 2026. He plays on the PGA in Ireland circuit and has represented Ireland in the TGI Cup.</p><a class="btn" href="${TEL}">${ic('tel')}Book a lesson: ${TELT}</a></section>${promo('shop')}
 <section><h2>Coaching</h2><ul class="ticks"><li>One-to-one and group lessons for every standard</li><li>Custom club fitting</li><li>Trackman on the driving range</li></ul></section>
 <section><h2>In the shop</h2><p>PING, Callaway, TaylorMade, Titleist and Srixon, along with club repairs, clothing and a coffee before you tee off.</p>${stock()}</section></div>`}},
 
@@ -759,7 +759,7 @@ ${ev.length>up.length?`<button class="${any||old?'btn line':'lnk'}" data-old>${o
 
 status:{title:'Course Status',html(){after=()=>{if(!ST.msg&&!ST.busy)Object.assign(ST,{edit:false,pick:'',note:'',time:''});drawStatus(true);ST.msg='';readCourse(2e3)};return'<div class="pg"><section id="stp"></section></div>'}},
 
-contact:{title:'Contact And Directions',html(){
+contact:{title:'Contact & Directions',html(){
  return`${gal('clubhouse-top','clubhouse-air')}<div class="pg"><section><h1>Find Us</h1><p class="lead">Coolcormuck Valley, Dungarvan, Co. Waterford, X35 YP77. Five minutes from Dungarvan town.</p><div class="acts2"><a class="btn" href="${MAPS}" target="_blank" rel="noopener">${ic('pin')}Directions</a>${call()}${emailb(MAIL.replace('@','@<wbr>'),'Enquiry')}</div></section>
 <section><h2>Who to ask for</h2>${rows([['Tee times, lessons and hire','Pro Shop, '+TELT],['A table at The Albatross',TELT+', option 3']])}</section><section><h2>Follow the club</h2>${social()}</section></div>`}}
 };
