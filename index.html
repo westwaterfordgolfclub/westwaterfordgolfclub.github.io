@@ -178,7 +178,9 @@ details p{padding:0 0 15px}
 .fx b{display:block;color:var(--golddeep);font-size:17px}
 .seg{display:flex;gap:3px}.seg button{flex:1;min-height:46px;border:0;background:var(--mist);font-weight:700;color:var(--brown)}
 .seg [aria-pressed=true]{background:var(--green);color:#fff}
-.fx .wp{display:flex;gap:16px;justify-content:space-between}.wp>span{flex:1}.wp small{display:block;margin-top:4px;font-size:17px;color:var(--soft)}.wp .ph{flex:none;align-self:flex-start;width:84px;margin-top:6px;box-shadow:0 0 0 1px var(--line)}
+.fcs{display:grid;gap:16px}.fc{border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 2px 8px #0000001a}.fb{padding:14px 14px 16px}.fb>:last-child{margin-bottom:0}
+.cs{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0;padding:7px 14px;color:#fff;font-size:17px;font-weight:500}.cs b{display:flex;align-items:center;gap:9px;font-size:19px;white-space:nowrap}.cs i{width:11px;height:11px;border-radius:50%;flex:none;background:currentColor}.cs span{text-align:right}.cs.up{background:var(--goldpale);color:var(--brown)}.cs.up i{background:none;box-shadow:inset 0 0 0 2px currentColor}
+.fc .cs{margin:0}.fc .evh{margin-bottom:10px}.evh>div{flex:1}.fc .evh:last-child{margin-bottom:0}.fc .ph{box-shadow:0 0 0 1px var(--line)}.pr{display:flex;flex-wrap:wrap;gap:0 20px;margin:0;color:var(--soft)}.pr b{color:var(--brown);font-size:23px;margin-left:3px}.fc .mo{margin:0;font-size:17px}.fc .mo+.acts2{margin-top:14px}.fc.ev .pr{margin:0}
 .evh{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-bottom:12px}.evh h2{margin:0;flex:1}.evh .ph{flex:none;width:84px}
 .ev strong{display:block;font-size:22px;line-height:1.2;color:var(--brown)}.ev .fx span{display:block;font-size:17px}.ev p{margin:2px 0 14px}
 .ev .acts2{grid-template-columns:1fr 1fr}.ev .btn{padding:8px 6px}@media(max-width:479px){.ev .btn{font-size:17.5px}.ev .btn svg{display:none}}
@@ -261,10 +263,10 @@ const WINTER_TO='2027-03-31',HOURS=['11am to 9pm','Closed','Closed','12 noon to 
 const SPECIAL=[{from:'2026-12-26',to:'2026-12-31',txt:'10:30am to 8pm'},{from:'2027-01-01',to:'2027-01-03',txt:'Open from 10am'}]; // the club's Facebook poster of 22 December, then the club notes of 20 December (the poster stops at the 31st)
 // Shown under "Today at the club" between these dates only (from the club notes of 20 December 2026).
 const ONNOW=[
- {from:'2026-12-26',to:'2026-12-28',t:'Open 4-person Champagne Scramble',d:'€6 members, €20 visitors',until:'Until 28 December'},
- {from:'2026-12-30',to:'2027-01-01',t:'Open 3-person Scramble',d:'€6 members, €20 visitors',until:'Until 1 January'},
- {from:'2026-12-20',to:'2027-03-14',t:'Race to St Patrick’s Day',d:'€6 members, €25 visitors',until:'Open singles, any day',home:'Open singles',
-  more:'13 holes, ladies and gents. A new qualifier starts each Monday. Visitors can play all 18 holes.',img:'photos/race-st-patricks.webp',w:900,h:1125}]; // more, img: on the Fixtures page only, from the club's poster (a tap opens it large)
+ {from:'2026-12-26',to:'2026-12-28',t:'Open 4-person Champagne Scramble',p:['€6','€20'],until:'Until 28 December'},
+ {from:'2026-12-30',to:'2027-01-01',t:'Open 3-person Scramble',p:['€6','€20'],until:'Until 1 January'},
+ {from:'2026-12-20',to:'2027-03-14',t:'Race to St Patrick’s Day',p:['€6','€25'],until:'Play any day',home:'Open singles',
+  more:'13-hole open singles, for ladies and gents. A new qualifier starts each Monday, until <span style="white-space:nowrap">mid-March</span>. Visitors can play all 18 holes.',img:'photos/race-st-patricks.webp',w:900,h:1125}]; // p: members' and visitors' price. more, img: on the Fixtures page only, from the club's poster (a tap opens it large)
 // special events, typed in from a poster. fx, hm: the first day on the Fixtures page and in Home's list; they go by themselves after the last day.
 // On the day(s) Home shows that day's competition (home, r) in place of the event's (home, when)
 // the club's officers, typed in from the club notes of 5 and 26 October 2026: change them by hand each year, after the AGMs in October
@@ -551,7 +553,8 @@ const rows=a=>`<dl class="rows">${a.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${[
 const faq=a=>`<section><h2>Questions people ask</h2><div>${a.map(([q,t])=>`<details><summary>${q}</summary><p>${t}</p></details>`).join('')}</div></section>`;
 const WEB={8120:'green-fees/',7954:'membership/',49823:'fixtures/'};
 const noSig=()=>navigator.onLine===false||!!cOff.app&&(off.pages||off.posts); // the phone has no signal: nothing gets through, not just the club website. A website that is slow or down isn't mentioned (the owner)
-const since=id=>{const m=D.pages[id]?.m;return(isDate(m)?` Club website updated ${day(m)}.`:'')+(off.pages&&noSig()?' No signal just now, so this may have changed.':miss[id]?` See the latest ${ext(SITE+WEB[id],'on the club website')}.`:'')}; // miss: the club has changed that page and the app can't read it
+const since=id=>{const m=D.pages[id]?.m;return(isDate(m)?` Club website updated ${day(m)}.`:'')+lost(id)};
+const lost=id=>(off.pages&&noSig()?' No signal just now, so this may have changed.':miss[id]?` See the latest ${ext(SITE+WEB[id],'on the club website')}.`:''); // miss: the club has changed that page and the app can't read it
 const caps=s=>s.replace(/(^|[\s-])([a-z])/g,(m,a,b)=>a+b.toUpperCase()); // a capital on each word, as the owner likes in Home's list for today and on its photo tiles (the name and the small line)
 const events=k=>EVENTS.filter(e=>today()>=e[k]&&today()<=e.days[e.days.length-1].to);
 const onNow=()=>ONNOW.filter(inRange);
@@ -677,12 +680,16 @@ officers:{title:OFFICERS.y+' Officers',html(){
  return`${gal('evening','clubhouse-top','18th')}<div class="pg who"><section><h1>${OFFICERS.y} Officers</h1>${rows(OFFICERS.list)}<p class="note">${OFFICERS.note}</p></section>${OFFICERS.more.map(([h,a])=>`<section><h2>${h}</h2>${rows(a)}</section>`).join('')}</div>`}},
 
 fixtures:{tab:'fixtures',title:'Fixtures',html(){
- const f=read(49823)||[],t=today(),i=Math.min(PAGES.fixtures.i??Math.max(0,f.findIndex(x=>x.ev.some(e=>e.to>=t))),Math.max(0,f.length-1)),ev=f[i]?.ev||[],up=ev.filter(e=>e.to>=t),old=PAGES.fixtures.old,show=old?ev:up,yr=(up[0]||ev[ev.length-1])?.from.slice(0,4);let mk='';
- return`<div class="pg">${events('fx').map(e=>`<section class="ev"><div class="evh"><h2>${e.t}</h2><button class="ph" data-ph="${addSet([{s:e.img,b:e.img,c:e.t}])}:0" style="aspect-ratio:${e.w}/${e.h}" aria-label="Poster for the ${esc(e.t)}, enlarge"><img src="${e.img}" alt="" width="${e.w}" height="${e.h}"></button></div><div class="fx">${e.days.filter(x=>x.to>=t).map(x=>`<div><b>${x.w}</b><strong>${x.t}</strong>${x.n?`<span>${x.n}</span>`:''}</div>`).join('')}</div><p>${e.d}</p><div class="acts2">${bookb().replace('Book a tee time','Book on BRS')}${call('Call the Pro Shop')}</div></section>`).join('')}${onNow().length?`<section><h2>On now</h2><div class="fx">${onNow().map(x=>x.img?`<div class="wp"><span><b>${x.until}</b>${x.t}<br>${x.d}<small>${x.more}</small></span><button class="ph" data-ph="${addSet([{s:x.img,b:x.img,c:x.t}])}:0" style="aspect-ratio:${x.w}/${x.h}" aria-label="Poster for the ${esc(x.t)}, enlarge"><img src="${x.img}" alt="" width="${x.w}" height="${x.h}" loading="lazy"></button></div>`:`<div><b>${x.until}</b>${x.t}. ${x.d}.</div>`).join('')}</div>${bookb()}</section>`:events('fx').length?'':`<section>${bookb()}</section>`}
-${f.length?`<section><h2>${up.length||old?'Competitions '+yr:'Next season'}</h2><div class="seg" role="group" aria-label="Choose a list">${f.map((x,k)=>`<button data-fx="${k}" aria-pressed="${k===i}">${esc(x.name)}</button>`).join('')}</div>
-${!up.length?`<p>The ${yr} list has finished. The next one shows here once the club puts it on its website. ${ext(SITE+WEB[49823],'Check the club website')}</p>`:''}
+ const f=read(49823)||[],t=today(),i=Math.min(PAGES.fixtures.i??Math.max(0,f.findIndex(x=>x.ev.some(e=>e.to>=t))),Math.max(0,f.length-1)),ev=f[i]?.ev||[],up=ev.filter(e=>e.to>=t),old=PAGES.fixtures.old,show=old?ev:up,yr=(up[0]||ev[ev.length-1])?.from.slice(0,4),ny=Math.max(+yr+1||0,+t.slice(0,4)),any=f.some(x=>x.ev.some(e=>e.to>=t));let mk='';
+ // a card for each: On now (green) first, the one that ends soonest at the top, then Coming up (gold). An event moves up to On now on its first day
+ const top=(on,when)=>`<p class="cs ${on?'ok':'up'}"><b><i></i>${on?'On Now':'Coming Up'}</b><span>${when}</span></p>`,
+  poster=(x,n)=>x.img?`<button class="ph" data-ph="${addSet([{s:x.img,b:x.img,c:n}])}:0" style="aspect-ratio:${x.w}/${x.h}" aria-label="Poster for the ${esc(n)}, enlarge"><img src="${x.img}" alt="" width="${x.w}" height="${x.h}"></button>`:'',
+  cards=[...onNow().map(x=>({on:1,to:x.to,h:`<article class="fc">${top(1,x.to===t&&/^Until/.test(x.until)?'Last day today':x.until)}<div class="fb"><div class="evh"><div><h2>${caps(x.t)}</h2><p class="pr"><span>Members <b>${x.p[0]}</b></span><span>Visitors <b>${x.p[1]}</b></span></p></div>${poster(x,x.t)}</div>${x.more?`<p class="mo">${x.more}</p>`:''}</div></article>`})),
+   ...events('fx').map(e=>{const l=e.days[e.days.length-1].to,on=t>=e.days[0].from;return{on,ev:1,to:l,h:`<article class="fc ev">${top(on,!on?e.when:l===t?'Last day today':'Until '+day(l,{day:'numeric',month:'long'}))}<div class="fb"><div class="evh"><h2>${e.t}</h2>${poster(e,e.t)}</div><div class="fx">${e.days.filter(x=>x.to>=t).map(x=>`<div><b>${x.w}</b><strong>${x.t}</strong>${x.n?`<span>${x.n}</span>`:''}</div>`).join('')}</div><p class="mo">${e.d}</p><div class="acts2">${bookb().replace('Book a tee time','Book on BRS')}${call('Call the Pro Shop')}</div></div></article>`}})].sort((a,b)=>!!b.on-!!a.on||(a.to<b.to?-1:a.to>b.to?1:0));
+ return`<div class="pg"><section class="fcs">${cards.filter(x=>x.on).map(x=>x.h).join('')}${cards.some(x=>x.on&&!x.ev)||!cards.length?bookb():''}${cards.filter(x=>!x.on).map(x=>x.h).join('')}</section>
+${f.length?`<section><h2>${up.length||old?'Competitions '+yr:ny+' fixtures'}</h2>${!any&&!old?`<p>The club’s ${ny} lists for gents and ladies will show here once they’re on the club website.</p>`:`<div class="seg" role="group" aria-label="Choose a list">${f.map((x,k)=>`<button data-fx="${k}" aria-pressed="${k===i}">${esc(x.name)}</button>`).join('')}</div>${!up.length?`<p>The ${yr} list has finished. The next one shows here once it’s on the club website.</p>`:''}`}
 ${show.map(e=>(e.mk!==mk?`<h3 style="margin-top:12px">${mk=e.mk}</h3>`:'')+`<div class="fx"><div><b>${esc(e.w)}</b>${esc(e.t)}</div></div>`).join('')}
-${ev.length>up.length?`<button class="btn line" data-old>${old?'Hide past dates':up.length?'Show past dates':`Show the ${yr} list`}</button>`:''}<p class="note">Dates can change.${since(49823)}</p></section>`:`<p>${ext(SITE+WEB[49823],'See the fixtures on the club website')}</p>`}</div>`}},
+${ev.length>up.length?`<button class="${any||old?'btn line':'lnk'}" data-old>${old?'Hide past dates':up.length?'Show past dates':`Show the ${yr} list`}</button>`:''}${any||old?`<p class="note">Dates can change.${since(49823)}</p>`:lost(49823)?`<p class="note">${lost(49823)}</p>`:''}</section>`:`<p>${ext(SITE+WEB[49823],'See the fixtures on the club website')}</p>`}</div>`}},
 
 status:{title:'Course status',html(){after=()=>{if(!ST.msg&&!ST.busy)Object.assign(ST,{edit:false,pick:'',note:'',time:''});drawStatus(true);ST.msg='';readCourse(2e3)};return'<div class="pg"><section id="stp"></section></div>'}},
 

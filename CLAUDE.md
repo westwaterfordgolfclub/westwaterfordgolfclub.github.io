@@ -106,8 +106,15 @@ How it works, and what is changed by hand, is in `README.md`.
   in the 26 October notes (the owner, 30 Dec 2026). `.who` gives the roles the room the names leave, so long ones stay on
   one or two lines. The notes say "Assistant Handicap Secretaries" but name only Nuala Condon. No photo of the officers yet: when the club has one, it goes first on the page and on the tile, in place
   of the evening photo.
+- Fixtures page (the owner, 31 Dec 2026: "it just doesn't stand out what's on"; the Lions Club weekend, a week away, filled the
+  first screen and what was on was in small print below it). A card each, green "On Now" first (the one ending soonest on top),
+  then Book a tee time, then gold "Coming Up". Each says when: "Until 1 January", "Last day today" on its last day, "7 to 10
+  January". `ONNOW` has `p`, the members' and visitors' prices, and `until`; only an `until` starting "Until" gets "Last day
+  today" (the Race's exact last day isn't known, so it reads "Play any day"). While the club website has no list with games to
+  come, one line says next year's lists will show, with "Show the 2026 list" as a link: no Gents and Ladies buttons over nothing.
+  They come back by themselves with the new list.
 - `EVENTS`: special events typed in from a poster the owner sends (first one: Dungarvan Lions Club Charity Golf Weekend,
-  7 to 10 January 2027). Top of the Fixtures page from `fx`, and a line in Home's list from `hm`; on the day(s) that line is
+  7 to 10 January 2027). On the Fixtures page from `fx` (a gold Coming Up card, then a green On Now one from its first day), and a line in Home's list from `hm`; on the day(s) that line is
   the day's competition. They go by themselves after the last day. On Fixtures the days and competitions come first, with
   the poster small beside the title (`photos/`; a tap opens it large), so it all shows without scrolling (the owner: a big
   poster hid the details). Booking (the owner): the buttons Book on BRS and Call the Pro Shop, side by side.
@@ -125,7 +132,7 @@ How it works, and what is changed by hand, is in `README.md`.
   the owner: add each to `SPONSORS` in its place, with its two pictures.
 - Two pictures from the club's Facebook page (the owner, 31 Dec 2026). "Play. Practice. Improve." (`photos/range-play.webp`) is on
   the Driving Range page over "See every shot", cut to a band with its words showing; not on Home's tile, which has words of its
-  own. The Race to St Patrick's Day poster (`photos/race-st-patricks.webp`) is small beside its line under On now on Fixtures, as
+  own. The Race to St Patrick's Day poster (`photos/race-st-patricks.webp`) is small on its card on Fixtures, as
   the Lions Club one is: `img` and `more` on an `ONNOW` line do this. A tap opens either large. Neither is in Photos.
 - A phone set to bigger text gets smaller words in the bottom bar (`fit()`).
 - Lists (More, Members' area, Follow the club): every line ends in an arrow (`arw()`), a plain one for a page in the app,
