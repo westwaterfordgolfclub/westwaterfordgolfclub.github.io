@@ -92,7 +92,8 @@ How it works, and what is changed by hand, is in `README.md`.
   the owner approved it: no email, phone number or link.
 - Home's list keeps the club's own font: the names in lettering like Trackman's were shown and not chosen (30 Dec 2026).
 - Home screen tip (the owner, 30 Dec 2026, as on the Munster GAA Fixtures app): a white strip above the bottom bar says how
-  to add the app, 2.5 seconds after it opens, until its X is tapped or the app is added (`ww-tip`). Android phones that
+  to add the app, 2.5 seconds after it opens, until its X is tapped or the app is added (`ww-tip`). The X
+  closes it for that visit even on a phone that can't save that (storage blocked or full: `tipOff`; it used to do nothing). Android phones that
   offer their own "add" box get an Add button (`beforeinstallprompt`); others, "from your browser's menu". iPhones are told
   to tap Share, then scroll down to "Add to Home Screen" (`HOWTO`; the More page's box says the same). Where Share is depends
   on the Safari (`SAF`): 26 keeps it behind its ••• button; 27 has no ••• and keeps it behind the three lines beside the web
@@ -176,7 +177,9 @@ How it works, and what is changed by hand, is in `README.md`.
 - Inside pages: the photo strip at the top is 16:9 on phones (4:3 before), so the page's own words start higher. Green
   fees gives its title, then the prices, then the welcome line and Book a tee time: the prices show without scrolling
   on a small phone (the owner, 30 Dec 2026).
-- `redraw()` keeps the reader's place (scroll, open questions, galleries) and waits until a pop-up is closed.
+- `redraw()` keeps the reader's place (scroll, open questions, galleries) and waits until a pop-up is closed. Not on Home
+  with the booking or login box open: Home is drawn again behind it, so "Course Open" can't stay readable there after
+  the course has closed (31 Dec 2026).
 - `westwaterfordgolf.com` refuses requests that claim to be a browser but aren't: use plain `curl` to read it.
 
 ## Is the course open?
@@ -189,6 +192,11 @@ How it works, and what is changed by hand, is in `README.md`.
 - The club website always comes first (the owner): its page with the slug `course-status` (`CPAGE`; asked for, not made yet
   on 30 Dec 2026) reads the date, Open or Closed, then a note (`webCourse()`). If that has nothing for today, the hidden
   page's answer shows. When the website has today's answer, the hidden page gives no buttons.
+  One case apart (31 Dec 2026, from a code check; it can't happen until the website's page exists): the website can't be
+  read just now (down, or a weak signal) and all the app has from it is a saved Open. Then a Closed sent from the hidden
+  page since (its `t` against the page's `modified`) shows in its place, and the hidden page gives staff its buttons:
+  they couldn't reach the website either, and it used to tell them to change it there. An older Closed doesn't count,
+  and once the website answers it comes first again.
 - A wrong "Open" is the worst mistake, so Open shows only when the website's words plainly say so. Two answers for today,
   "Open from 11", "Open tomorrow", or closed, waterlogged, suspended and so on that isn't about a part of the course ("Back
   nine closed", "Restaurant closed Monday") count as unreadable. So does a time after Open ("Open 11am", "Open – 10.30",
@@ -227,6 +235,10 @@ How it works, and what is changed by hand, is in `README.md`.
 ## Waiting on the club
 
 - A Course Status page on the club website, and who updates it each morning.
+- The owner to decide (asked 31 Dec 2026): when the app opens it shows the answer it saved last time for a moment (a
+  second or so; up to about 12 on a weak signal) until the fresh one arrives, so a saved Open can show briefly after
+  the course has closed. The other way, Home would say "Is The Course Open? Call the Pro Shop" for that moment on every
+  opening. Left as it is unless the owner says otherwise.
 
 - The last day of the Race to St Patrick's Day (`ONNOW` has 14 March 2027; the notes say only "mid-March").
 - The last day of Colin's Qi4D woods offer (`PROMO` has 31 January 2027; the poster gives none).

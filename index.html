@@ -491,9 +491,14 @@ function webCourse(L,mod){ // the page reads: the date, Open or Closed, then a n
   if([g[2],...n].some(x=>/\bcourse\b/i.test(x)&&bad.test(x)||x.split(/[.,;:!–—]|\s-\s|\band\b|\bbut\b/i).some(y=>bad.test(y)&&!part.test(y))))return odd}
  if(!open&&/^(?:to\b|for\s+(?:visitors|non|societ|bugg))/i.test(g[2]))return odd; // closed to some isn't closed
  const note=[g[2].replace(/^[\s.,:;!–-]+/,''),...n].filter(Boolean).join('. ').replace(/([.!?])\. /g,'$1 ');return{open,note:cut(note&&note[0].toUpperCase()+note.slice(1))}}
+/* The club website can't be read just now (down, or a weak signal) and all the app has from it is a saved Open: a Closed sent
+   from the hidden page since then shows in its place, and the hidden page gives staff its buttons (it used to say "change it
+   on the website", which they couldn't reach either). A wrong Open is the worst mistake. Once the website answers, it comes
+   first again. */
 function course(){ // {on: is there anywhere to read it from; s: today's answer, or none; held: the hidden page's answer for later today, not shown yet; odd: the website has something for today the app can't read: then an Open from the hidden page isn't shown}
  const w=C.web,a=C.app,on=!!(LIVE.db||w);let s=null,odd=false,held=null;
- try{const x=w&&webCourse(w.l,w.m);if(x?.odd)odd=true;else if(x)s={...x,src:'web',at:isDate(w.m)&&w.m.slice(0,10)===today()?h12(w.m.slice(11,16)):'',off:!!cOff.web&&(!LIVE.db||!!cOff.app)}}catch{}
+ try{const x=w&&webCourse(w.l,w.m);if(x?.odd)odd=true;else if(x)s={...x,src:'web',at:isDate(w.m)&&w.m.slice(0,10)===today()?h12(w.m.slice(11,16)):'',off:!!cOff.web&&(!LIVE.db||!!cOff.app)};
+  if(s?.open&&cOff.web&&a?.s==='shut'&&a.t>0&&ymd(new Date(a.t))+'T'+hm(new Date(a.t))>=String(w.m).slice(0,16))s=null}catch{}
  try{if(!s&&LIVE.db&&a&&/^(open|shut)$/.test(a.s)&&typeof a.n==='string'&&a.t>0&&ymd(new Date(a.t))===today()){const u=/^([01]\d|2[0-3]):[0-5]\d$/.test(a.u)?a.u:'',x={open:a.s==='open',note:cut(a.n),src:'app',at:u?h12(u):clock(new Date(a.t)),off:!!cOff.app};if(u>hm())held=x;else if(!(odd&&x.open))s=x}}catch{}
  return{on,s,odd,held}}
 const cNow=()=>JSON.stringify(course()),cDraw=()=>{const k=route()[0];if(cur!==null&&(k==='status'||k==='home'&&cSeen!==cNow()))redraw()}; // cSeen: what Home was last drawn with
@@ -537,8 +542,8 @@ const stBad=()=>ST.time>hm()&&!!course().s; // a later time would take down what
 const stHint=()=>!ST.time?'This is the time now. Change it if you like.':stBad()?'The app already shows an answer, so pick a time that has passed.':ST.time>hm()?`It will go in the app at ${h12(ST.time)}, not before.`:`People will see “Updated ${h12(ST.time)}”.`;
 const stTime=()=>{const i=$('stt');if(!i)return;if(!ST.time&&document.activeElement!==i)i.value=hm();const h=stHint();if($('sth').textContent!==h)$('sth').textContent=h};
 function drawStatus(force){
- const B=$('stp');if(!B||ST.busy&&!force)return;const {s,odd,held}=course(),web=s?.src==='web',inn=!!auth(),framed=self!==top;
- const view=framed?'framed':!LIVE.db?'none':!inn?'in':web?'web':held&&!ST.edit?'held':s&&!ST.edit?'done':'pick',key=JSON.stringify([view,today(),(view==='pick'||view==='held')&&odd,view==='in'||view==='pick'?'':held||s]);if(!force&&key===ST.key&&B.firstChild)return;ST.key=key;
+ const B=$('stp');if(!B||ST.busy&&!force)return;const {s,odd,held}=course(),web=s?.src==='web'&&!cOff.web,inn=!!auth(),framed=self!==top;
+ const view=framed?'framed':!LIVE.db?'none':!inn?'in':web?'web':held&&!ST.edit?'held':s?.src==='app'&&!ST.edit?'done':'pick',key=JSON.stringify([view,today(),(view==='pick'||view==='held')&&odd,view==='in'||view==='pick'?'':held||s]);if(!force&&key===ST.key&&B.firstChild)return;ST.key=key;
  const err=ST.msg?`<p class="err" role="alert">${esc(ST.msg)}</p>`:'',cardOf=s=>s?`<div class="stc ${s.open?'ok':'no'}"><b>${said(s)}</b>${s.note?`<span>${esc(s.note)}</span>`:''}${s.at?`<span>Updated ${s.at}</span>`:''}</div>`:'',card=cardOf(s),oddp=odd?'<p class="err">The club website has something for today that the app can’t read. Until that’s put right there, Closed will show but Open won’t.</p>':'',two='<div class="two2"><button class="btn line" data-st="edit">Change it</button><button class="btn line" data-st="clear">Take it down</button></div>',out=`<button class="lnk" data-st="out">Sign out on this phone</button>`;
  if(view==='pick'&&!ST.edit&&!ST.pick&&!ST.msg)ST.note=ST.time='';
  B.innerHTML=view==='framed'?'<h1>Open this in the app</h1><p>This page only works in the app itself.</p>'
@@ -569,7 +574,8 @@ let taps=0,tapAt=0; // ten taps on the photo at the top of Home (or the swan at 
 
 /* show what's new, or a new day, keeping the reader's place: once a photo or the booking box is closed */
 let shown='',stale=false;
-function redraw(){if($('lb').open||$('book').open){stale=true;return}if(route()[0]==='story'&&$('txt')&&!notes.some(n=>String(n.id)===route()[1])){shown=today();return} // the notes being read have just dropped off the list: leave them open
+function redraw(){if($('lb').open||$('book').open&&route()[0]!=='home'){stale=true;return} // (Home is drawn again behind the booking box: "Course Open" mustn't stay readable there after the course has closed)
+ if(route()[0]==='story'&&$('txt')&&!notes.some(n=>String(n.id)===route()[1])){shown=today();return} // the notes being read have just dropped off the list: leave them open
  stale=false;if(route()[0]==='status'&&$('stp')){shown=today();return drawStatus()}draw(true)}
 
 /* ---------- pieces ---------- */
@@ -747,14 +753,14 @@ const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||/Macintosh/.test(U
  HOWTO=(SAF>=27?'<span class="nb">tap <svg class="i" viewBox="0 0 24 24" role="img" aria-label="the Page Menu button"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span> by the web address, then ':SAF===26?'tap •••, then ':'tap ')+`<span class="nb">Share ${ic('share')},</span> then scroll down to “Add to Home Screen”`,
  added=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone===true,
  INAPP=/FBAN|FBAV|FB_IAB|Instagram|Twitter|TikTok|Snapchat|LinkedInApp|Line\//i.test(UA);
-let tipReady=false;
+let tipReady=false,tipOff=false; // tipOff: closed on this visit (kept here too, as a phone with its storage blocked or full can't save it)
 function tip(){
- const T=$('tip'),on=tipReady&&!store.get('ww-tip')&&!added()&&!INAPP&&matchMedia('(pointer:coarse)').matches&&!['more','status'].includes(route()[0]);
+ const T=$('tip'),on=tipReady&&!tipOff&&!store.get('ww-tip')&&!added()&&!INAPP&&matchMedia('(pointer:coarse)').matches&&!['more','status'].includes(route()[0]);
  document.body.classList.toggle('tipon',on);T.hidden=!on;if(!on)return;
  const h=`<img src="icons/club-192.png" alt="" width="42" height="42"><p>${installEv?'Add West Waterford to your home screen':IOS?'Add this app: '+HOWTO:'Add this app to your home screen from your browser’s menu'}</p>${installEv?'<button class="btn" data-install>Add</button>':''}<button class="tx" data-tipx aria-label="Close this tip">${ic('x')}</button>`;
  if(T.dataset.h!==h){T.dataset.h=h;T.innerHTML=h}
 }
-const tipDone=()=>{hush();store.set('ww-tip',1);tip()}; // hush: a double tap mustn't reach the line under the tip
+const tipDone=()=>{hush();tipOff=true;store.set('ww-tip',1);tip()}; // hush: a double tap mustn't reach the line under the tip
 
 /* ---------- moving about ---------- */
 let cur=null,fwd=true,installEv=null,after=null,depth=0,dead=new Set();const pos={}; // depth: how many pages back the app itself can go; dead: photos on this page that couldn't be loaded
