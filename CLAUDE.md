@@ -123,7 +123,9 @@ How it works, and what is changed by hand, is in `README.md`.
 
 - A strip under Home's photo (30 Dec 2026): green Course Open or red Course Closed, with the time and a short note. Only
   Open or Closed: temporary greens and buggies go in the note (the owner). Only today's answer is ever shown; with none it
-  says "Is The Course Open? Call the Pro Shop". With no signal it shows the saved answer and says it may have changed.
+  says "Is The Course Open? Call the Pro Shop". With no signal it shows the saved answer and says it may have changed. A club
+  website that is slow or down is never mentioned here (the owner, 31 Dec 2026: that is for the background, not for people
+  to see): it's tried again within a minute or so.
 - The club website always comes first (the owner): its page with the slug `course-status` (`CPAGE`; asked for, not made yet
   on 30 Dec 2026) reads the date, Open or Closed, then a note (`webCourse()`). If that has nothing for today, the hidden
   page's answer shows. When the website has today's answer, the hidden page gives no buttons.

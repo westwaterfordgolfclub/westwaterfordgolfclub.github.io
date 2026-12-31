@@ -435,8 +435,8 @@ function webCourse(L,mod){ // the page reads: the date, Open or Closed, then a n
  const note=[g[2].replace(/^[\s.,:;!–-]+/,''),...n].filter(Boolean).join('. ').replace(/([.!?])\. /g,'$1 ');return{open,note:cut(note&&note[0].toUpperCase()+note.slice(1))}}
 function course(){ // {on: is there anywhere to read it from; s: today's answer, or none; held: the hidden page's answer for later today, not shown yet; odd: the website has something for today the app can't read: then an Open from the hidden page isn't shown}
  const w=C.web,a=C.app,on=!!(LIVE.db||w);let s=null,odd=false,held=null;
- try{const x=w&&webCourse(w.l,w.m);if(x?.odd)odd=true;else if(x)s={...x,src:'web',at:isDate(w.m)&&w.m.slice(0,10)===today()?h12(w.m.slice(11,16)):'',off:!!cOff.web}}catch{}
- try{if(!s&&LIVE.db&&a&&/^(open|shut)$/.test(a.s)&&typeof a.n==='string'&&a.t>0&&ymd(new Date(a.t))===today()){const u=/^([01]\d|2[0-3]):[0-5]\d$/.test(a.u)?a.u:'',x={open:a.s==='open',note:cut(a.n),src:'app',at:u?h12(u):clock(new Date(a.t)),off:!!cOff.app,noweb:a.s==='open'&&!!cOff.web};if(u>hm())held=x;else if(!(odd&&x.open))s=x}}catch{}
+ try{const x=w&&webCourse(w.l,w.m);if(x?.odd)odd=true;else if(x)s={...x,src:'web',at:isDate(w.m)&&w.m.slice(0,10)===today()?h12(w.m.slice(11,16)):'',off:!!cOff.web&&(!LIVE.db||!!cOff.app)}}catch{}
+ try{if(!s&&LIVE.db&&a&&/^(open|shut)$/.test(a.s)&&typeof a.n==='string'&&a.t>0&&ymd(new Date(a.t))===today()){const u=/^([01]\d|2[0-3]):[0-5]\d$/.test(a.u)?a.u:'',x={open:a.s==='open',note:cut(a.n),src:'app',at:u?h12(u):clock(new Date(a.t)),off:!!cOff.app};if(u>hm())held=x;else if(!(odd&&x.open))s=x}}catch{}
  return{on,s,odd,held}}
 const cNow=()=>JSON.stringify(course()),cDraw=()=>{const k=route()[0];if(cur!==null&&(k==='status'||k==='home'&&cSeen!==cNow()))redraw()}; // cSeen: what Home was last drawn with
 function readCourse(wait=6e4){
@@ -452,7 +452,7 @@ async function peek(){
  qBusy=true;qAt=Date.now();const put=cPut;
  try{const r=await get(LIVE.db+'/course.json',8e3);if(put===cPut&&!cBusy&&(same(r)!==same(C.app)||cOff.app)){if(cOff.web||cOff.app||Date.now()-wAt>18e4)readCourse(0);else{C.app=recOf(r);store.set('ww-course',C);cDraw()}}}catch{}qBusy=false}
 const courseStrip=()=>{const {on,s}=course();if(!on)return'';if(!s)return`<a class="cst na" href="${TEL}"><b>Is The Course Open?</b><span>Call the Pro Shop</span></a>`;
- return`<div class="cst ${s.open?'ok':'no'}"><b><i></i>Course ${s.open?'Open':'Closed'}</b><span>${s.at?'Updated '+s.at:'Today'}</span>${s.note?`<em>${esc(s.note)}</em>`:''}${s.off?'<em>No signal just now, so this may have changed</em>':s.noweb?'<em>The club website couldn’t be checked just now</em>':''}</div>`};
+ return`<div class="cst ${s.open?'ok':'no'}"><b><i></i>Course ${s.open?'Open':'Closed'}</b><span>${s.at?'Updated '+s.at:'Today'}</span>${s.note?`<em>${esc(s.note)}</em>`:''}${s.off?'<em>No signal just now, so this may have changed</em>':''}</div>`}; // a club website that is slow or down isn't mentioned (the owner): it's tried again in the background
 
 /* the hidden page: the club's sign-in and the two buttons */
 const AKEY='ww-auth',ST={pick:'',note:'',time:'',msg:'',busy:false,done:false,edit:false,key:''};
@@ -542,7 +542,7 @@ const social=()=>`<div class="list">${[['https://www.facebook.com/wwgolfclub/','
 const PAGES={
 home:{tab:'home',html(){
  const f=read(8120)?.[0],wk=f?.rows.find(r=>/^mon.*fri/i.test(r.d)),we=f?.rows.find(r=>/^sat.*sun/i.test(r.d)),nx=f?.y>thisYear()?' in '+f.y:'',mb=read(7954),strip=['approach','reeds','redtree','range-bays','brickey','12th','bunker','clubhouse-top'],s=addSet(strip.map(n=>P[n]));
- const cs=course();return`<section class="front${cs.on?' st':''}${cs.s?.note||cs.s?.off||cs.s?.noweb?' nt':''}"><div class="lock"><img class="bg" src="${P.aerial.b}" alt="" fetchpriority="high"><img class="sw" src="${window.PREVIEW?window.PREVIEW.swan:'icons/swan-white.png'}" alt="" width="76" height="104"><h1>West Waterford<br>Golf Club</h1><p>EST. 1993</p></div>${courseStrip()}
+ const cs=course();return`<section class="front${cs.on?' st':''}${cs.s?.note||cs.s?.off?' nt':''}"><div class="lock"><img class="bg" src="${P.aerial.b}" alt="" fetchpriority="high"><img class="sw" src="${window.PREVIEW?window.PREVIEW.swan:'icons/swan-white.png'}" alt="" width="76" height="104"><h1>West Waterford<br>Golf Club</h1><p>EST. 1993</p></div>${courseStrip()}
 <div class="acts">${bookb('gold')}<a class="btn line" href="${LOGIN}" target="_blank" rel="noopener">Members’ login</a></div></section>
 <section class="today"><h2>${day(today(),{weekday:'long',day:'numeric',month:'long'})}</h2><div class="tl">
 <a href="#/range"><span class="tml">${TM}</span><b>Open Until 9pm</b></a><a href="#/food"><span>The Albatross Restaurant</span><b>${esc(caps(food()))}</b></a><a class="two" href="#/proshop"><span>Pro Shop And Lessons</span><b>Book A Lesson</b><small>Colin O’Gorman, PGA Professional</small></a>
@@ -776,7 +776,7 @@ setTimeout(()=>{tipReady=true;tip()},2500); // once the page is on screen
   if(Date.now()-born>432e5&&navigator.onLine!==false&&!$('lb').open&&!$('book').open&&route()[0]!=='status')return location.reload(); // left in the phone's app switcher for over 12 hours: pick up a new version
   refresh();readCourse();peek();if(shown!==today())redraw();else{cDraw();stTime()}}});
  setInterval(()=>{if(!document.hidden){cDraw();stTime();peek()}},1e4);
- setInterval(()=>{if(shown!==today()&&!stale)redraw();if(!document.hidden){readCourse(12e4);if(off.pages||off.posts)refresh()}},6e4);
+ setInterval(()=>{if(shown!==today()&&!stale)redraw();if(!document.hidden){readCourse(cOff.web?3e4:12e4);if(off.pages||off.posts)refresh()}},6e4);
  // pulling the page down from the top looks for what's new: an iPhone's home screen apps have no pull to refresh of their own
  let pull=null;addEventListener('touchstart',e=>{const x=e.touches[0];pull=e.touches.length===1&&scrollY<=0&&!$('lb').open&&!$('book').open?[x.clientX,x.clientY]:null},{passive:true});
  addEventListener('touchend',e=>{if(!pull)return;const x=e.changedTouches[0],dy=x.clientY-pull[1];if(dy>60&&dy>2*Math.abs(x.clientX-pull[0])&&scrollY<=0){readCourse(3e3);if(Date.now()-last>3e4)last=0;refresh()}pull=null},{passive:true});
