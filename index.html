@@ -442,14 +442,15 @@ const cNow=()=>JSON.stringify(course()),cDraw=()=>{const k=route()[0];if(cur!==n
 function readCourse(wait=6e4){
  if(cBusy)return cBusy;if(window.PREVIEW||Date.now()-cAt<wait)return Promise.resolve();qAt=Date.now();
  const put=cPut,early=()=>{const s=course().s;if(!s?.open||s.src==='web')cDraw()}; // each part is shown as it comes, but an Open from the hidden page waits for the website's answer
- const web=get(API+'pages?slug='+CPAGE+'&_fields=id,modified,content',8e3).then(a=>{if(!Array.isArray(a))throw 0;const h=a[0]?.content?.rendered;C.web=typeof h==='string'?{l:lines(h),m:a[0].modified}:null;cOff.web=false;early()});
- const app=LIVE.db?get(LIVE.db+'/course.json',12e3).then(async r=>{const v=r&&typeof r==='object'?{s:r.s,n:r.n,t:r.t,u:r.u}:null;if(v?.s==='open')await web.catch(()=>{});if(put!==cPut)return;C.app=v;cOff.app=false;early()}):Promise.resolve();
+ const web=get(API+'pages?slug='+CPAGE+'&_fields=id,modified,content',8e3).then(a=>{if(!Array.isArray(a))throw 0;const h=a[0]?.content?.rendered;C.web=typeof h==='string'?{l:lines(h),m:a[0].modified}:null;cOff.web=false;wAt=Date.now();early()});
+ const app=LIVE.db?get(LIVE.db+'/course.json',12e3).then(async r=>{const v=recOf(r);if(v?.s==='open')await web.catch(()=>{});if(put!==cPut)return;C.app=v;cOff.app=false;early()}):Promise.resolve();
  return cBusy=Promise.allSettled([web,app]).then(r=>{cBusy=null;cOff={web:r[0].status!=='fulfilled',app:put===cPut&&r[1].status!=='fulfilled'};if(!cOff.web||LIVE.db&&!cOff.app)cAt=Date.now();store.set('ww-course',C);cDraw()})}
-/* the app open on Home: the hidden page's record alone (70 letters) every 10 seconds, and when it has changed, a full read. So the club website isn't asked every time */
-let qAt=Date.now(),qBusy=false;const same=x=>x&&typeof x==='object'?JSON.stringify([x.s,x.n,x.t,x.u]):'';
+/* the app open on Home: the hidden page's record alone (70 letters) every 10 seconds. When it has changed it's shown at once if the club website answered in the last three minutes (it still comes first), or else after a full read */
+let qAt=Date.now(),qBusy=false,wAt=0;const recOf=r=>r&&typeof r==='object'?{s:r.s,n:r.n,t:r.t,u:r.u}:null,same=x=>JSON.stringify(recOf(x));
 async function peek(){
  if(cBusy||qBusy||!LIVE.db||window.PREVIEW||document.hidden||!['home','status'].includes(route()[0])||Date.now()-qAt<3e3)return;
- qBusy=true;qAt=Date.now();try{const r=await get(LIVE.db+'/course.json',8e3);if(same(r)!==same(C.app)||cOff.app)readCourse(0)}catch{}qBusy=false}
+ qBusy=true;qAt=Date.now();const put=cPut;
+ try{const r=await get(LIVE.db+'/course.json',8e3);if(put===cPut&&!cBusy&&(same(r)!==same(C.app)||cOff.app)){if(cOff.web||cOff.app||Date.now()-wAt>18e4)readCourse(0);else{C.app=recOf(r);store.set('ww-course',C);cDraw()}}}catch{}qBusy=false}
 const courseStrip=()=>{const {on,s}=course();if(!on)return'';if(!s)return`<a class="cst na" href="${TEL}"><b>Is The Course Open?</b><span>Call the Pro Shop</span></a>`;
  return`<div class="cst ${s.open?'ok':'no'}"><b><i></i>Course ${s.open?'Open':'Closed'}</b><span>${s.at?'Updated '+s.at:'Today'}</span>${s.note?`<em>${esc(s.note)}</em>`:''}${s.off?'<em>No signal just now, so this may have changed</em>':s.noweb?'<em>The club website couldn’t be checked just now</em>':''}</div>`};
 

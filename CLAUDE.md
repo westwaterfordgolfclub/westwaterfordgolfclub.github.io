@@ -140,8 +140,9 @@ How it works, and what is changed by hand, is in `README.md`.
 - `readCourse()`: a new Closed shows at once, and so does the website's own Open (it is the final word); an Open from
   the hidden page waits for the website's answer (8 seconds at most). An answer that was asked for before a newer one was sent never replaces it.
 - An open app shows a changed status within 10 seconds (`peek()`, on Home and the hidden page only): it reads the hidden
-  page's record alone, about 70 letters, and does a full read, club website included, only when that has changed. The club
-  website is asked every 2 to 3 minutes, not every 10 seconds. It also looks at once when someone comes back to the app or
+  page's record alone, about 70 letters. A change shows at once if the club website answered in the last 3 minutes (`wAt`),
+  or else after a full read that waits for it, as it can take 10 seconds or more. The club website is asked every 2 to 3
+  minutes, not every 10 seconds, so a change made there can take that long to show. It also looks at once when someone comes back to the app or
   pulls the page down from the top (iPhone home screen apps have no pull to refresh of their own; nothing shows on screen).
   Until 31 Dec 2026 an open app looked only every 5 minutes: the owner's brother had to close it to see a change. Plain
   reads, not a connection held open: the free plan allows only 100 of those at a time.
