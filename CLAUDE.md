@@ -45,7 +45,7 @@ How it works, and what is changed by hand, is in `README.md`.
 - Prices are matched to the green fees table's own headings, not to the order of its columns; membership shows one year only.
 - The phone's Back closes a photo or the booking box: `pop()` gives each its own history entry, and `depth` (kept in
   `history.state.d`) tells the app's own arrow whether there's a page to go back to. Taps within 0.35 seconds of a pop-up
-  opening or closing, or of a new page opening, are ignored: a double tap on Book, or on Pro Shop And Lessons, used to ring
+  opening or closing, or of a new page opening, are ignored: a double tap on Book, or on Pro Shop & Lessons, used to ring
   the club. Not on Home's top photo, where ten taps open the hidden page.
 - `sw.js` waits for the whole page to arrive before using it (4 seconds, then the saved copy): half a page used to show
   blank on a weak signal. The app loads again when it's brought back after 12 hours, so phones pick up new versions, and
@@ -70,9 +70,10 @@ How it works, and what is changed by hand, is in `README.md`.
   the capitals push no line onto another row on any phone from 320 to 440px wide: check that when a line changes. On the
   Pro Shop tile "Colin O'Gorman" has the second line to himself, under "PGA Professional" (the owner).
 - Page headings have a capital on each word, small words too, and "&" for "and", which keeps them shorter: "Club Notes",
-  "Contact & Directions" (the owner, 31 Dec 2026). That is the bar at the top of each page, the page's own name under it, and Club Notes and Find Us on Home. Not the
-  headings inside a page ("Winter hours"), the headlines of notes, or the buttons on More.
-- Today's list shows every day: the driving range, the restaurant, and Pro Shop And Lessons with "Colin O'Gorman, PGA
+  "Contact & Directions" (the owner, 31 Dec 2026). That is the bar at the top of each page, the page's own name under it,
+  and Club Notes and Find Us on Home. The buttons on More and the Pro Shop line in Home's list are in the same style, so
+  each says the same as the page it opens. Not the headings inside a page ("Winter hours") or the headlines of notes.
+- Today's list shows every day: the driving range, the restaurant, and Pro Shop & Lessons with "Colin O'Gorman, PGA
   Professional" small underneath and "Book A Lesson" level with the middle of the two lines; then the competitions on now
   (`ONNOW`; `home` is a shorter wording for this list). The club website gives no opening hours for the Pro Shop: they go
   in place of "Book A Lesson" if the owner sends them. All five lines fit above the bottom bar on the owner's phone
