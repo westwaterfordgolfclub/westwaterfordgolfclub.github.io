@@ -441,10 +441,10 @@ function course(){ // {on: is there anywhere to read it from; s: today's answer,
 const cNow=()=>JSON.stringify(course()),cDraw=()=>{const k=route()[0];if(cur!==null&&(k==='status'||k==='home'&&cSeen!==cNow()))redraw()}; // cSeen: what Home was last drawn with
 function readCourse(wait=6e4){
  if(cBusy)return cBusy;if(window.PREVIEW||Date.now()-cAt<wait)return Promise.resolve();qAt=Date.now();
- const put=cPut,early=()=>{const s=course().s;if(!s?.open||s.src==='web')cDraw()}; // each part is shown as it comes, but an Open from the hidden page waits for the website's answer
+ const put=cPut,ns=noSig(),early=()=>{const s=course().s;if(!s?.open||s.src==='web')cDraw()}; // each part is shown as it comes, but an Open from the hidden page waits for the website's answer
  const web=get(API+'pages?slug='+CPAGE+'&_fields=id,modified,content',8e3).then(a=>{if(!Array.isArray(a))throw 0;const h=a[0]?.content?.rendered;C.web=typeof h==='string'?{l:lines(h),m:a[0].modified}:null;cOff.web=false;wAt=Date.now();early()});
  const app=LIVE.db?get(LIVE.db+'/course.json',12e3).then(async r=>{const v=recOf(r);if(v?.s==='open')await web.catch(()=>{});if(put!==cPut)return;C.app=v;cOff.app=false;early()}):Promise.resolve();
- return cBusy=Promise.allSettled([web,app]).then(r=>{cBusy=null;cOff={web:r[0].status!=='fulfilled',app:put===cPut&&r[1].status!=='fulfilled'};if(!cOff.web||LIVE.db&&!cOff.app)cAt=Date.now();store.set('ww-course',C);cDraw()})}
+ return cBusy=Promise.allSettled([web,app]).then(r=>{cBusy=null;cOff={web:r[0].status!=='fulfilled',app:put===cPut&&r[1].status!=='fulfilled'};if(!cOff.web||LIVE.db&&!cOff.app)cAt=Date.now();store.set('ww-course',C);if(ns!==noSig())redraw();else cDraw()})}
 /* the app open on Home: the hidden page's record alone (70 letters) every 10 seconds. When it has changed it's shown at once if the club website answered in the last three minutes (it still comes first), or else after a full read */
 let qAt=Date.now(),qBusy=false,wAt=0;const recOf=r=>r&&typeof r==='object'?{s:r.s,n:r.n,t:r.t,u:r.u}:null,same=x=>JSON.stringify(recOf(x));
 async function peek(){
@@ -528,7 +528,8 @@ const arw=n=>`<i class="go">${ic(n)}</i>`; // the arrow at the end of a line in 
 const rows=a=>`<dl class="rows">${a.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${[v].flat().map(x=>`<i>${esc(x)}</i>`).join('')}</dd></div>`).join('')}</dl>`;
 const faq=a=>`<section><h2>Questions people ask</h2><div>${a.map(([q,t])=>`<details><summary>${q}</summary><p>${t}</p></details>`).join('')}</div></section>`;
 const WEB={8120:'green-fees/',7954:'membership/',49823:'fixtures/'};
-const since=id=>{const m=D.pages[id]?.m;return(isDate(m)?` Club website updated ${day(m)}.`:'')+(off.pages||miss[id]?` The latest couldn’t be read just now: ${ext(SITE+WEB[id],'check the club website')}.`:'')};
+const noSig=()=>navigator.onLine===false||!!cOff.app&&(off.pages||off.posts); // the phone has no signal: nothing gets through, not just the club website. A website that is slow or down isn't mentioned (the owner)
+const since=id=>{const m=D.pages[id]?.m;return(isDate(m)?` Club website updated ${day(m)}.`:'')+(off.pages&&noSig()?' No signal just now, so this may have changed.':miss[id]?` See the latest ${ext(SITE+WEB[id],'on the club website')}.`:'')}; // miss: the club has changed that page and the app can't read it
 const caps=s=>s.replace(/(^|[\s-])([a-z])/g,(m,a,b)=>a+b.toUpperCase()); // a capital on each word, as the owner likes in Home's list for today and on its photo tiles (the name and the small line)
 const events=k=>EVENTS.filter(e=>today()>=e[k]&&today()<=e.days[e.days.length-1].to);
 const onNow=()=>ONNOW.filter(inRange);
@@ -572,7 +573,7 @@ photos:{tab:'photos',title:'Photos',html(){
 
 news:{tab:'news',title:'Club notes',html(){
  return`<div class="pg">${notes.length?`${first(notes[0])}<div>${notes.slice(1).map(nrow).join('')}</div>`:'<p>The club notes show here once the app can reach the club website.</p>'}
-${off.posts?`<p class="note">The club website can’t be reached just now. These are the notes saved on this phone${D.at?' on '+day(D.at):''}.</p>`:''}<p>${ext(SITE+'club-news/','Older notes on the club website')}</p></div>`}},
+${off.posts&&noSig()?`<p class="note">No signal just now. These are the notes saved on this phone${D.at?' on '+day(D.at):''}.</p>`:''}<p>${ext(SITE+'club-news/','Older notes on the club website')}</p></div>`}},
 
 story:{tab:'news',title:'Club notes',html(id){
  const p=D.posts.find(x=>String(x.id)===id),n=notes.find(x=>String(x.id)===id);

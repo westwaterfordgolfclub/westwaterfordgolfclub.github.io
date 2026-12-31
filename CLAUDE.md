@@ -32,7 +32,10 @@ How it works, and what is changed by hand, is in `README.md`.
 - Prices come from the club website, never typed in. Its green fees page can hold two years of rates: the app
   shows one year only, so nobody sees the rise (the owner, 30 Dec 2026): this year's, or next year's from 26 December
   (`fees()`), marked with its year; an old year is never shown.
-  The membership heading takes its year from the page too. If a page can't be read, the app says so and links to it.
+  The membership heading takes its year from the page too. A club website that is slow or down is never mentioned on any page
+  (the owner, 31 Dec 2026: that is for the background). With no signal at all (`noSig()`: the phone says so, or Firebase can't be
+  reached either) the prices, fixtures and News pages say "No signal just now". If the club changes a page so the app can't read
+  it (`miss`), it keeps the last prices and adds "See the latest on the club website", so old prices never stand alone.
 - A note's title gives its date, but the posting date is used when the two are over 20 days apart (the club has typed the
   wrong year or month) or the title is over 3 days ahead. Words hidden on the club website stay hidden (`hid`): that site
   has had hidden spam (also words 1px high or wide, or all but see-through). Share on a note that has since dropped off
