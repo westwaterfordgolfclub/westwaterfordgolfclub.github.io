@@ -149,6 +149,11 @@ How it works, and what is changed by hand, is in `README.md`.
   `tn` is a closer cut for the small picture, `m` a second photo after a tap. The Ryder Cup poster first sent had the 2025
   badge, so the owner sent two photos with the 2027 one: never put the 2025 badge up. The words name no item, as what's
   in the photos may not all be in stock.
+- The More page (the owner, 31 Dec 2026: the old list was over two screens long) fits on one screen of a 360 x 697 phone with
+  the app added: keep it so. Two buttons to a row, four in each of Play, Visit and Members, and the four "Follow the club"
+  links on one line. Photos, Fixtures and Club notes aren't on it, as they're in the bar below; no hours or par either (on
+  Home). Each button has a photo behind it, fading into the green under the words (the owner's idea; a small photo at the side
+  was offered and not chosen); Members' login has the swan. The second value after a photo's name in `L()` places it.
 - `ALBUMS` (the owner, 31 Dec 2026): photos the owner sends of one club day, under their own heading, first in Photos under Club
   days; the photos from the notes come after, as "From the club notes". They stay for good (photos from the notes go when the
   notes do). The Past Captains & Presidents Day 2026 is the first: 10 of the 12 sent (one was blurred, one grainy), all

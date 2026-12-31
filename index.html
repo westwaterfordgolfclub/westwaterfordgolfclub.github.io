@@ -115,6 +115,11 @@ h1 .tm{display:block;width:100%;max-width:340px;height:auto;margin:4px 0 5px}
 .rows dt{flex:1 1 46%}.rows dd{margin:0;flex:1 1 54%;text-align:right;font-weight:700;color:var(--brown);font-variant-numeric:lining-nums tabular-nums}
 .rows dd i{font-style:normal;display:block}.who .rows dt{flex:1 1 0}.who .rows dd{flex:none}
 .note{font-size:16px;color:var(--soft)}
+.mr{padding:9px 16px 10px;gap:10px}.mr>section{gap:5px}.mr h2{font-size:18px}.mg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.mg.so{display:flex;flex-wrap:wrap}.mr .note{line-height:1.4}
+.mg a,.mg button{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-width:0;min-height:50px;padding:3px 12px;border:0;border-radius:8px;background:var(--green);color:#fff;text-align:left;text-decoration:none;font-size:17px;line-height:1.15;font-weight:700}
+.mg img{position:absolute;inset:0 0 0 auto;width:72%;height:100%;object-fit:cover;z-index:-2}.mg span{max-width:6.5em}.mg img+span::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#17352a 29%,#17352aa8 70%,#17352a14)}
+.mg .sw{inset:6px 12px 6px auto;width:auto;height:38px;object-fit:contain}.mg .sw+span{max-width:4.7em}.mg .sw+span::before{content:none}.mg.so a{flex:1 1 auto;justify-content:center;min-width:44px;min-height:44px;padding:3px 5px;font-size:16px;font-weight:600;background:var(--mist);color:var(--ink)}
+@media(min-width:620px){.mg{grid-template-columns:repeat(4,1fr)}}
 table.fee{width:100%;table-layout:fixed;border-collapse:collapse;border:solid var(--gold);border-width:2px 0;font-variant-numeric:lining-nums tabular-nums}
 .fee th{overflow-wrap:anywhere;font-weight:500;font-size:16px;line-height:1.15;color:var(--soft);text-align:right;padding:10px 0 8px 8px;vertical-align:bottom}
 .fee thead th:first-child{width:31%}
@@ -591,7 +596,8 @@ const TM='<img class="tm" src="icons/trackman-range.webp" alt="Trackman Range" w
 const tile=(h,p,t,s,w)=>`<a class="tile${w?' w':''}" href="#/${h}"><img src="${w?P[p].b:P[p].s}" alt="" loading="lazy" decoding="async">${t===TM?t:`<b>${caps(t)}</b>`}<span>${esc(caps(s))}</span></a>`;
 const nrow=n=>`<a class="nrow" href="#/story/${n.id}"><div><span class="when">${day(n.date)}</span><h3>${esc(n.head)}</h3></div>${n.imgs[0]?`<img src="${esc(small(n.imgs[0]))}" alt="" loading="lazy">`:''}</a>`;
 const first=n=>`<a class="n1" href="#/story/${n.id}">${n.imgs[0]?`<img src="${esc(n.imgs[0])}" alt="">`:''}<span class="when">${day(n.date)}</span><h2>${esc(n.head)}</h2></a>`;
-const social=()=>`<div class="list">${[['https://www.facebook.com/wwgolfclub/','Facebook'],['https://www.instagram.com/west_waterford_golf_club','Instagram'],['https://twitter.com/westwaterfordgc','X (Twitter)'],[SITE,'Club website']].map(([u,t])=>ext(u,t+arw('out'))).join('')}</div>`;
+const SOC=[['https://www.facebook.com/wwgolfclub/','Facebook'],['https://www.instagram.com/west_waterford_golf_club','Instagram'],['https://twitter.com/westwaterfordgc','X (Twitter)','X'],[SITE,'Club website','Website']];
+const social=()=>`<div class="list">${SOC.map(([u,t])=>ext(u,t+arw('out'))).join('')}</div>`;
 
 /* ---------- pages ---------- */
 const PAGES={
@@ -641,11 +647,11 @@ story:{tab:'news',title:'Club notes',html(id){
 <div class="acts2"><button class="btn line" data-share="${n.id}">${ic('share')}${n.own?'Share this':'Share these notes'}</button>${n.own?'':`<a class="btn line" href="${esc(n.link)}" target="_blank" rel="noopener">Read on the club website</a>`}</div></article>`}},
 
 more:{tab:'more',title:'Everything at the club',html(){
- const L=(h,t,s='')=>`<a href="#/${h}">${t}${s?`<span>${s}</span>`:''}${arw('next')}</a>`;
- return`<div class="pg"><section><h2>Play</h2><div class="list"><button data-book>Book a tee time${arw('next')}</button>${L('course','Golf course','Par 73')}${L('fees','Green fees')}${L('range','Driving range','Until 9pm')}${L('proshop','PGA Professional and Pro Shop')}</div></section>
-<section><h2>Visit</h2><div class="list">${L('societies','Societies and corporate')}${L('food','Bar and restaurant',esc(food()))}${L('photos','Photos')}${L('contact','Contact and directions')}</div></section>
-<section><h2>Members</h2><div class="list">${L('membership','Become a member')}${ext(LOGIN,'Members’ login<span>BRS Golf</span>'+arw('out'))}${L('fixtures','Fixtures')}${L('officers',OFFICERS.y+' Officers')}${L('members','Member spotlights')}${L('news','Club notes')}</div></section>
-<section><h2>Follow the club</h2>${social()}</section>
+ const im=(p,y)=>`<img src="${P[p].s}" alt="" decoding="async" style="object-position:${y}">`,L=(h,t,p,y)=>`<a href="#/${h}">${im(p,y)}<span>${t}</span></a>`; // the photo is drawn behind the words, fading into the green on the left; Photos, Fixtures and News are in the bar below, so they aren't here
+ return`<div class="pg mr"><section><h2>Play</h2><div class="mg"><button data-book>${im('approach','0 78%;transform:scale(1.65);transform-origin:0 65%')}<span>Book a tee time</span></button>${L('course','Golf course','bunker','60% 62%')}${L('fees','Green fees','redflag','80% 42%')}${L('range','Driving range','range','60% 47%')}</div></section>
+<section><h2>Visit</h2><div class="mg">${L('proshop','Pro Shop and lessons','shop','50% 62%')}${L('food','Bar and restaurant','restaurant','70% 62%')}${L('societies','Societies and corporate','players','0 62%;transform:scale(1.6);transform-origin:100% 60%')}${L('contact','Contact and directions','clubhouse-top','55% 55%')}</div></section>
+<section><h2>Members</h2><div class="mg">${L('membership','Become a member','clubhouse','60% 40%')}${ext(LOGIN,'<img class="sw" src="icons/swan-gold.png" alt=""><span>Members’ login</span>')}${L('officers',OFFICERS.y+' Officers','evening','50% 62%')}${L('members','Member spotlights','redtree','80% 40%')}</div></section>
+<section><h2>Follow the club</h2><div class="mg so">${SOC.map(([u,t,s])=>ext(u,s||t)).join('')}</div></section>
 ${added()?'':`<section class="box" id="inst"><h3>Keep the app on your phone</h3>${installEv?`<button class="btn" data-install>Add to home screen</button>`:IOS?`<p>In Safari, ${HOWTO}.</p>`:'<p>Open your browser’s menu and choose “Add to Home screen” or “Install app”.</p>'}</section>`}
 <p class="note">© ${today().slice(0,4)} West Waterford Golf Club. ${ext(SITE+'privacy-policy/','Privacy policy')}<br>App designed by Richard Tobin</p></div>`}},
 
