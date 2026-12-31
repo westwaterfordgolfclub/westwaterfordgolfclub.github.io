@@ -140,10 +140,15 @@ How it works, and what is changed by hand, is in `README.md`.
 - If a send fails after staff have left the hidden page, it says so when they go back, with what they picked and typed.
 - The hidden page, `#/status`: ten quick taps on the photo at the top of Home, or on the swan at the top right of another
   page. Not linked anywhere. Staff sign in once on each phone. The ten taps are not the protection: the login is.
+- Time updated (the owner, 31 Dec 2026): a box on the hidden page, filled with the time now and keeping up with it until it's
+  changed. An earlier time (the course was checked at 6:30, put in at 8) shows as "Updated 6:30am". A later one, today only,
+  holds the answer back (`held`) and it goes up by itself then; until then Home says to call the Pro Shop, and the hidden
+  page says "Set for 6:30am". A later time is refused while the app shows an answer, as it would take that down.
 - `LIVE`: the club's own Firebase project `west-waterford-golf-club` (Realtime Database, europe-west1; free plan), apart
   from Munster GAA's. The web key is public by design. One record, `/course`: `s` open or shut, `n` note (80 letters at
-  most), `t` server time. Rules: anyone reads `/course`; only a signed-in login writes it, checked field by field; nothing
-  else can be read or written. Logins are made by the owner in the Firebase console, one for each person; sign-up is
+  most), `t` server time, and `u` the time people see (`06:30`, Irish time), only sent when it was set by hand. Rules:
+  anyone reads `/course`; only a signed-in login writes it, checked field by field; nothing else can be read or written.
+  The owner added the rule for `u` in the Firebase console on 31 Dec 2026; without it the database refuses a time set by hand. Logins are made by the owner in the Firebase console, one for each person; sign-up is
   switched off and must stay off (checked 30 Dec 2026: any login can change the status).
 - The login is kept in the phone's storage for the app's address (`ww-auth`): when the app moves to its final address,
   staff sign in again. The page won't work inside another website's page.

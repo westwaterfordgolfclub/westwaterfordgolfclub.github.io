@@ -64,7 +64,7 @@ img{display:block;max-width:100%}
 .cst b{font-size:19px;line-height:1.2;display:flex;align-items:center;gap:9px}.cst i{width:11px;height:11px;border-radius:50%;background:currentColor;flex:none}.cst span{font-size:16px;font-weight:500}.cst em{grid-column:1/-1;font-style:normal;font-size:16px;font-weight:500;line-height:1.25;margin:1px 0 1px 20px;overflow-wrap:anywhere}
 .ok{background:#2c7a4b}.no{background:#a5342b}.na{background:#5d5346}.cst.na span{font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .st .lock{min-height:clamp(240px,calc(66svh - 202px),370px);padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:13px}.nt .lock{min-height:clamp(0px,calc(66svh - 224px),370px)}.st .lock .sw{height:78px}.front.st .acts{padding-top:12px}.st+.today{padding:11px 16px 16px}.st+.today .tl>a{padding:6.5px 0}
-#stp{display:grid;gap:12px}#stp>*{margin:0}#stp form{display:grid;gap:8px}#stp label{font-weight:700;color:var(--brown);margin-top:4px}#stp input{width:100%;height:50px;padding:8px 12px;border:1.5px solid #8b8273;border-radius:6px;background:#fff;color:var(--ink);font:inherit;font-size:18px}#stp form .btn{margin-top:8px}
+#stp{display:grid;gap:12px}#stp>*{margin:0}#stp form{display:grid;gap:8px}#stp label{font-weight:700;color:var(--brown);margin-top:4px}#stp input{width:100%;height:50px;padding:8px 12px;border:1.5px solid #8b8273;border-radius:6px;background:#fff;color:var(--ink);font:inherit;font-size:18px}#stp form .btn{margin-top:8px}#stp .stw{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px}#stp input[type=time]{width:160px;-webkit-appearance:none;appearance:none;text-align:left}#stp .hint{margin-top:-4px}
 .stb{display:grid;gap:12px}.stb button{-webkit-tap-highlight-color:transparent;display:flex;align-items:center;gap:14px;height:66px;padding:0 18px;border:0;border-radius:8px;color:#fff;font:inherit;font-weight:800;font-size:23px;text-align:left}.stb i{width:26px;height:26px;border-radius:50%;border:3px solid currentColor;display:grid;place-items:center;flex:none}.stb [aria-pressed=true]{outline:3px solid var(--green);outline-offset:3px}.stb [aria-pressed=true] i::after{content:"";width:12px;height:12px;border-radius:50%;background:currentColor}
 .stc{border-radius:8px;padding:13px 16px;color:#fff}.stc b{display:block;font-size:24px;line-height:1.2}.stc span{display:block;font-weight:500;overflow-wrap:anywhere}.err{color:#a5342b;font-weight:700}.wa{background:#1f7a43}.two2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lnk{justify-self:start;border:0;background:none;padding:10px 0;color:var(--golddeep);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}#stp .btn[disabled]{opacity:.6}
 .today{background:var(--green);color:#fff;padding:15px 16px 20px}
@@ -414,7 +414,7 @@ async function refresh(){
  if(changed||was!==JSON.stringify([off,miss]))redraw()}
 /* is the course open today? only ever today's answer: the club website's if it has one, or else the hidden page's */
 let C={},cAt=0,cBusy=null,cOff={},cPut=0,cSeen=''; // C: web (the website's page, as text lines, and when it was changed) and app (Firebase's record), saved, so it shows with no signal too; cOff: the last read of each didn't get through
-const clock=d=>{const p={};for(const x of new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Dublin',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d))p[x.type]=x.value;const h=+p.hour%24;return`${h%12||12}:${p.minute}${h<12?'am':'pm'}`};
+const hm=(d=new Date())=>{const p={};for(const x of new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Dublin',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d))p[x.type]=x.value;return String(+p.hour%24).padStart(2,'0')+':'+p.minute},h12=x=>`${+x.slice(0,2)%12||12}${x.slice(2,5)}${+x.slice(0,2)<12?'am':'pm'}`,clock=d=>h12(hm(d)); // Irish time: 06:30, and 6:30am
 const lines=h=>{const b=new DOMParser().parseFromString(decode(h).replace(/\[(vc_\w+)\b[^\]]*disable_element=\W?yes[\s\S]*?\[\/\1\]/gi,'\n').replace(/\[\/?[a-z_]+[^\]]*\]/gi,'\n').replace(/<(?:br|\/p|\/div|\/li|\/h\d|\/tr|\/td)\b[^>]*>/gi,'$&\n'),'text/html').body;for(const x of b.querySelectorAll('*'))if(/^(SCRIPT|STYLE|S|STRIKE|DEL)$/.test(x.nodeName)||hid(x)||/line-through/i.test(x.getAttribute('style')||''))x.remove();return b.textContent.split('\n').map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean).slice(0,40)};
 const CDATE=new RegExp('^\\W*(?:(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*\\W+)?(?:(\\d{1,2})(?:st|nd|rd|th)?\\s*(?:of\\s+)?'+MN+'\\b\\.?|'+MN+'\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b|(\\d{1,2})[/.-](\\d{1,2})(?=[/.-]20\\d\\d))[\\s,/.-]*(20\\d\\d)?\\s*[:,.–-]*\\s*(.*)$','i');
 const cut=s=>s.length>80?s.slice(0,79).replace(/\s+\S*$/,'')+'…':s;
@@ -433,23 +433,23 @@ function webCourse(L,mod){ // the page reads: the date, Open or Closed, then a n
   if([g[2],...n].some(x=>/\bcourse\b/i.test(x)&&bad.test(x)||x.split(/[.,;:!–—]|\s-\s|\band\b|\bbut\b/i).some(y=>bad.test(y)&&!part.test(y))))return odd}
  if(!open&&/^(?:to\b|for\s+(?:visitors|non|societ|bugg))/i.test(g[2]))return odd; // closed to some isn't closed
  const note=[g[2].replace(/^[\s.,:;!–-]+/,''),...n].filter(Boolean).join('. ').replace(/([.!?])\. /g,'$1 ');return{open,note:cut(note&&note[0].toUpperCase()+note.slice(1))}}
-function course(){ // {on: is there anywhere to read it from; s: today's answer, or none; odd: the website has something for today the app can't read: then an Open from the hidden page isn't shown}
- const w=C.web,a=C.app,on=!!(LIVE.db||w);let s=null,odd=false;
- try{const x=w&&webCourse(w.l,w.m);if(x?.odd)odd=true;else if(x)s={...x,src:'web',at:isDate(w.m)&&w.m.slice(0,10)===today()?w.m.slice(11,16).replace(/^(\d\d)(:\d\d)$/,(m,h,n)=>`${+h%12||12}${n}${+h<12?'am':'pm'}`):'',off:!!cOff.web}}catch{}
- try{if(!s&&LIVE.db&&a&&/^(open|shut)$/.test(a.s)&&typeof a.n==='string'&&a.t>0&&ymd(new Date(a.t))===today()&&!(odd&&a.s==='open'))s={open:a.s==='open',note:cut(a.n),src:'app',at:clock(new Date(a.t)),off:!!cOff.app,noweb:a.s==='open'&&!!cOff.web}}catch{}
- return{on,s,odd}}
+function course(){ // {on: is there anywhere to read it from; s: today's answer, or none; held: the hidden page's answer for later today, not shown yet; odd: the website has something for today the app can't read: then an Open from the hidden page isn't shown}
+ const w=C.web,a=C.app,on=!!(LIVE.db||w);let s=null,odd=false,held=null;
+ try{const x=w&&webCourse(w.l,w.m);if(x?.odd)odd=true;else if(x)s={...x,src:'web',at:isDate(w.m)&&w.m.slice(0,10)===today()?h12(w.m.slice(11,16)):'',off:!!cOff.web}}catch{}
+ try{if(!s&&LIVE.db&&a&&/^(open|shut)$/.test(a.s)&&typeof a.n==='string'&&a.t>0&&ymd(new Date(a.t))===today()){const u=/^([01]\d|2[0-3]):[0-5]\d$/.test(a.u)?a.u:'',x={open:a.s==='open',note:cut(a.n),src:'app',at:u?h12(u):clock(new Date(a.t)),off:!!cOff.app,noweb:a.s==='open'&&!!cOff.web};if(u>hm())held=x;else if(!(odd&&x.open))s=x}}catch{}
+ return{on,s,odd,held}}
 const cNow=()=>JSON.stringify(course()),cDraw=()=>{const k=route()[0];if(cur!==null&&(k==='status'||k==='home'&&cSeen!==cNow()))redraw()}; // cSeen: what Home was last drawn with
 function readCourse(wait=6e4){
  if(cBusy)return cBusy;if(window.PREVIEW||Date.now()-cAt<wait)return Promise.resolve();
  const put=cPut,early=()=>{const s=course().s;if(!s?.open||s.src==='web')cDraw()}; // each part is shown as it comes, but an Open from the hidden page waits for the website's answer
  const web=get(API+'pages?slug='+CPAGE+'&_fields=id,modified,content',8e3).then(a=>{if(!Array.isArray(a))throw 0;const h=a[0]?.content?.rendered;C.web=typeof h==='string'?{l:lines(h),m:a[0].modified}:null;cOff.web=false;early()});
- const app=LIVE.db?get(LIVE.db+'/course.json',12e3).then(async r=>{const v=r&&typeof r==='object'?{s:r.s,n:r.n,t:r.t}:null;if(v?.s==='open')await web.catch(()=>{});if(put!==cPut)return;C.app=v;cOff.app=false;early()}):Promise.resolve();
+ const app=LIVE.db?get(LIVE.db+'/course.json',12e3).then(async r=>{const v=r&&typeof r==='object'?{s:r.s,n:r.n,t:r.t,u:r.u}:null;if(v?.s==='open')await web.catch(()=>{});if(put!==cPut)return;C.app=v;cOff.app=false;early()}):Promise.resolve();
  return cBusy=Promise.allSettled([web,app]).then(r=>{cBusy=null;cOff={web:r[0].status!=='fulfilled',app:put===cPut&&r[1].status!=='fulfilled'};if(!cOff.web||LIVE.db&&!cOff.app)cAt=Date.now();store.set('ww-course',C);cDraw()})}
 const courseStrip=()=>{const {on,s}=course();if(!on)return'';if(!s)return`<a class="cst na" href="${TEL}"><b>Is The Course Open?</b><span>Call the Pro Shop</span></a>`;
  return`<div class="cst ${s.open?'ok':'no'}"><b><i></i>Course ${s.open?'Open':'Closed'}</b><span>${s.at?'Updated '+s.at:'Today'}</span>${s.note?`<em>${esc(s.note)}</em>`:''}${s.off?'<em>No signal just now, so this may have changed</em>':s.noweb?'<em>The club website couldn’t be checked just now</em>':''}</div>`};
 
 /* the hidden page: the club's sign-in and the two buttons */
-const AKEY='ww-auth',ST={pick:'',note:'',msg:'',busy:false,done:false,edit:false,key:''};
+const AKEY='ww-auth',ST={pick:'',note:'',time:'',msg:'',busy:false,done:false,edit:false,key:''};
 let aMem=null; // the login, if the phone has no room to save it
 const auth=()=>store.get(AKEY)||aMem,setAuth=a=>{aMem=null;try{a?localStorage.setItem(AKEY,JSON.stringify(a)):localStorage.removeItem(AKEY)}catch{aMem=a}};
 async function post(u,o){const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);try{const r=await fetch(u,{...o,signal:c.signal});return[r,await r.json().catch(()=>({}))]}catch{throw Error('Couldn’t get through. Check your signal and try again.')}finally{clearTimeout(t)}}
@@ -462,25 +462,31 @@ async function token(fresh){
  const [r,d]=await post('https://securetoken.googleapis.com/v1/token?key='+LIVE.key,{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(a.refresh)});
  if(!r.ok){if([400,401,403].includes(r.status)){setAuth(null);throw Error('Sign in again to change this.')}throw Error('Couldn’t get through. Try again in a minute.')}
  setAuth({id:d.id_token,refresh:d.refresh_token,exp:Date.now()+(+d.expires_in||3600)*1e3});return d.id_token}
-async function putCourse(v){ // v: {s,n}, or null to take it down
+async function putCourse(v){ // v: {s,n}, with u (06:30) if the time was set by hand, or null to take it down
  const send=async f=>post(LIVE.db+'/course.json?auth='+await token(f),v?{method:'PUT',body:JSON.stringify({...v,t:{'.sv':'timestamp'}})}:{method:'DELETE'});
  let [r,d]=await send();if(r.status===401)[r,d]=await send(true);
- if(!r.ok)throw Error(r.status===401||r.status===403?'This login isn’t allowed to change it.':'Couldn’t put it in just now. Try again in a minute.');
+ if(!r.ok)throw Error(r.status===401||r.status===403?v?.u?'That time couldn’t be saved. Try again with the time left as it is now.':'This login isn’t allowed to change it.':'Couldn’t put it in just now. Try again in a minute.');
  cPut++;C.app=v?{...v,t:typeof d?.t==='number'?d.t:Date.now()}:null;cOff.app=false;store.set('ww-course',C)}
 const said=s=>`Course ${s.open?'Open':'Closed'}`,longDay=()=>day(today(),{weekday:'long',day:'numeric',month:'long'});
+/* the time people see: the time now, unless ST.time is set. One still to come today holds the answer back until then */
+const stBad=()=>ST.time>hm()&&!!course().s; // a later time would take down what the app shows now
+const stHint=()=>!ST.time?'This is the time now. Change it if you like.':stBad()?'The app already shows an answer, so pick a time that has passed.':ST.time>hm()?`It will go in the app at ${h12(ST.time)}, not before.`:`People will see “Updated ${h12(ST.time)}”.`;
+const stTime=()=>{const i=$('stt');if(!i)return;if(!ST.time&&document.activeElement!==i)i.value=hm();const h=stHint();if($('sth').textContent!==h)$('sth').textContent=h};
 function drawStatus(force){
- const B=$('stp');if(!B||ST.busy&&!force)return;const {s,odd}=course(),web=s?.src==='web',inn=!!auth(),framed=self!==top;
- const view=framed?'framed':!LIVE.db?'none':!inn?'in':web?'web':s&&!ST.edit?'done':'pick',key=JSON.stringify([view,today(),view==='pick'&&odd,view==='in'||view==='pick'?'':s]);if(!force&&key===ST.key&&B.firstChild)return;ST.key=key;
- const err=ST.msg?`<p class="err" role="alert">${esc(ST.msg)}</p>`:'',card=s?`<div class="stc ${s.open?'ok':'no'}"><b>${said(s)}</b>${s.note?`<span>${esc(s.note)}</span>`:''}${s.at?`<span>Updated ${s.at}</span>`:''}</div>`:'',out=`<button class="lnk" data-st="out">Sign out on this phone</button>`;
- if(view==='pick'&&!ST.edit&&!ST.pick&&!ST.msg)ST.note='';
+ const B=$('stp');if(!B||ST.busy&&!force)return;const {s,odd,held}=course(),web=s?.src==='web',inn=!!auth(),framed=self!==top;
+ const view=framed?'framed':!LIVE.db?'none':!inn?'in':web?'web':held&&!ST.edit?'held':s&&!ST.edit?'done':'pick',key=JSON.stringify([view,today(),(view==='pick'||view==='held')&&odd,view==='in'||view==='pick'?'':held||s]);if(!force&&key===ST.key&&B.firstChild)return;ST.key=key;
+ const err=ST.msg?`<p class="err" role="alert">${esc(ST.msg)}</p>`:'',cardOf=s=>s?`<div class="stc ${s.open?'ok':'no'}"><b>${said(s)}</b>${s.note?`<span>${esc(s.note)}</span>`:''}${s.at?`<span>Updated ${s.at}</span>`:''}</div>`:'',card=cardOf(s),oddp=odd?'<p class="err">The club website has something for today that the app can’t read. Until that’s put right there, Closed will show but Open won’t.</p>':'',two='<div class="two2"><button class="btn line" data-st="edit">Change it</button><button class="btn line" data-st="clear">Take it down</button></div>',out=`<button class="lnk" data-st="out">Sign out on this phone</button>`;
+ if(view==='pick'&&!ST.edit&&!ST.pick&&!ST.msg)ST.note=ST.time='';
  B.innerHTML=view==='framed'?'<h1>Open this in the app</h1><p>This page only works in the app itself.</p>'
  :view==='none'?`<h1>Not connected yet</h1><p>This page is ready, but it still has to be connected before it can change what everyone sees.</p>${s?`<h2>The app shows now</h2>${card}<p>This comes from the club website.</p>`:''}`
  :view==='in'?`<h1>Sign in</h1><p>For club staff. You only do this once on each phone.</p><form id="stin"><label for="stem">Email</label><input id="stem" type="email" autocomplete="username" autocapitalize="off" required><label for="stpw">Password</label><input id="stpw" type="password" autocomplete="current-password" required>${err}<button class="btn">Sign in</button></form>`
  :view==='web'?`<h1>The website has it</h1><p>${longDay()}</p>${card}<p>The club website already says this for today, and it always comes first. To change it, change it there.</p>${err}${out}`
- :view==='done'?`<h1>It’s in the app</h1><p>${longDay()}</p>${card}<p>It clears by itself tonight. If the club website is updated for today, that will show instead.</p>${err}<a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(`West Waterford Golf Club, ${longDay().replace(',','')}: ${said(s)}.${s.note?' '+s.note.replace(/([^.!?…])$/,'$1.'):''}`)}" target="_blank" rel="noopener">Share to WhatsApp</a><div class="two2"><button class="btn line" data-st="edit">Change it</button><button class="btn line" data-st="clear">Take it down</button></div>${out}`
- :`<h1>How is the course today?</h1><p>${longDay()}</p>${odd?'<p class="err">The club website has something for today that the app can’t read. Until that’s put right there, Closed will show but Open won’t.</p>':''}<div class="stb" role="group" aria-label="Open or closed">${[['open','Open','ok'],['shut','Closed','no']].map(([v,w,c])=>`<button class="${c}" data-st="${v}" aria-pressed="${ST.pick===v}"><i></i>${w}</button>`).join('')}</div><label for="stn">Add a note, if you like</label><input id="stn" maxlength="80" autocomplete="off" placeholder="Temporary greens, no buggies" value="${esc(ST.note)}">${err}<button class="btn" data-st="put">Put it in the app</button>${out}`;
+ :view==='done'?`<h1>It’s in the app</h1><p>${longDay()}</p>${card}<p>It clears by itself tonight. If the club website is updated for today, that will show instead.</p>${err}<a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(`West Waterford Golf Club, ${longDay().replace(',','')}: ${said(s)}.${s.note?' '+s.note.replace(/([^.!?…])$/,'$1.'):''}`)}" target="_blank" rel="noopener">Share to WhatsApp</a>${two}${out}`
+ :view==='held'?`<h1>Set for ${held.at}</h1><p>${longDay()}</p>${cardOf(held)}<p>It will go in the app at ${held.at}. Until then the app says to call the Pro Shop. If things change before that, change it or take it down.</p>${oddp}${err}${two}${out}`
+ :`<h1>How is the course today?</h1><p>${longDay()}</p>${oddp}<div class="stb" role="group" aria-label="Open or closed">${[['open','Open','ok'],['shut','Closed','no']].map(([v,w,c])=>`<button class="${c}" data-st="${v}" aria-pressed="${ST.pick===v}"><i></i>${w}</button>`).join('')}</div><label for="stn">Add a note, if you like</label><input id="stn" maxlength="80" autocomplete="off" placeholder="Temporary greens, no buggies" value="${esc(ST.note)}"><div class="stw"><label for="stt">Time updated</label><input id="stt" type="time" value="${ST.time||hm()}" aria-describedby="sth"></div><p class="hint" id="sth" aria-live="polite">${stHint()}</p>${err}<button class="btn" data-st="put">Put it in the app</button>${out}`;
  const f=$('stin');if(f)f.onsubmit=e=>{e.preventDefault();run(f.querySelector('.btn'),async()=>{await signIn($('stem').value.trim(),$('stpw').value);readCourse(0)},'Signing in…',true)};
  const n=$('stn');if(n)n.oninput=()=>ST.note=n.value;
+ const m=$('stt');if(m){m.oninput=()=>{ST.time=m.value===hm()?'':m.value;stTime()};m.onblur=stTime}
  if(force&&(document.activeElement===document.body||!document.activeElement)){const h=B.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true})}} // so a screen reader says what happened
 async function run(b,fn,t,keep){if(ST.busy)return;ST.busy=true;ST.msg='';b.disabled=true;const w=b.textContent;b.textContent=t;$('stp').querySelector('.err[role]')?.remove();let ok=true;
  try{await fn()}catch(e){ok=false;ST.msg=e.message}ST.busy=false;
@@ -489,11 +495,12 @@ async function run(b,fn,t,keep){if(ST.busy)return;ST.busy=true;ST.msg='';b.disab
  drawStatus(true);ST.msg='';if(ok){hush();scrollTo(0,0)}}
 function stTap(b){const v=b.dataset.st,a=C.app;if(ST.busy)return;
  if(v==='open'||v==='shut'){ST.pick=v;for(const x of $('stp').querySelectorAll('.stb button'))x.setAttribute('aria-pressed',x.dataset.st===v);$('stp').querySelector('.err[role]')?.remove();return}
- if(v==='edit'){ST.edit=true;ST.pick=a.s;ST.note=a.n;return drawStatus(true)}
- if(v==='out'){setAuth(null);Object.assign(ST,{pick:'',note:'',edit:false});return drawStatus(true)}
- if(v==='clear')return run(b,async()=>{await putCourse(null);Object.assign(ST,{pick:'',note:'',edit:false})},'Taking it down…');
+ if(v==='edit'){ST.time=course().held?a.u:'';ST.edit=true;ST.pick=a.s;ST.note=a.n;return drawStatus(true)}
+ if(v==='out'){setAuth(null);Object.assign(ST,{pick:'',note:'',time:'',edit:false});return drawStatus(true)}
+ if(v==='clear')return run(b,async()=>{await putCourse(null);Object.assign(ST,{pick:'',note:'',time:'',edit:false})},'Taking it down…');
  if(v==='put'){if(!ST.pick){ST.msg='Tap Open or Closed first.';drawStatus(true);ST.msg='';return}
-  return run(b,async()=>{await putCourse({s:ST.pick,n:ST.note.replace(/\s+/g,' ').trim()});Object.assign(ST,{pick:'',note:'',edit:false});cAt=0;readCourse(0)},'Putting it in…')}}
+  if(stBad())return $('stt').focus();
+  return run(b,async()=>{await putCourse({s:ST.pick,n:ST.note.replace(/\s+/g,' ').trim(),...ST.time&&{u:ST.time}});Object.assign(ST,{pick:'',note:'',time:'',edit:false});cAt=0;readCourse(0)},'Putting it in…')}}
 let taps=0,tapAt=0; // ten taps on the photo at the top of Home (or the swan at the top of another page, which goes Home on the first) open it
 
 /* show what's new, or a new day, keeping the reader's place: once a photo or the booking box is closed */
@@ -642,7 +649,7 @@ ${!up.length?`<p>The ${yr} list has finished. The next one shows here once the c
 ${show.map(e=>(e.mk!==mk?`<h3 style="margin-top:12px">${mk=e.mk}</h3>`:'')+`<div class="fx"><div><b>${esc(e.w)}</b>${esc(e.t)}</div></div>`).join('')}
 ${ev.length>up.length?`<button class="btn line" data-old>${old?'Hide past dates':up.length?'Show past dates':`Show the ${yr} list`}</button>`:''}<p class="note">Dates can change.${since(49823)}</p></section>`:`<p>${ext(SITE+WEB[49823],'See the fixtures on the club website')}</p>`}</div>`}},
 
-status:{title:'Course status',html(){after=()=>{if(!ST.msg&&!ST.busy)Object.assign(ST,{edit:false,pick:'',note:''});drawStatus(true);ST.msg='';readCourse(2e3)};return'<div class="pg"><section id="stp"></section></div>'}},
+status:{title:'Course status',html(){after=()=>{if(!ST.msg&&!ST.busy)Object.assign(ST,{edit:false,pick:'',note:'',time:''});drawStatus(true);ST.msg='';readCourse(2e3)};return'<div class="pg"><section id="stp"></section></div>'}},
 
 contact:{title:'Contact and directions',html(){
  return`${gal('clubhouse-top','clubhouse-air')}<div class="pg"><section><h1>Find us</h1><p class="lead">Coolcormuck Valley, Dungarvan, Co. Waterford, X35 YP77. Five minutes from Dungarvan town.</p><div class="acts2"><a class="btn" href="${MAPS}" target="_blank" rel="noopener">${ic('pin')}Directions</a>${call()}${emailb(MAIL.replace('@','@<wbr>'),'Enquiry')}</div></section>
@@ -760,8 +767,8 @@ setTimeout(()=>{tipReady=true;tip()},2500); // once the page is on screen
  ready=true;readNotes();if(cur===null)go();else redraw();if(was&&!moved&&cur===at0&&scrollY<was){scrollTo(0,was);document.fonts?.ready.then(()=>{if(!moved&&cur===at0)scrollTo(0,was)})}refresh();
  addEventListener('online',()=>{if(dead.size)redraw();refresh();readCourse(0)});document.addEventListener('visibilitychange',()=>{if(!document.hidden){
   if(Date.now()-born>432e5&&navigator.onLine!==false&&!$('lb').open&&!$('book').open&&route()[0]!=='status')return location.reload(); // left in the phone's app switcher for over 12 hours: pick up a new version
-  refresh();readCourse();if(shown!==today())redraw()}});
- setInterval(()=>{if(shown!==today()&&!stale)redraw();if(!document.hidden){readCourse(3e5);if(off.pages||off.posts)refresh()}},6e4);
+  refresh();readCourse();if(shown!==today())redraw();else{cDraw();stTime()}}});
+ setInterval(()=>{if(shown!==today()&&!stale)redraw();if(!document.hidden){cDraw();stTime();readCourse(3e5);if(off.pages||off.posts)refresh()}},6e4);
  if('serviceWorker'in navigator&&location.protocol==='https:'&&!window.PREVIEW){
   navigator.serviceWorker.addEventListener('controllerchange',()=>{for(const i of document.images)if(i.complete&&i.naturalWidth&&i.src.includes('/photos/'))fetch(i.src).catch(()=>{})},{once:true}); // keep the photos already on screen for when there's no signal
   navigator.serviceWorker.register('sw.js').catch(()=>{})}
