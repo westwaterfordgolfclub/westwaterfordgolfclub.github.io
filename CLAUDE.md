@@ -56,12 +56,12 @@ How it works, and what is changed by hand, is in `README.md`.
   A new icon needs a new file name, but never remove the old ones (`icon-*.png`, `apple-touch-icon.png` now hold the same
   new picture): a phone with an older copy of the app still asks for them, and can't add the app if they're gone. People see it only once they delete the app from the phone and add it again.
 - Home opens with the aerial photo, the club's logo in white on it with soft shading behind the words only (so the sunset
-  stays bright), then Book a tee time and Members' login side by side below it, then today's list (the owner's choice,
+  stays bright), then Book A Tee Time and Members' Login side by side below it, then today's list (the owner's choice,
   30 Dec 2026, after trying the name on a white strip above a bare photo). Keep the buttons off the photo.
   Phones under 400px wide drop the flag on that Book button so the words fit.
   Below the photo tiles, the club notes come before the strip of photos.
 - The bottom bar is Home, Photos, Fixtures, News, More, with Fixtures in the green in the middle (the owner, 30 Dec 2026,
-  in place of Book: Home already has Book a tee time, and what's on is what people look for). Booking is on Home, Golf
+  in place of Book: Home already has Book A Tee Time, and what's on is what people look for). Booking is on Home, Golf
   course, Green fees, Fixtures and More. The page you're on is a soft green tile with a gold line under it (the owner,
   30 Dec 2026: a thin gold line alone was easy to miss beside the green Fixtures button). The tile is drawn behind the
   words (`::before`), so the buttons keep their size; Fixtures itself is unchanged.
@@ -71,8 +71,9 @@ How it works, and what is changed by hand, is in `README.md`.
   Pro Shop tile "Colin O'Gorman" has the second line to himself, under "PGA Professional" (the owner).
 - Page headings have a capital on each word, small words too, and "&" for "and", which keeps them shorter: "Club Notes",
   "Contact & Directions" (the owner, 31 Dec 2026). That is the bar at the top of each page, the page's own name under it,
-  and Club Notes and Find Us on Home. The buttons on More and the Pro Shop line in Home's list are in the same style, so
-  each says the same as the page it opens. Not the headings inside a page ("Winter hours") or the headlines of notes.
+  and Club Notes and Find Us on Home. The buttons on More, Home's two buttons, the booking box's title and the Pro Shop
+  line in Home's list are in the same style, so each says the same as what it opens. Not the headings inside a page
+  ("Winter hours") or the headlines of notes.
 - Today's list shows every day: the driving range, the restaurant, and Pro Shop & Lessons with "Colin O'Gorman, PGA
   Professional" small underneath and "Book A Lesson" level with the middle of the two lines; then the competitions on now
   (`ONNOW`; `home` is a shorter wording for this list). The club website gives no opening hours for the Pro Shop: they go
@@ -163,8 +164,8 @@ How it works, and what is changed by hand, is in `README.md`.
   links on one line. Photos, Fixtures and Club notes aren't on it, as they're in the bar below; no hours or par either (on
   Home). Each button has a photo behind it, fading into the green under the words (the owner's idea; a small photo at the side
   was offered and not chosen); Members' login has the swan. The second value after a photo's name in `L()` places it.
-- Home's two buttons have pictures too (the owner, 31 Dec 2026): the golfer in Book a tee time, which stays gold (in green it
-  faded into the page), and the swan on Members' login. That swan, there and on the More page, is `icons/swan-pale.png`, the
+- Home's two buttons have pictures too (the owner, 31 Dec 2026): the golfer in Book A Tee Time, which stays gold (in green it
+  faded into the page), and the swan on Members' Login. That swan, there and on the More page, is `icons/swan-pale.png`, the
   pale gold of Home's hours, at 43px: the darker gold at 38px looked muddled to the owner. It shrinks before the words touch it.
 - First-time login box (the owner, 31 Dec 2026): BRS doesn't keep members logged in, and nothing here can change that, but
   a phone that saved the password fills it in (it does on the owner's). So the first tap on Members' login, wherever it is

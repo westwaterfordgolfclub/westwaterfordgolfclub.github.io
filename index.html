@@ -60,7 +60,7 @@ img{display:block;max-width:100%}
 .front .btn.line{color:#fff;box-shadow:inset 0 0 0 1.5px #ffffffb3}
 .front .btn{padding:8px 8px;overflow-wrap:normal}
 .front .btn{position:relative;isolation:isolate;overflow:hidden}.front .btn img{position:absolute;inset:0 0 0 auto;width:128px;height:100%;object-fit:cover;object-position:0 78%;transform:translateX(13%) scale(1.65);transform-origin:0 65%;z-index:-2}
-.front .btn{justify-content:flex-start;text-align:left;padding:4px 12px;font-size:18px}.front .btn.gold span::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#c9a068 max(100% - 71px,12px + 6em),#c9a068a6 max(100% - 50px,12px + 6.7em),#c9a06800 max(100% - 35px,12px + 7.4em))}.front .btn.line{gap:3px;padding-right:8px}.front .btn.line span{width:min-content}@media(min-width:480px){.front .btn.line span{width:auto}}
+.front .btn{justify-content:flex-start;text-align:left;padding:4px 12px;font-size:18px}.front .btn.gold span::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#c9a068 max(100% - 71px,12px + 6.4em),#c9a068a6 max(100% - 50px,12px + 7.1em),#c9a06800 max(100% - 35px,12px + 7.8em))}.front .btn.line{gap:3px;padding-right:8px}.front .btn.line span{width:min-content}@media(min-width:480px){.front .btn.line span{width:auto}}
 .front .btn .sw{order:1;position:static;flex:0 99 31px;min-width:0;width:31px;height:43px;margin:-4px 0 -4px auto;object-fit:contain;transform:none}
 @media(max-width:399px){.front .btn svg{display:none}}@media(max-width:345px){.front .btn{font-size:17px}}
 .cst{display:grid;grid-template-columns:1fr fit-content(52%);align-items:center;column-gap:12px;padding:7px 16px;min-height:42px;color:#fff;text-decoration:none}
@@ -633,7 +633,7 @@ const PAGES={
 home:{tab:'home',html(){
  const f=read(8120)?.[0],wk=f?.rows.find(r=>/^mon.*fri/i.test(r.d)),we=f?.rows.find(r=>/^sat.*sun/i.test(r.d)),nx=f?.y>thisYear()?' in '+f.y:'',mb=read(7954),strip=['approach','reeds','redtree','range-bays','brickey','12th','bunker','clubhouse-top'],s=addSet(strip.map(n=>P[n]));
  const cs=course();return`<section class="front${cs.on?' st':''}${(chk()?cGuess():cs.s?.note||cs.s?.off)?' nt':''}"><div class="lock"><img class="bg" src="${P.aerial.b}" alt="" fetchpriority="high"><img class="sw" src="${window.PREVIEW?window.PREVIEW.swan:'icons/swan-white.png'}" alt="" width="76" height="104"><h1>West Waterford<br>Golf Club</h1><p>EST. 1993</p></div>${courseStrip()}
-<div class="acts"><button class="btn gold" data-book><img src="${P.approach.s}" alt="" decoding="async"><span>Book a tee time</span></button><a class="btn line" href="${LOGIN}" target="_blank" rel="noopener"><img class="sw" src="icons/swan-pale.png" alt=""><span>Members’ login</span></a></div></section>
+<div class="acts"><button class="btn gold" data-book><img src="${P.approach.s}" alt="" decoding="async"><span>Book A Tee&nbsp;Time</span></button><a class="btn line" href="${LOGIN}" target="_blank" rel="noopener"><img class="sw" src="icons/swan-pale.png" alt=""><span>Members’ Login</span></a></div></section>
 <section class="today"><h2>${day(today(),{weekday:'long',day:'numeric',month:'long'})}</h2><div class="tl">
 <a href="#/range"><span class="tml">${TM}</span><b>Open Until 9pm</b></a><a href="#/food"><span>The Albatross Restaurant</span><b>${esc(caps(food()))}</b></a><a class="two" href="#/proshop"><span>Pro Shop &amp; Lessons</span><b>Book A Lesson</b><small>Colin O’Gorman, PGA Professional</small></a>
 ${onNow().map(x=>`<a href="#/fixtures"><span>${caps(x.t)}</span><b>${caps(x.home||x.until)}</b></a>`).join('')}${events('hm').map(e=>{const x=e.days.find(inRange);return`<a href="#/fixtures"><span>${caps(x?x.home:e.home)}</span><b>${caps(x?x.r:e.when)}</b></a>`}).join('')}</div></section>
@@ -835,7 +835,7 @@ function openPh(s,k){
 }
 function openBook(){
  const B=$('book');
- B.innerHTML=`<button class="x" aria-label="Close">${ic('x')}</button><h2 id="bookh">Book a tee time</h2><div class="acts2"><a class="btn" href="${BOOK}" target="_blank" rel="noopener"><span>Visitors<small>Book online</small></span></a><a class="btn line" href="${LOGIN}" target="_blank" rel="noopener"><span>Members<small>Log in to BRS Golf</small></span></a>${call('Call the Pro Shop')}</div>`;
+ B.innerHTML=`<button class="x" aria-label="Close">${ic('x')}</button><h2 id="bookh">Book A Tee Time</h2><div class="acts2"><a class="btn" href="${BOOK}" target="_blank" rel="noopener"><span>Visitors<small>Book online</small></span></a><a class="btn line" href="${LOGIN}" target="_blank" rel="noopener"><span>Members<small>Log in to BRS Golf</small></span></a>${call('Call the Pro Shop')}</div>`;
  boxed(B);
 }
 function boxed(B){
