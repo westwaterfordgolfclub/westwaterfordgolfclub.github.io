@@ -133,7 +133,9 @@ How it works, and what is changed by hand, is in `README.md`.
   under the date it was posted, among the club notes on News and Home. The club's own words, without emojis and hashtags; the
   headline is ours. Pictures go in `photos/notes/` with a small copy (`-s`, 760 high), and are kept out of Photos (cards and
   posters). A post drops off the list once it is older than the oldest club note there, but its link still opens it. Share sends
-  the app's own link (`#/story/900001`), as there is no page on the club website. Never use an id twice.
+  the app's own link (`#/story/900001`), as there is no page on the club website. Never use an id twice. The newest story is the
+  large one, and shows only a wide band from the middle of its picture: `y` moves the band when that cuts off the picture's
+  words (0 the top, 100 the foot; the club's New Year card has 8).
 - The driving range's main sponsors (`SPONSORS`; the owner, 31 Dec 2026): at the foot of the Driving Range page, A to Z, as the
   club calls each "a main sponsor"; not on Home. Each is its real sign at the range, cut out of a photo and straightened
   (`photos/sponsors/{id}.webp`, 1080 x 440). A tap opens its page (`#/sponsor/{id}`): the club's own words from Facebook, less
