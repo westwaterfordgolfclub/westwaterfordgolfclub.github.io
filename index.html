@@ -255,7 +255,7 @@ const TEL='tel:+3535843216',TELT='058 43216',MAIL='info@westwaterfordgolf.com';
 const MAPS='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent('West Waterford Golf Club, Dungarvan, X35 YP77');
 // The Albatross: winter hours from the club website. After WINTER_TO the app says to call instead, until new hours are put in here.
 const WINTER_TO='2027-03-31',HOURS=['11am to 9pm','Closed','Closed','12 noon to 9pm','12 noon to 9pm','12 noon to 9pm','11am to 9pm']; // Sunday first
-const SPECIAL=[{from:'2026-12-26',to:'2027-01-03',txt:'Open from 10am'}];
+const SPECIAL=[{from:'2026-12-26',to:'2026-12-31',txt:'10:30am to 8pm'},{from:'2027-01-01',to:'2027-01-03',txt:'Open from 10am'}]; // the club's Facebook poster of 22 December, then the club notes of 20 December (the poster stops at the 31st)
 // Shown under "Today at the club" between these dates only (from the club notes of 20 December 2026).
 const ONNOW=[
  {from:'2026-12-26',to:'2026-12-28',t:'Open 4-person Champagne Scramble',d:'€6 members, €20 visitors',until:'Until 28 December'},
@@ -268,6 +268,15 @@ const OFFICERS={y:2027,list:[['President','Denis Herlihy'],['Captain','Liam O’
  more:[['Ladies’ Committee',[['Secretary','Martina Coonan'],['Handicap Secretary','Carmel Fitzgerald'],['Assistant Handicap Secretary','Nuala Condon'],['Competition Secretary','Áine Parks'],['Assistant Competition Secretary','Geraldine Hickey'],['Committee','Eithne Ashby'],['Ex Officio','Delia Smith']]],
   ['Men’s Committee',[['Hon Secretary','Gary Murphy'],['Handicap Secretary','Shane McCarthy'],['Liaison Officer','Brian Fox'],['Inter-Club Teams','Noel Conway'],['General Committee',['Clive Cooney','Neil Parks','Ronan Culloo']],['Ex Officio','Brian Fox']]]],
  note:'The President serves for 2027 and 2028.'};
+// Posts from the club's Facebook page (and Colin's) that never went on the club website, newest first. Each shows in News in its place by the date it was posted, and drops off once it's older than the oldest note there.
+// id: any number from 900001, never used twice. pics: name in photos/notes (with a small copy, -s), width, height, and what it says (for people who can't see it).
+const OWN=[
+ {id:900003,date:'2026-12-24',title:'Happy Christmas from Colin O’Gorman Golf',html:'<p>Happy Christmas to all our customers and friends!</p><p>A huge thank you for your support during our first year at West Waterford Golf Club.</p><p>What a year it has been and lots planned for 2027.</p><p>Wishing you and your families a peaceful, relaxing Christmas.</p>',
+  pics:[['christmas-2026-colin',1080,1350,'Christmas card from Colin O’Gorman Golf: Thank you for a wonderful year of golf, wishing you a peaceful Christmas and a great season ahead']]},
+ {id:900002,date:'2026-12-24',title:'Happy Christmas from all at West Waterford Golf Club',html:'<p>Wishing all of our members, visitors, and friends a very Happy Christmas! Thank you for a wonderful year on and off the course. We hope you enjoy a relaxing, joyful festive season with your loved ones.</p><p>Looking forward to all our competitions that are on over the holidays.</p><p>Warmest Christmas wishes from all at West Waterford Golf Club.</p>',
+  pics:[['christmas-2026-club',1080,1350,'Christmas card: Warmest Christmas wishes from all at West Waterford Golf Club']]},
+ {id:900001,date:'2026-12-22',title:'Christmas opening hours at The Albatross',html:'<p>Planning a visit to West Waterford Golf Club over Christmas? The Albatross Restaurant &amp; Bar will be open throughout the festive period, with plenty of opportunities to call in, relax and enjoy some good food and hospitality.</p><p>A few dates for your diary:</p><ul><li>Christmas Eve: Breakfast served all day!</li><li>Christmas Day: Christmas Dinner (bookings only).</li><li>Throughout the festive period: We look forward to welcoming members, visitors, families and friends.</li></ul><p>Whether it’s a festive breakfast, a bite to eat or simply catching up with friends, we’d love to see you.</p><p>Wishing all our members, customers and friends a very Happy Christmas from everyone at The Albatross and West Waterford Golf Club!</p>',
+  pics:[['christmas-2026-hours',1024,1365,'The Albatross Christmas opening hours. Wednesday 23rd: 10am to 7:30pm. Thursday 24th: 10am to 7:30pm, Christmas Eve breakfast all day. Christmas Day: 12 noon to 9pm, Christmas dinner, bookings only. Saturday 26th to Thursday 31st: 10:30am to 8pm'],['christmas-2026-breakfast',1055,1406,'Christmas Eve breakfast at The Albatross, 24th December, 10am to 6pm: full Irish breakfast, or pancakes with fruits and syrup']]}];
 const EVENTS=[{fx:'2026-12-30',hm:'2027-01-02',t:'Dungarvan Lions Club Charity Golf Weekend',home:'Lions Club Golf Weekend',when:'7 to 10 January',d:'€10 per entry. All proceeds go to Dungarvan Lions Club.',img:'photos/lions-2027.webp',w:900,h:1137,days:[
  {from:'2027-01-07',to:'2027-01-09',w:'Thursday 7 to Saturday 9 January',t:'13-Hole Singles',home:'Lions Club 13-Hole Singles',r:'€10 entry'},
  {from:'2027-01-10',to:'2027-01-10',w:'Sunday 10 January',t:'Team Scramble',n:'Draw for partners, shotgun start',home:'Lions Club Team Scramble',r:'€10 entry'}]}];
@@ -379,7 +388,7 @@ function clean(html){ // only words, lists, tables, links and the club's own pho
  const walk=(a,b)=>{for(const x of a.childNodes){
   if(x.nodeType===3){b.append(x.data);continue}if(x.nodeType!==1)continue;
   const t=x.nodeName.toUpperCase();if(DROP.has(t)||hid(x))continue;if(!KEEP.has(t)){walk(x,b);continue}
-  if(t==='IMG'){const u=(x.getAttribute('src')||'').replace(/^http:/,'https:');if(u.startsWith(SITE+'wp-content/')){const i=document.createElement('img'),l=LOCAL[u];if(l===0||(!l&&!ready))continue;i.loading='lazy';i.src=l?l[0]:u;if(l){i.width=l[1];i.height=l[2];if(!l[3])i.dataset.nd=1}i.alt=x.getAttribute('alt')||'';b.append(i)}continue}
+  if(t==='IMG'){const u=(x.getAttribute('src')||'').replace(/^http:/,'https:');if(OWNPIC[u]||u.startsWith(SITE+'wp-content/')){const i=document.createElement('img'),l=OWNPIC[u]||LOCAL[u];if(l===0||(!l&&!ready))continue;i.loading='lazy';i.src=l?l[0]:u;if(l){i.width=l[1];i.height=l[2];if(!l[3])i.dataset.nd=1}i.alt=x.getAttribute('alt')||'';b.append(i)}continue}
   const e=document.createElement(/^H[2-5]$/.test(t)?'h2':t);
   if(t==='A'){const u=x.getAttribute('href')||'';if(/^(https?:\/\/|mailto:|tel:)[^"'<>\s]+$/i.test(u)){e.href=u;if(/^http/i.test(u)){e.target='_blank';e.rel='noopener'}}}
   walk(x,e);
@@ -389,14 +398,18 @@ function clean(html){ // only words, lists, tables, links and the club's own pho
    if(/^(STRONG|B)$/.test(only[0]?.nodeName)&&only.length===2&&/^(EM|I)$/.test(only[1].nodeName)&&only[0].textContent.trim().length<140&&!e.querySelector('img')){const h=document.createElement('h2'),q=document.createElement('p');h.textContent=only[0].textContent.trim();q.append(only[1]);b.append(h,q);continue}}
   if(t==='TABLE'){const w=document.createElement('div');w.className='tb';w.append(e);b.append(w)}else b.append(e)}};
  walk(new DOMParser().parseFromString(String(html),'text/html').body,out);return out}
-let notes=[];
+let notes=[],own=[]; // own: the posts in OWN, made to look like the website's
+const OWNPIC=Object.fromEntries(OWN.flatMap(o=>o.pics.map(([n,w,h])=>['photos/notes/'+n+'.webp',['photos/notes/'+n+'.webp',w,h,1]])));
+const OWNP=OWN.map(o=>({id:o.id,date:o.date,title:{rendered:o.title},content:{rendered:o.html+o.pics.map(([n,,,a])=>`<img src="photos/notes/${n}.webp" alt="${a}">`).join('')}}));
 const small=u=>u.replace(/(\/photos\/notes\/[^/]+)\.webp$/,'$1-s.webp'); // the photos kept with the app each have a small copy
 const goodPost=p=>Number.isInteger(p?.id)&&p.id>0&&isDate(p.date)&&typeof p.content?.rendered==='string'&&typeof p.title?.rendered==='string';
 function readNotes(){
- notes=D.posts.map(p=>{try{if(!goodPost(p))return null;const b=clean(p.content.rendered),title=plain(p.title.rendered),m=/(\d{1,2})(?:st|nd|rd|th)?[\s.\-]*([A-Za-z]{3,9})[\s.\-]*(20\d\d)/.exec(title),mi=m?MON.indexOf(m[2].slice(0,3).toLowerCase()):-1;
+ const rd=p=>{try{if(!goodPost(p))return null;const b=clean(p.content.rendered),title=plain(p.title.rendered),m=/(\d{1,2})(?:st|nd|rd|th)?[\s.\-]*([A-Za-z]{3,9})[\s.\-]*(20\d\d)/.exec(title),mi=m?MON.indexOf(m[2].slice(0,3).toLowerCase()):-1;
   const pd=p.date.slice(0,10),td=mi>=0?iso(+m[3],mi,+m[1]):pd,date=Date.parse(td)-Date.parse(pd)>3*864e5||Date.parse(pd)-Date.parse(td)>20*864e5?pd:td,hs=[...b.querySelectorAll('h2')].map(h=>h.textContent.trim().replace(/[:.]$/,'')).filter(h=>!DULL.test(h));
   const im=[...b.querySelectorAll('img')],imgs=im.filter(i=>!i.dataset.nd).map(i=>i.src),days=im.filter(i=>!i.dataset.nd).map(i=>({u:i.src,r:i.width&&i.height?i.width/i.height:1}));
-  return{id:p.id,date,link:String(p.link).startsWith(SITE)?p.link:SITE,head:(mi<0&&!/^\W*$|\bnotes?\W*$/i.test(title)&&!DULL.test(title)&&title)||hs[0]||cut(b.textContent.replace(/\s+/g,' ').trim())||'Club notes',also:[...new Set(hs.slice(1))],imgs,days}}catch{return null}}).filter(Boolean)}
+  return{id:p.id,date,link:String(p.link).startsWith(SITE)?p.link:SITE,head:(mi<0&&!/^\W*$|\bnotes?\W*$/i.test(title)&&!DULL.test(title)&&title)||hs[0]||cut(b.textContent.replace(/\s+/g,' ').trim())||'Club notes',also:[...new Set(hs.slice(1))],imgs,days}}catch{return null}};
+ notes=D.posts.map(rd).filter(Boolean);own=OWNP.map(rd).filter(Boolean).map(n=>({...n,days:[],own:1,link:new URL('./#/story/'+n.id,location.href).href})); // days: these are cards and posters, so they stay out of Photos
+ for(const o of [...own].reverse()){const i=notes.findIndex(n=>n.date<=o.date);if(i>=0)notes.splice(i,0,o)}}
 const API=SITE+'wp-json/wp/v2/';
 async function get(u,ms=25e3){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw r.status;return await r.json()}finally{clearTimeout(t)}}
 let last=0,busy=false,off={},miss={}; // off: the last try didn't get through; miss: pages that came back missing or not readable
@@ -576,14 +589,14 @@ news:{tab:'news',title:'Club notes',html(){
 ${off.posts&&noSig()?`<p class="note">No signal just now. These are the notes saved on this phone${D.at?' on '+day(D.at):''}.</p>`:''}<p>${ext(SITE+'club-news/','Older notes on the club website')}</p></div>`}},
 
 story:{tab:'news',title:'Club notes',html(id){
- const p=D.posts.find(x=>String(x.id)===id),n=notes.find(x=>String(x.id)===id);
+ const p=[...D.posts,...OWNP].find(x=>String(x.id)===id),n=[...notes,...own].find(x=>String(x.id)===id);
  if(!ready&&!n)return'<div class="pg"><p>Opening the notes…</p></div>';
  if(!p||!n)return`<div class="pg"><h1>These notes aren’t on this phone</h1><p>${ext(SITE+'club-news/','Read the notes on the club website')}</p></div>`;
  after=()=>{const T=$('txt'),b=clean(p.content.rendered);T.append(...b.childNodes);const nm=h=>h.textContent.trim().replace(/[:.]$/,''),h0=[...T.children].find(h=>h.nodeName!=='H2'||!DULL.test(nm(h)));if(h0?.nodeName==='H2'&&nm(h0)===n.head)h0.remove();const hs=[...T.querySelectorAll('h2')].filter(h=>!DULL.test(h.textContent.trim()));
   if(hs.length>2){const c=$('toc');c.hidden=false;hs.forEach(h=>{const k=document.createElement('button');h.tabIndex=-1;k.textContent=h.textContent;k.onclick=()=>{h.focus({preventScroll:true});h.scrollIntoView({behavior:calm()})};c.append(k)})}
   const im=[...T.querySelectorAll('img')],s=addSet(im.map(i=>({s:i.src,b:i.src,c:'Club notes, '+day(n.date)})));im.forEach((i,k)=>{const a=i.closest('a');if(a&&!a.textContent.trim())a.replaceWith(...a.childNodes);const q=document.createElement('button');q.className='ph';q.dataset.ph=s+':'+k;q.setAttribute('aria-label',(i.alt||'Photo')+', enlarge');i.replaceWith(q);q.append(i)})};
  return`<article class="story"><span class="when">${day(n.date)}</span><h1>${esc(n.head)}</h1><nav class="toc" id="toc" aria-label="In these notes" hidden></nav><div class="txt" id="txt"></div>
-<div class="acts2"><button class="btn line" data-share="${n.id}">${ic('share')}Share these notes</button><a class="btn line" href="${esc(n.link)}" target="_blank" rel="noopener">Read on the club website</a></div></article>`}},
+<div class="acts2"><button class="btn line" data-share="${n.id}">${ic('share')}${n.own?'Share this':'Share these notes'}</button>${n.own?'':`<a class="btn line" href="${esc(n.link)}" target="_blank" rel="noopener">Read on the club website</a>`}</div></article>`}},
 
 more:{tab:'more',title:'Everything at the club',html(){
  const L=(h,t,s='')=>`<a href="#/${h}">${t}${s?`<span>${s}</span>`:''}${arw('next')}</a>`;
@@ -630,9 +643,9 @@ ${f.map((x,i)=>`<section><h2>${x.y} society rates</h2>${rows(x.s.map(r=>[r.d.rep
 <section class="box"><h3>Weddings and functions</h3><p>The bar and restaurant suit small gatherings, and the grounds can take a marquee for bigger events such as weddings.</p>${emailb('Ask about a function','Function enquiry')}</section>
 ${faq([['How big can a group be?','Groups of all sizes. Contact the club to confirm.'],['Can we eat after the round?','Yes, The Albatross looks after food and drinks.'],['Can we have practice and a competition?','Yes. Tell the Pro Shop what you’d like and they will help you plan it.']])}</div>`}},
 
-food:{title:'Bar and restaurant',html(){const t=today(),w=t<=WINTER_TO,sp=SPECIAL.find(x=>t<=x.to);
+food:{title:'Bar and restaurant',html(){const t=today(),w=t<=WINTER_TO,sp=SPECIAL.filter(x=>t<=x.to);
  return`${gal('restaurant','clubhouse','clubhouse-top')}<div class="pg"><section><h1>The Albatross</h1><p class="lead">Restaurant and bar at the clubhouse, run by chef Athula KuruppuAchchige, who has over 32 years of international cooking behind him.</p><a class="btn" href="${TEL}">${ic('tel')}Book a table: ${TELT}, option 3</a></section>
-<section><h2>${w?'Winter hours':'Opening hours'}</h2>${w?rows([...(sp?[[`${day(sp.from,{day:'numeric',month:'short'})} to ${day(sp.to,{day:'numeric',month:'short'})}`,sp.txt.replace('Open from','From')+' daily']]:[]),['Monday and Tuesday','Closed'],['Wednesday to Friday','12 noon to 9pm'],['Saturday and Sunday','11am to 9pm'],['Sunday carvery','12 noon to 5pm']]):'<p>Please call for today’s hours.</p>'}</section>
+<section><h2>${w?'Winter hours':'Opening hours'}</h2>${w?rows([...sp.map(x=>[`${day(x.from,{day:'numeric',month:'short'})} to ${day(x.to,{day:'numeric',month:'short'})}`,x.txt.replace('Open from','From')+' daily']),['Monday and Tuesday','Closed'],['Wednesday to Friday','12 noon to 9pm'],['Saturday and Sunday','11am to 9pm'],['Sunday carvery','12 noon to 5pm']]):'<p>Please call for today’s hours.</p>'}</section>
 <section class="box"><h3>Parties and gatherings</h3><p>There is space for celebrations of every kind, five minutes from Dungarvan.</p>${call('Call about an event')}</section></div>`}},
 
 proshop:{title:'Pro Shop and lessons',html(){
@@ -752,7 +765,7 @@ document.addEventListener('click',e=>{
  if(q('[data-old]')){PAGES.fixtures.old=!PAGES.fixtures.old;draw(true);const g=$('main').querySelector('.seg');g?.scrollIntoView({block:'start'});g?.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});return}
  if(q('[data-install]')){installEv?.prompt();installEv=null;tipDone();if(route()[0]==='more')draw(true);return}
  if(q('[data-tipx]'))return tipDone();
- if(x=q('[data-share]')){const n=notes.find(v=>v.id===+x.dataset.share)||{head:$('main').querySelector('.story h1')?.textContent||'Club notes',link:x.nextElementSibling?.href||SITE},d={ // the notes being read may have dropped off the list
+ if(x=q('[data-share]')){const n=[...notes,...own].find(v=>v.id===+x.dataset.share)||{head:$('main').querySelector('.story h1')?.textContent||'Club notes',link:x.nextElementSibling?.href||SITE},d={ // the notes being read may have dropped off the list
   title:'West Waterford Golf Club',text:n.head,url:n.link};
   if(navigator.share)navigator.share(d).catch(()=>{});else navigator.clipboard?.writeText(n.link).then(()=>x.lastChild.textContent='Link copied',()=>{})}
 });
