@@ -149,6 +149,12 @@ How it works, and what is changed by hand, is in `README.md`.
   `tn` is a closer cut for the small picture, `m` a second photo after a tap. The Ryder Cup poster first sent had the 2025
   badge, so the owner sent two photos with the 2027 one: never put the 2025 badge up. The words name no item, as what's
   in the photos may not all be in stock.
+- `ALBUMS` (the owner, 31 Dec 2026): photos the owner sends of one club day, under their own heading, first in Photos under Club
+  days; the photos from the notes come after, as "From the club notes". They stay for good (photos from the notes go when the
+  notes do). The Past Captains & Presidents Day 2026 is the first: 10 of the 12 sent (one was blurred, one grainy), all
+  brightened a little in the same way and nothing else changed. No second News story, as the notes of 12 October tell it
+  (`post`: "Read about it" opens them while they're in the app; `skip` keeps their copy of the group photo out of Photos).
+  Files are `photos/{id}-01.webp` (1500 wide) with a small `-s` (760 wide). Names go on only when the owner gives them.
 - A phone set to bigger text gets smaller words in the bottom bar (`fit()`).
 - Lists (More, Members' area, Follow the club): every line ends in an arrow (`arw()`), a plain one for a page in the app,
   an up-and-out one for a line that leaves it (Facebook, Instagram, X, the club website, Members' login). The word

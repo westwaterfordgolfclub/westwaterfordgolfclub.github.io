@@ -146,7 +146,7 @@ details p{padding:0 0 15px}
 @media(max-height:480px){.bar{position:static}.chips{top:env(safe-area-inset-top)}}
 .chips button{flex:none;min-height:42px;padding:0 15px;border:0;border-radius:6px;background:var(--mist);color:var(--brown);font-weight:700;font-size:17px}
 .chips [aria-pressed=true]{background:var(--green);color:#fff}
-.pics h2{padding:20px 16px 10px}
+.pics h2{padding:20px 16px 10px}.pics .alb{font-size:19px;padding:18px 16px 10px}.pics h2+.alb{padding-top:0}
 .just{display:flex;flex-wrap:wrap;gap:3px}
 .just .ph{flex:calc(var(--r)*10) 1 calc(var(--r)*112px);aspect-ratio:var(--r)}
 .just .ph.big{flex-basis:100%}
@@ -344,6 +344,8 @@ const PH=[
  ["map","map","Course layout",900,527]
 ];
 const GROUPS=[['course','The course'],['club','Clubhouse'],['range','Driving range'],['shop','Pro Shop'],['days','Club days']];
+// photos the club sent of one day, kept for good (photos in the notes go when the notes do), first under Club days. id: the names of its photos (photos/{id}-01.webp, and a small -s). post: the notes that tell of the day; skip: their copy of a photo that's in the album
+const ALBUMS=[{id:'captains-2026',t:'Past Captains & Presidents Day 2026',n:10,w:1500,h:1117,first:923,post:50201,skip:/img_7717_2/i,c:{2:'Prize-giving',3:'Prize-giving',4:'Prize-giving',5:'Prize-giving'}}];
 
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -617,11 +619,12 @@ ${notes[0]?`<section class="sec"><div class="shead"><h2>Club notes</h2><a href="
 <section class="sec end"><div class="shead"><h2>Find us</h2></div><p>Coolcormuck Valley, Dungarvan, Co. Waterford, X35 YP77</p><div class="acts2" style="margin-top:14px"><a class="btn" href="${MAPS}" target="_blank" rel="noopener">${ic('pin')}Directions</a>${call()}${emailb('Email the club','Enquiry')}</div></section>`}},
 
 photos:{tab:'photos',title:'Photos',html(){
- const days=notes.flatMap(n=>n.days.map(x=>({s:small(x.u),b:x.u,r:x.r,c:'Club notes, '+day(n.date),story:n.id}))),g=PAGES.photos.g||'all';
- const have=GROUPS.filter(([k])=>k!=='days'||days.length);after=()=>{const c=$('main').querySelector('.chips'),b=c.querySelector('[aria-pressed=true]');if(b&&b.offsetLeft+b.offsetWidth>c.clientWidth)c.scrollLeft=b.offsetLeft-(c.clientWidth-b.offsetWidth)/2};
+ const alb=ALBUMS.map(a=>({t:a.t,a:Array.from({length:a.n},(_,i)=>{const u=`photos/${a.id}-${String(i+1).padStart(2,'0')}`;return{s:u+'-s.webp',b:u+'.webp',r:a.w/(i?a.h:a.first),c:a.t+(a.c[i+1]?': '+a.c[i+1]:''),story:notes.some(n=>n.id===a.post)?a.post:0,go:'Read about it'}})}));
+ const days=notes.flatMap(n=>n.days.filter(x=>!ALBUMS.some(a=>a.post===n.id&&a.skip.test(x.u))).map(x=>({s:small(x.u),b:x.u,r:x.r,c:'Club notes, '+day(n.date),story:n.id}))),g=PAGES.photos.g||'all';
+ const have=GROUPS;after=()=>{const c=$('main').querySelector('.chips'),b=c.querySelector('[aria-pressed=true]');if(b&&b.offsetLeft+b.offsetWidth>c.clientWidth)c.scrollLeft=b.offsetLeft-(c.clientWidth-b.offsetWidth)/2};
  return`<div class="chips" role="group" aria-label="Choose photos">${[['all','All'],...have].map(([k,t])=>`<button data-g="${k}" aria-pressed="${k===g}">${t}</button>`).join('')}</div><div class="pics">${have.filter(([k])=>g==='all'||g===k).map(([k,t])=>{
-  const a=k==='days'?days:PH.filter(x=>x[1]===k).map(x=>P[x[0]]),s=addSet(a);
-  return`<section>${g==='all'?`<h2>${t}</h2>`:''}<div class="just">${a.map((p,i)=>p.n?pic(p.n,s).replace('class="ph"',i%5===0&&p.r>1.1?'class="ph big"':'class="ph"'):`<button class="ph${i%5===0&&p.r>1.1?' big':''}" data-ph="${s}:${i}" style="--r:${p.r.toFixed(3)}" aria-label="${esc(p.c)}, enlarge"><img src="${esc(p.s)}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div></section>`}).join('')}</div><div style="height:24px"></div>`}},
+  const grid=a=>{const s=addSet(a);return`<div class="just">${a.map((p,i)=>p.n?pic(p.n,s).replace('class="ph"',i%5===0&&p.r>1.1?'class="ph big"':'class="ph"'):`<button class="ph${i%5===0&&p.r>1.1?' big':''}" data-ph="${s}:${i}" style="--r:${p.r.toFixed(3)}" aria-label="${esc(p.c)}, enlarge"><img src="${esc(p.s)}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>`},H=g==='all'?'h3':'h2';
+  return`<section>${g==='all'?`<h2>${t}</h2>`:''}${k==='days'?alb.map(x=>`<${H} class="alb">${esc(x.t)}</${H}>${grid(x.a)}`).join('')+(days.length?`<${H} class="alb">From the club notes</${H}>${grid(days)}`:''):grid(PH.filter(x=>x[1]===k).map(x=>P[x[0]]))}</section>`}).join('')}</div><div style="height:24px"></div>`}},
 
 news:{tab:'news',title:'Club notes',html(){
  return`<div class="pg">${notes.length?`${first(notes[0])}<div>${notes.slice(1).map(nrow).join('')}</div>`:'<p>The club notes show here once the app can reach the club website.</p>'}
@@ -787,7 +790,7 @@ function openPh(s,k){
  pop(L);
  const T=L.querySelector('.track'),X=L.querySelector('.x');
  const show=()=>{for(const j of[at,at+1,at-1]){const f=T.children[j];if(f&&!f.firstChild){const i=new Image(),q=set[j];i.onerror=()=>{i.onerror=()=>{f.innerHTML='<p>This photo can’t be shown just now.</p>'};i.src=q.s};i.src=q.b;i.alt=q.c;f.append(i)}} // no signal: the small copy, if that's on the phone
-  const p=set[at],P0=L.querySelector('.p'),N0=L.querySelector('.n');L.querySelector('.cap').innerHTML=`<p>${esc(p.c)}${p.story?` <a href="#/story/${p.story}">Read them</a>`:''}</p><span>${at+1} of ${set.length}</span>`;
+  const p=set[at],P0=L.querySelector('.p'),N0=L.querySelector('.n');L.querySelector('.cap').innerHTML=`<p>${esc(p.c)}${p.story?` <a href="#/story/${p.story}">${p.go||'Read them'}</a>`:''}</p><span>${at+1} of ${set.length}</span>`;
   if(document.activeElement===(at?at<set.length-1?0:N0:P0))X.focus();P0.style.visibility=at?'':'hidden';N0.style.visibility=at<set.length-1?'':'hidden'};
  show();T.scrollLeft=at*T.clientWidth;
  T.onscroll=()=>{clearTimeout(rest);rest=setTimeout(()=>aim=at,200);const n=Math.round(T.scrollLeft/T.clientWidth);if(n!==at&&set[n]){at=n;show()}};
