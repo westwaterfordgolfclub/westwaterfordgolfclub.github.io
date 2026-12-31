@@ -2,7 +2,7 @@
 
 One page (`index.html`), no build step. It installs to a phone's home screen and opens with no signal.
 
-**Updates by itself from westwaterfordgolf.com:** club notes, green fees, membership prices, fixtures.
+**Updates by itself from westwaterfordgolf.com:** club notes, the week's events from the notes, green fees, membership prices, fixtures.
 `seed.json` is the copy it starts with.
 
 **Changed by hand, at the top of the script in `index.html`:** booking links, phone and email, The Albatross's hours

@@ -113,6 +113,12 @@ How it works, and what is changed by hand, is in `README.md`.
   today" (the Race's exact last day isn't known, so it reads "Play any day"). While the club website has no list with games to
   come, one line says next year's lists will show, with "Show the 2026 list" as a link: no Gents and Ladies buttons over nothing.
   They come back by themselves with the new list.
+- "This Week at the Club" on Fixtures (the owner, 31 Dec 2026), under Book a tee time and over Coming Up: read by the app from
+  the newest club notes, nothing typed in. Each note since July 2026 ends with a heading "This week's events:" and short lists
+  under Mixed, Ladies and Gents: `weekList()` reads them, `week()` picks what still counts. The club's own words, with the days
+  lifted out in gold. A line goes after its last day; one with no days, or days that don't fit the note's date (typed by hand:
+  "21st June" in a July note), goes a week after the note. A line that has its own card is left out: give each new `ONNOW` or
+  `EVENTS` entry a `k` that finds it in the list. Nothing left, or no list: no box. Notes with no list keep the last list.
 - `EVENTS`: special events typed in from a poster the owner sends (first one: Dungarvan Lions Club Charity Golf Weekend,
   7 to 10 January 2027). On the Fixtures page from `fx` (a gold Coming Up card, then a green On Now one from its first day), and a line in Home's list from `hm`; on the day(s) that line is
   the day's competition. They go by themselves after the last day. On Fixtures the days and competitions come first, with
