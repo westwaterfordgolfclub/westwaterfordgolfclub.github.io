@@ -154,6 +154,9 @@ How it works, and what is changed by hand, is in `README.md`.
   links on one line. Photos, Fixtures and Club notes aren't on it, as they're in the bar below; no hours or par either (on
   Home). Each button has a photo behind it, fading into the green under the words (the owner's idea; a small photo at the side
   was offered and not chosen); Members' login has the swan. The second value after a photo's name in `L()` places it.
+- Home's two buttons have pictures too (the owner, 31 Dec 2026): the golfer in Book a tee time, which stays gold (in green it
+  faded into the page), and the swan on Members' login. That swan, there and on the More page, is `icons/swan-pale.png`, the
+  pale gold of Home's hours, at 43px: the darker gold at 38px looked muddled to the owner. It shrinks before the words touch it.
 - `ALBUMS` (the owner, 31 Dec 2026): photos the owner sends of one club day, under their own heading, first in Photos under Club
   days; the photos from the notes come after, as "From the club notes". They stay for good (photos from the notes go when the
   notes do). The Past Captains & Presidents Day 2026 is the first: 10 of the 12 sent (one was blurred, one grainy), all
