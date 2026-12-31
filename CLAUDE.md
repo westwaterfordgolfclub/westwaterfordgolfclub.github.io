@@ -81,6 +81,9 @@ How it works, and what is changed by hand, is in `README.md`.
   leaves 25px or so before "Open Until 9pm" at 360px. On the driving range page it is the heading, in place of "Trackman
   driving range" (the owner, 30 Dec 2026): that page is white, so it is the orange and grey one there
   (`icons/trackman-range-grey.webp`, made the same way from the owner's orange and grey file). `icons/trackman.webp` is the logo alone, as the owner sent it: not used now.
+- The tiles' titles on Home are in capitals (the owner, 31 Dec 2026), to match TRACKMAN RANGE; the small lines under them
+  keep a capital on each word. They are a little smaller than before, and smaller again on phones under 360px wide, so
+  "Members' Area" stays on one line and no title takes three: check a new title at 320 and 360px.
 - Designer credit (the owner, 30 Dec 2026): one line at the foot of More, under the club's copyright line. The name only, as
   the owner approved it: no email, phone number or link.
 - Home's list keeps the club's own font: the names in lettering like Trackman's were shown and not chosen (30 Dec 2026).
