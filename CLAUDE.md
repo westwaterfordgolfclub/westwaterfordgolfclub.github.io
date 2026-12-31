@@ -140,6 +140,10 @@ How it works, and what is changed by hand, is in `README.md`.
   the Driving Range page over "See every shot", cut to a band with its words showing; not on Home's tile, which has words of its
   own. The Race to St Patrick's Day poster (`photos/race-st-patricks.webp`) is small on its card on Fixtures, as
   the Lions Club one is: `img` and `more` on an `ONNOW` line do this. A tap opens either large. Neither is in Photos.
+- `PROMO` (the owner, 31 Dec 2026): cards from posters the owner sends, in the Fixtures cards' style, under the booking button:
+  the Sunday Carvery on The Albatross, Colin's offer on the Pro Shop page. A tap opens the poster large; not in Photos. Each goes
+  after its `to`: the carvery with the winter hours (`WINTER_TO`), the offer on 31 January 2027, a stand-in. Colin's Christmas
+  gift voucher poster was left out as out of date (the owner).
 - A phone set to bigger text gets smaller words in the bottom bar (`fit()`).
 - Lists (More, Members' area, Follow the club): every line ends in an arrow (`arw()`), a plain one for a page in the app,
   an up-and-out one for a line that leaves it (Facebook, Instagram, X, the club website, Members' login). The word
@@ -200,6 +204,7 @@ How it works, and what is changed by hand, is in `README.md`.
 - A Course Status page on the club website, and who updates it each morning.
 
 - The last day of the Race to St Patrick's Day (`ONNOW` has 14 March 2027; the notes say only "mid-March").
+- The last day of Colin's Qi4D woods offer (`PROMO` has 31 January 2027; the poster gives none).
 - Whether the €25 course levy is on top of the €500 new member price. The Albatross's hours after the winter. The Albatross's
   hours for 1 to 3 January 2027 (`SPECIAL`): from 10am is from the notes of 20 December; the club's later poster stops at the 31st.
 - Allowing the app's address to show the website's photos.
