@@ -216,6 +216,7 @@ dialog::backdrop{background:#0d211ab8}
 #book{width:100%;max-width:760px;margin:auto auto 0;background:var(--paper);padding:20px 16px calc(20px + env(safe-area-inset-bottom));border-top:4px solid var(--gold)}
 #book h2{margin-bottom:14px;padding-right:44px}
 #book .acts2{grid-template-columns:1fr}
+#book ol{margin:0 0 18px;padding:0;list-style:none;display:grid;gap:13px;counter-reset:n}#book li{position:relative;padding-left:42px;min-height:30px;font-size:19px;line-height:1.35;counter-increment:n}#book li::before{content:counter(n);position:absolute;left:0;top:-1px;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;font-size:17px;display:grid;place-items:center;font-variant-numeric:lining-nums}#book .once{margin:12px 0 0;text-align:center;color:var(--soft);font-size:16px}
 #book .btn small{display:block;font-weight:400;font-size:16px;margin-top:2px}
 .x{position:absolute;top:10px;right:8px;width:44px;height:44px;border:0;background:none;display:grid;place-items:center}
 #lb{width:100%;height:100%;max-width:none;max-height:none;background:#0a1511;color:#fff}
@@ -810,8 +811,19 @@ function openPh(s,k){
 function openBook(){
  const B=$('book');
  B.innerHTML=`<button class="x" aria-label="Close">${ic('x')}</button><h2 id="bookh">Book a tee time</h2><div class="acts2"><a class="btn" href="${BOOK}" target="_blank" rel="noopener"><span>Visitors<small>Book online</small></span></a><a class="btn line" href="${LOGIN}" target="_blank" rel="noopener"><span>Members<small>Log in to BRS Golf</small></span></a>${call('Call the Pro Shop')}</div>`;
- B.querySelector('.x').onclick=()=>B.close();
- B.onclick=e=>{if(e.target.closest('a')){B.out=true;B.close();return}const r=B.getBoundingClientRect();if(e.target===B&&(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right))B.close()};pop(B);
+ boxed(B);
+}
+function boxed(B){
+ const X=B.querySelector('.x');X.onclick=()=>B.close();
+ B.onclick=e=>{const a=e.target.closest('a');if(a){if(a.href===LOGIN&&!told){if(!a.dataset.go){e.preventDefault();return openLogin()}told=true;store.set('ww-login',1)}B.out=true;B.close();return}const r=B.getBoundingClientRect();if(e.target===B&&(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right))B.close()};
+ if(B.open){hush();X.focus()}else pop(B);
+}
+/* the first time Members' login is tapped (anywhere, the booking box included): how to have the phone fill it in next time. BRS doesn't keep people logged in, and the app never sees a password */
+let told=!!store.get('ww-login');
+function openLogin(){
+ const B=$('book');
+ B.innerHTML=`<button class="x" aria-label="Close">${ic('x')}</button><h2 id="bookh">Log in once, then save it</h2><ol><li>Log in with your membership number and password.</li><li>When you’re asked to save the password, tap <b>Save</b>.</li><li>Next time, tap the membership number box and it’s filled in for you. You may be asked for your fingerprint, face or PIN.</li></ol><a class="btn" data-go="1" href="${LOGIN}" target="_blank" rel="noopener">Go to the login page</a><p class="once">You’ll only see this once</p>`;
+ boxed(B);
 }
 document.addEventListener('click',e=>{
  const q=s=>e.target.closest(s);let x;
@@ -819,6 +831,7 @@ document.addEventListener('click',e=>{
  if(x=q('[data-st]'))return stTap(x);
  if(q('a[href^="#/"]')){fwd=true;const a=q('a[href^="#/"]');if($('lb').open){e.preventDefault();$('lb').close();history.replaceState({d:depth+1},'',a.getAttribute('href'));go();return}
   if(a.getAttribute('href')===(location.hash||'#/')){e.preventDefault();scrollTo({top:0,behavior:calm()});fwd=false}else if(a.getAttribute('href')==='#/photos')PAGES.photos.g='all';return}
+ if(!told&&$('book').showModal&&!$('book').open&&q(`a[href="${LOGIN}"]`)){e.preventDefault();return openLogin()}
  if(q('[data-book]'))return $('book').showModal?openBook():void(location.href=BOOK); // an iPhone on iOS 15.0 to 15.3 has no pop-ups: straight to the booking page
  if(x=q('[data-ph]')){if(!$('lb').showModal)return;const v=x.dataset.ph,i=v.indexOf(':');return openPh(+v.slice(0,i),v.slice(i+1))}
  if(q('[data-back]')){if(depth>0)history.back();else{fwd=true;history.replaceState({d:0},'','#/');go()}return}

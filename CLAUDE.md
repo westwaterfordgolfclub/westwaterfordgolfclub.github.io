@@ -157,6 +157,12 @@ How it works, and what is changed by hand, is in `README.md`.
 - Home's two buttons have pictures too (the owner, 31 Dec 2026): the golfer in Book a tee time, which stays gold (in green it
   faded into the page), and the swan on Members' login. That swan, there and on the More page, is `icons/swan-pale.png`, the
   pale gold of Home's hours, at 43px: the darker gold at 38px looked muddled to the owner. It shrinks before the words touch it.
+- First-time login box (the owner, 31 Dec 2026): BRS doesn't keep members logged in, and nothing here can change that, but
+  a phone that saved the password fills it in (it does on the owner's). So the first tap on Members' login, wherever it is
+  (`LOGIN`: Home, More, the Members' area, the booking box), opens `openLogin()`: log in, tap Save, and what to do next time.
+  Once its button is tapped (`ww-login`) the login goes straight to BRS; closed any other way, it shows again. Plain words for
+  people who aren't techie: "fingerprint, face or PIN", not "biometric". The app never sees a password. "Membership number" is
+  the owner's name for BRS's first box; BRS turns away automatic visitors, so its page can't be read from here.
 - `ALBUMS` (the owner, 31 Dec 2026): photos the owner sends of one club day, under their own heading, first in Photos under Club
   days; the photos from the notes come after, as "From the club notes". They stay for good (photos from the notes go when the
   notes do). The Past Captains & Presidents Day 2026 is the first: 10 of the 12 sent (one was blurred, one grainy), all
