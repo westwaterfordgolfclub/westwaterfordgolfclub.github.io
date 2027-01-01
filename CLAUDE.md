@@ -142,7 +142,7 @@ How it works, and what is changed by hand, is in `README.md`.
   "21st June" in a July note), goes a week after the note. A line that has its own card is left out: give each new `ONNOW` or
   `EVENTS` entry a `k` that finds it in the list. Nothing left, or no list: no box. Notes with no list keep the last list.
 - `EVENTS`: special events typed in from a poster the owner sends (first one: Dungarvan Lions Club Charity Golf Weekend,
-  7 to 10 January 2027). On the Fixtures page from `fx` (a gold Coming Up card, then a green On Now one from its first day), and a line in Home's list from `hm`; on the day(s) that line is
+  7 to 10 January 2027). On the Fixtures page from `fx` (a gold Coming Up card, then a green On Now one from its first day), and a line in Home's list from `hm` (`home` its name there, `hw` the gold words: the owner's "From 7 January"); on the day(s) that line is
   the day's competition. They go by themselves after the last day. On Fixtures the days and competitions come first, with
   the poster small beside the title (`photos/`; a tap opens it large), so it all shows without scrolling (the owner: a big
   poster hid the details). Booking (the owner): the buttons Book on BRS and Call the Pro Shop, side by side.
