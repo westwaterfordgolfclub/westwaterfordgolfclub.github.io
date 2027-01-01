@@ -69,12 +69,13 @@ How it works, and what is changed by hand, is in `README.md`.
   words too: "€50 Weekends In 2027" (`caps()`; the owner, 30 Dec 2026). The tiles' small lines are 16px (16.5 before), so
   the capitals push no line onto another row on any phone from 320 to 440px wide: check that when a line changes. On the
   Pro Shop tile "Colin O'Gorman" has the second line to himself, under "PGA Professional" (the owner).
-- Page headings have a capital on each word, small words too, and "&" for "and", which keeps them shorter: "Club Notes",
+- Every heading has a capital on each word, small words too, and "&" for "and", which keeps them shorter: "Club Notes",
   "Contact & Directions" (the owner, 31 Dec 2026). That is the bar at the top of each page, the page's own name under it,
-  and Club Notes and Find Us on Home. The buttons on More, every Book A Tee Time and Members' Login button, the booking
-  box's title, the Green Fees button on Golf Course and the Pro Shop line in Home's list are in the same style, so each
-  says the same as what it opens. Not the headings inside a page ("Winter hours"), the headlines of notes, or buttons
-  that are short instructions ("Call the Pro Shop", "See all photos").
+  Club Notes and Find Us on Home, the headings inside the pages ("Winter Hours", "Play & Stay"; the owner, 1 Jan 2027: a
+  new heading needs it too) and the tabs on Photos. The buttons on More, every Book A Tee Time and Members' Login button,
+  the booking box's title, the Green Fees button on Golf Course and the Pro Shop line in Home's list are in the same
+  style, so each says the same as what it opens. Not the headlines of notes (as the club wrote them), full questions ("Can I get a
+  handicap?"), the labels in the price table, or buttons that are short instructions ("Call the Pro Shop").
 - Today's list shows every day: the driving range, the restaurant, and Pro Shop & Lessons with "Colin O'Gorman, PGA
   Professional" small underneath and "Book A Lesson" level with the middle of the two lines; then the competitions on now
   (`ONNOW`; `home` is a shorter wording for this list). The club website gives no opening hours for the Pro Shop: they go
@@ -92,7 +93,10 @@ How it works, and what is changed by hand, is in `README.md`.
   file name, in `FILES` in `sw.js` too. If it can't load, both say "Trackman Range" in words. On the list line its width
   leaves 25px or so before "Open Until 9pm" at 360px. On the driving range page it is the heading, in place of "Trackman
   driving range" (the owner, 30 Dec 2026): that page is white, so it is the orange and grey one there
-  (`icons/trackman-range-grey.webp`, made the same way from the owner's orange and grey file). `icons/trackman.webp` is the logo alone, as the owner sent it: not used now.
+  (`icons/trackman-range-grey.webp`, made the same way from the owner's orange and grey file). `icons/trackman.webp` is the
+  logo alone, as the owner sent it: not used now. On Photos it is the driving range's tab, 172px wide (grey on the pale tab,
+  white on the green one when it's chosen), and the heading over those photos under All, in grey (the owner, 1 Jan 2027;
+  the words, and TRACKMAN alone, were shown and not chosen).
 - The tiles' titles on Home are in capitals (the owner, 31 Dec 2026), to match TRACKMAN RANGE; the small lines under them
   keep a capital on each word. They are a little smaller than before, and smaller again on phones under 360px wide, so
   "Members' Area" stays on one line and no title takes three: check a new title at 320 and 360px.
@@ -122,7 +126,7 @@ How it works, and what is changed by hand, is in `README.md`.
   today" (the Race's exact last day isn't known, so it reads "Play any day"). While the club website has no list with games to
   come, one line says next year's lists will show, with "Show the 2026 list" as a link: no Gents and Ladies buttons over nothing.
   They come back by themselves with the new list.
-- "This Week at the Club" on Fixtures (the owner, 31 Dec 2026), under Book A Tee Time and over Coming Up: read by the app from
+- "This Week At The Club" on Fixtures (the owner, 31 Dec 2026), under Book A Tee Time and over Coming Up: read by the app from
   the newest club notes, nothing typed in. Each note since July 2026 ends with a heading "This week's events:" and short lists
   under Mixed, Ladies and Gents: `weekList()` reads them, `week()` picks what still counts. The club's own words, with the days
   lifted out in gold. A line goes after its last day; one with no days, or days that don't fit the note's date (typed by hand:
@@ -155,7 +159,7 @@ How it works, and what is changed by hand, is in `README.md`.
   the Sunday Carvery on The Albatross, Colin's offer on the Pro Shop page. A tap opens the poster large; not in Photos. Each goes
   after its `to`: the carvery with the winter hours (`WINTER_TO`), the offer on 31 January 2027, a stand-in. Colin's Christmas
   gift voucher poster was left out as out of date (the owner).
-  `PROMO.stock` (the owner, 31 Dec 2026) is one "In Stock" card under In the shop, so lessons and the offer stay first: the
+  `PROMO.stock` (the owner, 31 Dec 2026) is one "In Stock" card under In The Shop, so lessons and the offer stay first: the
   Spider Tour-X putters (off after 31 March 2027, a stand-in) and Ryder Cup 2027 (off after it ends, 19 September 2027).
   `tn` is a closer cut for the small picture, `m` a second photo after a tap. The Ryder Cup poster first sent had the 2025
   badge, so the owner sent two photos with the 2027 one: never put the 2025 badge up. The words name no item, as what's
@@ -175,7 +179,7 @@ How it works, and what is changed by hand, is in `README.md`.
   people who aren't techie: "fingerprint, face or PIN", not "biometric". The app never sees a password. "Membership number" is
   the owner's name for BRS's first box; BRS turns away automatic visitors, so its page can't be read from here.
 - `ALBUMS` (the owner, 31 Dec 2026): photos the owner sends of one club day, under their own heading, first in Photos under Club
-  days; the photos from the notes come after, as "From the club notes". They stay for good (photos from the notes go when the
+  Days; the photos from the notes come after, as "From The Club Notes". They stay for good (photos from the notes go when the
   notes do). The Past Captains & Presidents Day 2026 is the first: 10 of the 12 sent (one was blurred, one grainy), all
   brightened a little in the same way and nothing else changed. No second News story, as the notes of 12 October tell it
   (`post`: "Read about it" opens them while they're in the app; `skip` keeps their copy of the group photo out of Photos).
