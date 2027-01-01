@@ -131,7 +131,11 @@ How it works, and what is changed by hand, is in `README.md`.
   today" (the Race's exact last day isn't known, so it reads "Play any day"). While the club website has no list with games to
   come, one line says next year's lists will show, with "Show the 2026 list" as a link: no Gents and Ladies buttons over nothing.
   They come back by themselves with the new list.
-- "This Week At The Club" on Fixtures (the owner, 31 Dec 2026), under Book A Tee Time and over Coming Up: read by the app from
+- Fixtures' first screen (the owner, 1 Jan 2027: the advert must show on it, as it is easier to sell there): two short cards (On Now
+  first, then Coming Up), Book A Tee Time, then the advert, all without scrolling. The rest of each card (the Race's line; the Lions
+  Club's days, price and buttons) opens with "More Details" (`op` keeps it open when the page is drawn again). Any third card and
+  This Week At The Club go under the advert. `gone` on an `ONNOW` line takes it away before its last day.
+- "This Week At The Club" on Fixtures (the owner, 31 Dec 2026), under the advert: read by the app from
   the newest club notes, nothing typed in. Each note since July 2026 ends with a heading "This week's events:" and short lists
   under Mixed, Ladies and Gents: `weekList()` reads them, `week()` picks what still counts. The club's own words, with the days
   lifted out in gold. A line goes after its last day; one with no days, or days that don't fit the note's date (typed by hand:
@@ -178,7 +182,7 @@ How it works, and what is changed by hand, is in `README.md`.
   ADVERTISE HERE and "Contact: +353 58 43216" (the owner: +353, to reach people outside Ireland too; a tap rings it), on
   four pages, best first: Home under today's list, Fixtures under
   Book A Tee Time, Club Notes under the top story, Green Fees under Book A Tee Time. Never more than one on a page, always
-  after the club's own button or story (on Fixtures it is last when nothing above it is on now), and not on the Driving Range
+  after the club's own button or story, and not on the Driving Range
   page, whose three main sponsors are there. A dark green one, as in the GAA app, was shown and not chosen: it looked like a
   booking button. The class isn't called "ad", as ad blockers hide that. A sold advert keeps the "Advertisement" label: the
   advertiser's own picture and link, no ad network. Green Fees has the Park Hotel's Play & Stay, so no rival hotel there.
