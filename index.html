@@ -40,7 +40,6 @@ img{display:block;max-width:100%}
 .bar>div{display:flex;align-items:center;gap:6px;min-height:56px;padding:0 16px 0 6px}
 .bar .bk{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--brown)}
 .bar b,.bar h1{flex:1;font-size:20px;font-weight:700;color:var(--brown);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar .top>:first-child{padding-left:10px}
 .bar a{display:grid;place-items:center;width:48px;height:48px;flex:none;margin-right:-10px}
 .bar img{height:38px;width:auto}
 
@@ -812,8 +811,8 @@ function draw(keep){
  const [k,a]=route(),pg=PAGES[k],y=scrollY,M=$('main'),SL='.gal,.strip,.chips',FO='a,button,summary',all=s=>[...M.querySelectorAll(s)];
  const was=keep===true&&{g:all(SL).map(e=>e.scrollLeft),o:all('details').map(e=>e.open),f:all(FO).indexOf(document.activeElement),t:document.activeElement?.textContent};
  $('bar').hidden=k==='home';
- const top=['photos','fixtures','news','more'].includes(k),T=top?'h1':'b';
- $('bar').innerHTML=k==='home'?'':`<div class="${top?'top':''}">${top?'':`<button class="bk" data-back aria-label="Back">${ic('back')}</button>`}<${T}>${pg.title}</${T}><a href="#/" aria-label="Home"><img src="${window.PREVIEW?window.PREVIEW.gold:'icons/swan-gold.png'}" alt="" width="28" height="38"></a></div>`;
+ const T=['photos','fixtures','news','more'].includes(k)?'h1':'b'; // these four have no heading of their own under the bar
+ $('bar').innerHTML=k==='home'?'':`<div><button class="bk" data-back aria-label="Back">${ic('back')}</button><${T}>${pg.title}</${T}><a href="#/" aria-label="Home"><img src="${window.PREVIEW?window.PREVIEW.gold:'icons/swan-gold.png'}" alt="" width="28" height="38"></a></div>`;
  M.innerHTML=pg.html(a);after?.();tip();peek();watchAds();
  for(const i of all('img'))i.addEventListener('error',()=>{if(i.className==='tm'||i.closest('.gi'))return i.replaceWith(i.closest('.tile')?Object.assign(document.createElement('b'),{textContent:i.alt}):i.alt);dead.add(i.src);(i.closest('.ph')||i).remove()},{once:true});
  for(const t of document.querySelectorAll('[data-t]'))t.dataset.t===pg.tab?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current');

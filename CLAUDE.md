@@ -43,6 +43,8 @@ How it works, and what is changed by hand, is in `README.md`.
   has had hidden spam (also words 1px high or wide, or all but see-through). Share on a note that has since dropped off
   the list of 20 (it stays open) still shares it, from the heading and link on the page.
 - Prices are matched to the green fees table's own headings, not to the order of its columns; membership shows one year only.
+- Every page but Home has the back arrow at the top left, the bottom bar's pages too (the owner looked for it on Fixtures and
+  Club Notes, 1 Jan 2027; iPhones have no Back button of their own). It goes back a page, or to Home if there's none before.
 - The phone's Back closes a photo or the booking box: `pop()` gives each its own history entry, and `depth` (kept in
   `history.state.d`) tells the app's own arrow whether there's a page to go back to. Taps within 0.35 seconds of a pop-up
   opening or closing, or of a new page opening, are ignored: a double tap on Book, or on Pro Shop & Lessons, used to ring
