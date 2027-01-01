@@ -176,7 +176,8 @@ How it works, and what is changed by hand, is in `README.md`.
   the owner: add each to `SPONSORS` in its place, with its two pictures. Kereen (the owner, 1 Jan 2027) has a half-size sign, so it is
   shown half the width (`half:1`, 720 x 638) and comes after all the main ones, whatever its name; the next half-size one goes
   beside it. So the heading is "Our Range Sponsors", no longer "Our Main Sponsors".
-  "See Our Range Sponsors", under Directions at the top of the page, goes straight down to them (the owner: they got lost at the foot).
+  "See Our Range Sponsors", at the top of the page over Directions, goes straight down to them (the owner: they got lost at the
+  foot). The owner took "Call for bucket prices" off: no need of it.
 - Two pictures from the club's Facebook page (the owner, 31 Dec 2026). "Play. Practice. Improve." (`photos/range-play.webp`) is on
   the Driving Range page over "See every shot", cut to a band with its words showing; not on Home's tile, which has words of its
   own. The Race to St Patrick's Day poster (`photos/race-st-patricks.webp`) is small on its card on Fixtures, as
