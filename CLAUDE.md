@@ -146,14 +146,14 @@ How it works, and what is changed by hand, is in `README.md`.
   30 Dec 2026).
 - Posts from the club's Facebook page that never went on the club website (`OWN`; the owner, 31 Dec 2026): typed in by hand, each
   under the date it was posted, among the club notes on News and Home. The club's own words, without emojis and hashtags; the
-  headline is ours. Pictures go in `photos/notes/` with a small copy (`-s`, 760 high), and are kept out of Photos (cards and
+  headline is ours, with a capital on each word (the owner, 1 Jan 2027; the website's own headlines stay as written). Pictures go in `photos/notes/` with a small copy (`-s`, 760 high), and are kept out of Photos (cards and
   posters). A post drops off the list once it is older than the oldest club note there, but its link still opens it. Share sends
   the app's own link (`#/story/900001`), as there is no page on the club website. Never use an id twice. The newest story is the
   large one, and shows only a wide band from the middle of its picture: `y` moves the band when that cuts off the picture's
   words (0 the top, 100 the foot; the club's New Year card has 8).
   These posts have no list of links to their headings, as the website's notes do. The Captain's New Year message (1 Jan 2027, sent by
   the owner) is one, with a course photo copied from `photos/`, set closer together
-  (`tight`; the owner found it very long), its headline with a capital on each word (the owner).
+  (`tight`; the owner found it very long).
 - The Albatross set for Christmas (`videos/albatross-christmas.mp4`; the owner, 1 Jan 2027): on Bar & Restaurant under Parties &
   Gatherings, silent (it had music), shown by itself from October to January, when Christmas parties are booked and held.
 - Santa At The Christmas Scramble (Photos, `ALBUMS`; the owner, 1 Jan 2027): 19 photos lifted from the Santa video, 720 wide, cut above
