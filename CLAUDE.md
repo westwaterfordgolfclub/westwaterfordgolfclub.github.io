@@ -184,8 +184,8 @@ How it works, and what is changed by hand, is in `README.md`.
   ADVERTISE HERE and "Contact: +353 58 43216" (the owner: +353, to reach people outside Ireland too; a tap rings it), on
   four pages, best first: Home under today's list, Fixtures under
   Book A Tee Time, Club Notes under the top story, Green Fees under Book A Tee Time. Never more than one on a page, always
-  after the club's own button or story, and not on the Driving Range
-  page, whose sponsors are there. A dark green one, as in the GAA app, was shown and not chosen: it looked like a
+  after the club's own button or story. The Driving Range page has only a half-size one (`hire(' half')`; the owner, 1 Jan 2027),
+  in the gap beside a half-size sponsor's sign: it goes by itself when a second half-size sponsor fills the gap. A dark green one, as in the GAA app, was shown and not chosen: it looked like a
   booking button. The class isn't called "ad", as ad blockers hide that. A sold advert keeps the "Advertisement" label: the
   advertiser's own picture and link, no ad network. Green Fees has the Park Hotel's Play & Stay, so no rival hotel there.
   GitHub allows adverts so long as they aren't what the site is mainly for: read its rules again before adding more.
