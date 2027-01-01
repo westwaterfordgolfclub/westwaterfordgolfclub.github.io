@@ -60,7 +60,8 @@ How it works, and what is changed by hand, is in `README.md`.
   30 Dec 2026, after trying the name on a white strip above a bare photo). Keep the buttons off the photo.
   Phones under 400px wide drop the flag on that Book button so the words fit.
   Below the photo tiles, the club notes come before the strip of photos.
-- The bottom bar is Home, Photos, Fixtures, News, More, with Fixtures in the green in the middle (the owner, 30 Dec 2026,
+- The bottom bar is Home, Photos, Fixtures, Notes (it read News until 1 Jan 2027: the page is the club notes; its address
+  is still `#/news`, and the count's names keep theirs), More, with Fixtures in the green in the middle (the owner, 30 Dec 2026,
   in place of Book: Home already has Book A Tee Time, and what's on is what people look for). Booking is on Home, Golf
   course, Green fees, Fixtures and More. The page you're on is a soft green tile with a gold line under it (the owner,
   30 Dec 2026: a thin gold line alone was easy to miss beside the green Fixtures button). The tile is drawn behind the
