@@ -151,6 +151,8 @@ How it works, and what is changed by hand, is in `README.md`.
   the app's own link (`#/story/900001`), as there is no page on the club website. Never use an id twice. The newest story is the
   large one, and shows only a wide band from the middle of its picture: `y` moves the band when that cuts off the picture's
   words (0 the top, 100 the foot; the club's New Year card has 8).
+- The Albatross set for Christmas (`videos/albatross-christmas.mp4`; the owner, 1 Jan 2027): on Bar & Restaurant under Parties &
+  Gatherings, silent (it had music), shown by itself from October to January, when Christmas parties are booked and held.
 - Santa At The Christmas Scramble (Photos, `ALBUMS`; the owner, 1 Jan 2027): 19 photos lifted from the Santa video, 720 wide, cut above
   its caption (one was left out, with Santa half out of it). `hs` is each photo's height, as they differ.
 - Videos (the owner, 1 Jan 2027): a post in `OWN` with `vid` shows its first picture with "Watch The Video"; a tap plays it there
