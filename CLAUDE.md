@@ -166,6 +166,15 @@ How it works, and what is changed by hand, is in `README.md`.
   booking button. The class isn't called "ad", as ad blockers hide that. A sold advert keeps the "Advertisement" label: the
   advertiser's own picture and link, no ad network. Green Fees has the Park Hotel's Play & Stay, so no rival hotel there.
   GitHub allows adverts so long as they aren't what the site is mainly for: read its rules again before adding more.
+- The count (GoatCounter; the owner, 1 Jan 2027, to show advertisers): the club's own account, `westwaterfordgolfclub`, apart
+  from the Munster GAA one; the owner holds the login. Numbers at https://westwaterfordgolfclub.goatcounter.com. No cookies,
+  nothing personal, nothing to see in the app. It counts each page by its own name (`look()`; not the staff page), the app
+  opened from the home screen, and for each advert `advert-home-seen` (half of it on screen for a full second) and
+  `advert-home-tapped`, and the same for fixtures, club-notes and green-fees. GoatCounter counts one person once for each in
+  8 hours, tells people apart by their connection and browser, and some phones block it, so the numbers run a little low.
+  Back in the app after half an hour counts as looking again. Keep the names as they are, or the months can't be compared.
+  `goatcounter.js` is GoatCounter's own script, kept here so no other website's code runs on the page; it is left out of
+  `FILES` in `sw.js` on purpose (an ad blocker that stops it would stop the app saving itself for no signal).
 - `PROMO` (the owner, 31 Dec 2026): cards from posters the owner sends, in the Fixtures cards' style, under the booking button:
   the Sunday Carvery on The Albatross, Colin's offer on the Pro Shop page. A tap opens the poster large; not in Photos. Each goes
   after its `to`: the carvery with the winter hours (`WINTER_TO`), the offer on 31 January 2027, a stand-in. Colin's Christmas
@@ -281,5 +290,6 @@ How it works, and what is changed by hand, is in `README.md`.
 
 ## Testing
 
+Block goatcounter.com in every test, and in any look at the live app, so tests are never counted (localhost never is).
 Playwright with a local web server, with westwaterfordgolf.com, the Firebase database and googleapis.com mocked: never write to
 the real `/course` in a test. The rules and sign-in can be tried on Google's Firebase emulator (`firebase-tools` 14). `?today=YYYY-MM-DD` sets the date on localhost only.

@@ -790,6 +790,18 @@ const tipDone=()=>{hush();tipOff=true;store.set('ww-tip',1);tip()}; // hush: a d
 
 /* ---------- moving about ---------- */
 let cur=null,fwd=true,installEv=null,after=null,depth=0,dead=new Set();const pos={}; // depth: how many pages back the app itself can go; dead: photos on this page that couldn't be loaded
+/* the count (GoatCounter, the club's own account): no cookies, nothing personal. Each page looked at, the app opened from the home screen, and each advert
+   seen (half of it on screen for a second) or tapped. One person counts once for each in 8 hours. The staff page isn't counted. Nothing waits for it, and nothing is lost without it */
+window.goatcounter={no_onload:true,no_events:true};
+let gone=0,opened=false;const waiting=[],adsSeen=new Set(),NAMES={home:'Home',news:'Club Notes',story:'A Club Note, Opened',more:'More'},
+ count=v=>{try{window.goatcounter.count?window.goatcounter.count(v):waiting.length<20&&waiting.push(v)}catch{}},
+ advert=(k,did)=>count({path:'advert-'+nameOf(k).toLowerCase().replace(/ /g,'-')+'-'+did.toLowerCase(),title:`Advert On ${nameOf(k)}: ${did}`,event:true}),
+ nameOf=k=>NAMES[k]||PAGES[k].title,
+ look=()=>{const [k,a]=route(),s=k==='sponsor'&&SPONSORS.find(x=>x.id===a);if(k==='status')return;count({path:k==='home'?'/':'/'+k+(s?'/'+s.id:''),title:nameOf(k)+(s?': '+s.n.replace('&amp;','&'):'')});if(!opened){opened=true;if(added())count({path:'opened-from-home-screen',title:'Opened From The Home Screen',event:true})}},
+ adEye='IntersectionObserver'in window&&new IntersectionObserver(L=>{for(const{target:x,isIntersecting:on}of L){clearTimeout(x.t);if(on)x.t=setTimeout(()=>{const k=route()[0];if(document.hidden||!x.isConnected||adsSeen.has(k)||$('lb').open||$('book').open)return;adsSeen.add(k);advert(k,'Seen')},1000)}},{threshold:.5,rootMargin:'-58px 0px -62px 0px'}),
+ watchAds=()=>{if(adEye){adEye.disconnect();for(const x of document.querySelectorAll('.hire'))adEye.observe(x)}},
+ loadCount=()=>{if(window.PREVIEW||window.goatcounter.count)return;const s=document.createElement('script');s.src='goatcounter.js';s.dataset.goatcounter='https://westwaterfordgolfclub.goatcounter.com/count';s.onload=()=>{for(const v of waiting.splice(0))count(v)};s.onerror=()=>s.remove();document.head.append(s)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return gone=Date.now();if(gone&&Date.now()-gone>18e5){opened=false;adsSeen.clear();look()}watchAds()}); // back after half an hour: looked at again
 const route=()=>{const [p,a]=location.hash.replace(/^#\/?/,'').split('/');return Object.keys(PAGES).includes(p)?[p,a]:['home']};
 function draw(keep){
  shown=today();cSeen=cNow();dead=new Set();after=null;sets=[];
@@ -798,13 +810,13 @@ function draw(keep){
  $('bar').hidden=k==='home';
  const top=['photos','fixtures','news','more'].includes(k),T=top?'h1':'b';
  $('bar').innerHTML=k==='home'?'':`<div class="${top?'top':''}">${top?'':`<button class="bk" data-back aria-label="Back">${ic('back')}</button>`}<${T}>${pg.title}</${T}><a href="#/" aria-label="Home"><img src="${window.PREVIEW?window.PREVIEW.gold:'icons/swan-gold.png'}" alt="" width="28" height="38"></a></div>`;
- M.innerHTML=pg.html(a);after?.();tip();peek();
+ M.innerHTML=pg.html(a);after?.();tip();peek();watchAds();
  for(const i of all('img'))i.addEventListener('error',()=>{if(i.className==='tm')return i.replaceWith(i.closest('.tile')?Object.assign(document.createElement('b'),{textContent:i.alt}):i.alt);dead.add(i.src);(i.closest('.ph')||i).remove()},{once:true});
  for(const t of document.querySelectorAll('[data-t]'))t.dataset.t===pg.tab?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current');
  document.title=(pg.title?pg.title+' | ':'')+'West Waterford Golf Club';
  if(was){all(SL).forEach((e,i)=>e.scrollLeft=was.g[i]||0);all('details').forEach((e,i)=>e.open=!!was.o[i]);const f=all(FO)[was.f];if(f&&f.textContent===was.t)f.focus({preventScroll:true});scrollTo(0,y)}
 }
-function go(){const h=location.hash||'#/';if(h===cur)return;if(history.state?.d==null)history.replaceState({d:cur===null?0:depth+1},'');depth=history.state.d;came=cur===null?0:performance.now()+350;cur=h;draw();scrollTo(0,fwd?0:pos[h]||0);$('main').focus({preventScroll:true});fwd=false}
+function go(){const h=location.hash||'#/';if(h===cur)return;if(history.state?.d==null)history.replaceState({d:cur===null?0:depth+1},'');depth=history.state.d;came=cur===null?0:performance.now()+350;cur=h;draw();look();scrollTo(0,fwd?0:pos[h]||0);$('main').focus({preventScroll:true});fwd=false}
 addEventListener('scroll',()=>{if(cur!==null)pos[cur]=scrollY},{passive:true});
 addEventListener('popstate',()=>{for(const i of['lb','book'])if($(i).open)$(i).close();if(history.state?.pop)return history.back();go()}); // an entry left by a closed pop-up is stepped over
 addEventListener('hashchange',go);
@@ -819,7 +831,7 @@ let quiet=0,came=0;const hush=()=>quiet=performance.now()+350;
 addEventListener('click',e=>{if(e.detail&&(performance.now()<quiet||performance.now()<came&&e.target.closest('#main')&&!e.target.closest('.lock'))){e.preventDefault();e.stopPropagation()}},true);
 function pop(L){
  const id=Date.now();hush();L.showModal();history.pushState({pop:id,d:depth},'');
- L.onclose=()=>{hush();const back=()=>{if(history.state?.pop===id)history.back()};if(L.out)setTimeout(back,600);else back();L.out=false;if(stale)redraw()}; // out: a link to the phone or another site was tapped, so let it open first
+ L.onclose=()=>{hush();watchAds();const back=()=>{if(history.state?.pop===id)history.back()};if(L.out)setTimeout(back,600);else back();L.out=false;if(stale)redraw()}; // out: a link to the phone or another site was tapped, so let it open first
 }
 
 /* photos full screen */
@@ -860,6 +872,7 @@ function openLogin(){
 document.addEventListener('click',e=>{
  const q=s=>e.target.closest(s);let x;
  if(q('.lock')||q('.bar a[href="#/"]')){const n=Date.now();taps=n-tapAt<1200?taps+1:1;tapAt=n;if(taps>=10){taps=0;quiet=performance.now()+1000;fwd=true;location.hash='#/status';return}}
+ if(q('.hire'))advert(route()[0],'Tapped');
  if(x=q('[data-st]'))return stTap(x);
  if(q('a[href^="#/"]')){fwd=true;const a=q('a[href^="#/"]');if($('lb').open){e.preventDefault();$('lb').close();history.replaceState({d:depth+1},'',a.getAttribute('href'));go();return}
   if(a.getAttribute('href')===(location.hash||'#/')){e.preventDefault();scrollTo({top:0,behavior:calm()});fwd=false}else if(a.getAttribute('href')==='#/photos')PAGES.photos.g='all';return}
@@ -892,8 +905,8 @@ setTimeout(()=>{tipReady=true;tip()},2500); // once the page is on screen
  const at0=cur;let moved=false;for(const e of['pointerdown','wheel','keydown'])addEventListener(e,()=>moved=true,{once:true,passive:true});
  if(!seed)try{seed=await get('seed.json')}catch{}
  if(usable(seed)){LOCAL=seed.imgs||{};if(!notes.length||(seed.at||'')>(D.at||''))D=seed;for(const k in seed.pages)if(!read(k))D.pages[k]=seed.pages[k]}
- ready=true;readNotes();if(cur===null)go();else redraw();if(was&&!moved&&cur===at0&&scrollY<was){scrollTo(0,was);document.fonts?.ready.then(()=>{if(!moved&&cur===at0)scrollTo(0,was)})}refresh();
- addEventListener('online',()=>{if(dead.size)redraw();readCourse(0);refresh()});document.addEventListener('visibilitychange',()=>{if(!document.hidden){
+ ready=true;readNotes();if(cur===null)go();else redraw();if(was&&!moved&&cur===at0&&scrollY<was){scrollTo(0,was);document.fonts?.ready.then(()=>{if(!moved&&cur===at0)scrollTo(0,was)})}refresh();loadCount();
+ addEventListener('online',()=>{loadCount();if(dead.size)redraw();readCourse(0);refresh()});document.addEventListener('visibilitychange',()=>{if(!document.hidden){
   if(Date.now()-born>432e5&&navigator.onLine!==false&&!$('lb').open&&!$('book').open&&route()[0]!=='status')return location.reload(); // left in the phone's app switcher for over 12 hours: pick up a new version
   if(cOld()){cChk=true;cChkAt=Date.now();readCourse(0)}else readCourse();refresh();peek();if(shown!==today())redraw();else{cDraw();stTime()}}});
  setInterval(()=>{if(!document.hidden){cDraw();stTime();peek()}},1e4);

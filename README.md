@@ -17,4 +17,6 @@ A photo set to 0 under `imgs` in `seed.json` is left out (none are at present).
 **Going live:** change `VERSION` in `sw.js` each time, so phones pick up the new files. A photo that is replaced needs a new
 file name: phones keep the photos they already have.
 
+Visitor count: GoatCounter, no cookies, nothing personal. `goatcounter.js` is its own script (ISC licence).
+
 Font: Alegreya Sans, SIL Open Font License.
