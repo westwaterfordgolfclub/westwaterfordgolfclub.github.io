@@ -755,7 +755,7 @@ ${f.map((x,i)=>`<section><h2>${x.y} Society Rates</h2>${rows(x.s.map(r=>[r.d.rep
 ${faq([['How big can a group be?','Groups of all sizes. Contact the club to confirm.'],['Can we eat after the round?','Yes, The Albatross looks after food and drinks.'],['Can we have practice and a competition?','Yes. Tell the Pro Shop what you’d like and they will help you plan it.']])}</div>`}},
 
 food:{title:'Bar & Restaurant',html(){const t=today(),w=t<=WINTER_TO,sp=SPECIAL.filter(x=>t<=x.to);
- return`${gal('restaurant','clubhouse','clubhouse-top')}<div class="pg"><section><h1>The Albatross</h1><p class="lead">Restaurant and bar at the clubhouse, run by chef Athula KuruppuAchchige, who has over 32 years of international cooking behind him.</p><a class="btn" href="${TEL}">${ic('tel')}Book a table: ${TELT}, option 3</a></section>${promo('food')}
+ return`${gal('restaurant','clubhouse','clubhouse-top')}<div class="pg"><section><h1>The Albatross</h1><p class="lead">Restaurant and bar at the clubhouse, run by chef Athula KuruppuAchchige.</p><a class="btn" href="${TEL}">${ic('tel')}Book a table: ${TELT}, Option 3</a></section>${promo('food')}
 <section><h2>${w?'Winter Hours':'Opening Hours'}</h2>${w?rows([...sp.map(x=>[`${day(x.from,{day:'numeric',month:'short'})} to ${day(x.to,{day:'numeric',month:'short'})}`,x.txt.replace('Open from','From')+' daily']),['Monday and Tuesday','Closed'],['Wednesday to Friday','12 noon to 9pm'],['Saturday and Sunday','11am to 9pm']]):'<p>Please call for today’s hours.</p>'}</section>
 <section class="box"><h3>Parties &amp; Gatherings</h3><p>There is space for celebrations of every kind, five minutes from Dungarvan.</p>${/-(01|1[0-2])-/.test(t)?`<div class="txt"><button class="vid" data-vid="videos/albatross-christmas.mp4"><img src="photos/albatross-christmas.webp" alt="The Albatross set for Christmas parties" width="1024" height="576" loading="lazy"><b>See It Set For Christmas</b></button></div>`:''}${call('Call about an event')}</section></div>`}},
 
@@ -791,7 +791,7 @@ status:{title:'Course Status',html(){after=()=>{if(!ST.msg&&!ST.busy)Object.assi
 
 contact:{title:'Contact & Directions',html(){
  return`${gal('clubhouse-top','clubhouse-air')}<div class="pg"><section><h1>Find Us</h1><p class="lead">Coolcormuck Valley, Dungarvan, Co. Waterford, X35 YP77. Five minutes from Dungarvan town.</p><div class="acts2"><a class="btn" href="${MAPS}" target="_blank" rel="noopener">${ic('pin')}Directions</a>${call()}${emailb(MAIL.replace('@','@<wbr>'),'Enquiry')}</div></section>
-<section><h2>Who To Ask For</h2>${rows([['Tee times, lessons and hire','Pro Shop, '+TELT],['A table at The Albatross',TELT+', option 3']])}</section><section><h2>Follow The Club</h2>${social()}</section></div>`}}
+<section><h2>Who To Ask For</h2>${rows([['Tee times, lessons and hire','Pro Shop, '+TELT],['A table at The Albatross',TELT+', Option 3']])}</section><section><h2>Follow The Club</h2>${social()}</section></div>`}}
 };
 
 /* ---------- a tip to add the app to the home screen ---------- */
