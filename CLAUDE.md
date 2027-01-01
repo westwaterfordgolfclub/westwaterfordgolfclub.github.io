@@ -201,6 +201,10 @@ How it works, and what is changed by hand, is in `README.md`.
   Back in the app after half an hour counts as looking again. Keep the names as they are, or the months can't be compared.
   `goatcounter.js` is GoatCounter's own script, kept here so no other website's code runs on the page; it is left out of
   `FILES` in `sw.js` on purpose (an ad blocker that stops it would stop the app saving itself for no signal).
+- The Golf Societies 2027 poster (`photos/societies-2027.webp`; the owner, 1 Jan 2027) is on Societies & Corporate under the two
+  buttons, full size so it can be read without a tap, until 30 September 2027 (a stand-in). The "organiser goes free" offer was
+  taken off it (it ended with 2026), and its prices marked "*Monday to Friday prices": the list under it, from the club website,
+  has the weekend price.
 - `PROMO` (the owner, 31 Dec 2026): cards from posters the owner sends, in the Fixtures cards' style, under the booking button:
   the Sunday Carvery on The Albatross, Colin's offer on the Pro Shop page. A tap opens the poster large; not in Photos. Each goes
   after its `to`: the carvery with the winter hours (`WINTER_TO`), the offer on 31 January 2027, a stand-in. Colin's Christmas
