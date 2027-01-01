@@ -72,8 +72,9 @@ How it works, and what is changed by hand, is in `README.md`.
 - Page headings have a capital on each word, small words too, and "&" for "and", which keeps them shorter: "Club Notes",
   "Contact & Directions" (the owner, 31 Dec 2026). That is the bar at the top of each page, the page's own name under it,
   and Club Notes and Find Us on Home. The buttons on More, every Book A Tee Time and Members' Login button, the booking
-  box's title and the Pro Shop line in Home's list are in the same style, so each says the same as what it opens.
-  Not the headings inside a page ("Winter hours") or the headlines of notes.
+  box's title, the Green Fees button on Golf Course and the Pro Shop line in Home's list are in the same style, so each
+  says the same as what it opens. Not the headings inside a page ("Winter hours"), the headlines of notes, or buttons
+  that are short instructions ("Call the Pro Shop", "See all photos").
 - Today's list shows every day: the driving range, the restaurant, and Pro Shop & Lessons with "Colin O'Gorman, PGA
   Professional" small underneath and "Book A Lesson" level with the middle of the two lines; then the competitions on now
   (`ONNOW`; `home` is a shorter wording for this list). The club website gives no opening hours for the Pro Shop: they go

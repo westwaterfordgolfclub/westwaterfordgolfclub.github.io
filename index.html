@@ -694,7 +694,7 @@ ${faq([['Can I pay in instalments?','Yes, membership can be paid in monthly inst
 
 course:{title:'Golf Course',html(){
  const T=[['Blue',6736,'#2f62a8'],['White',6432,'#fff'],['Yellow',5965,'#efc832'],['Red',5383,'#bd3a32']];
- return`${gal('hills','brickey','bunker','12th','redtree','18th','lake','2nd')}<div class="pg"><section><h1>The Course</h1><p class="lead">Eighteen holes of parkland by Eddie Hackett. The river Brickey threatens a few of the back nine, and the Comeragh and Knockmealdown mountains stand behind the front half.</p><div class="acts2">${bookb()}<a class="btn line" href="#/fees">Green fees</a></div></section>
+ return`${gal('hills','brickey','bunker','12th','redtree','18th','lake','2nd')}<div class="pg"><section><h1>The Course</h1><p class="lead">Eighteen holes of parkland by Eddie Hackett. The river Brickey threatens a few of the back nine, and the Comeragh and Knockmealdown mountains stand behind the front half.</p><div class="acts2">${bookb()}<a class="btn line" href="#/fees">Green Fees</a></div></section>
 <section><h2>Par 73, four sets of tees</h2><ul class="tee">${T.map(([n,y,c])=>`<li><span>${n}</span><i style="--c:${c};--w:${(y/6736*100).toFixed(1)}%"></i><b>${y.toLocaleString('en-IE')} yds</b></li>`).join('')}</ul></section>
 <section><h2>Course layout</h2>${pic('map',addSet([P.map]),'').replace('style="','style="aspect-ratio:900/527;')}<p class="note">Tap the map, then turn your phone on its side to see it larger.</p></section>
 <section><blockquote>There are certain courses which sum up the beauty and peacefulness of the Irish landscape, and few do it better than West Waterford.<footer>Destination Golf Ireland, 2023</footer></blockquote></section>
