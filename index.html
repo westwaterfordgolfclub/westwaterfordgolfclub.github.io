@@ -609,7 +609,7 @@ const mail=(sub,body='')=>`mailto:${MAIL}?subject=${encodeURIComponent(sub)}${bo
 const call=(t='Call '+TELT)=>`<a class="btn line" href="${TEL}">${ic('tel')}${t}</a>`;
 const emailb=(t,sub,body)=>`<a class="btn line" href="${esc(mail(sub,body))}">${ic('mail')}${t}</a>`;
 // a space for an advert: one to a page, always after the club's own button or story
-const hire=()=>`<a class="hire" href="${TEL}" aria-label="Advertisement. Advertise here. Contact ${TELT}"><img src="icons/swan-gold.png" alt="" width="292" height="398"><div><small>Advertisement</small><b>ADVERTISE HERE</b><span>Contact <i>${TELT}</i></span></div></a>`;
+const hire=(n=TELT.replace('0','+353 '))=>`<a class="hire" href="${TEL}" aria-label="Advertisement. Advertise here. Contact ${n}"><img src="icons/swan-gold.png" alt="" width="292" height="398"><div><small>Advertisement</small><b>ADVERTISE HERE</b><span>Contact: <i>${n}</i></span></div></a>`;
 const bookb=(c='')=>`<button class="btn ${c}" data-book>${ic('flag')}Book A Tee Time</button>`;
 const ext=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
 const arw=n=>`<i class="go">${ic(n)}</i>`; // the arrow at the end of a line in a list: 'next' opens a page, 'out' leaves the app

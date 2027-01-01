@@ -158,7 +158,8 @@ How it works, and what is changed by hand, is in `README.md`.
   own. The Race to St Patrick's Day poster (`photos/race-st-patricks.webp`) is small on its card on Fixtures, as
   the Lions Club one is: `img` and `more` on an `ONNOW` line do this. A tap opens either large. Neither is in Photos.
 - Spaces for adverts (`hire()`; the owner, 1 Jan 2027): one pale card with a dashed gold edge, the swan, "Advertisement",
-  ADVERTISE HERE and "Contact 058 43216" (a tap rings it), on four pages, best first: Home under today's list, Fixtures under
+  ADVERTISE HERE and "Contact: +353 58 43216" (the owner: +353, to reach people outside Ireland too; a tap rings it), on
+  four pages, best first: Home under today's list, Fixtures under
   Book A Tee Time, Club Notes under the top story, Green Fees under Book A Tee Time. Never more than one on a page, always
   after the club's own button or story (on Fixtures it is last when nothing above it is on now), and not on the Driving Range
   page, whose three main sponsors are there. A dark green one, as in the GAA app, was shown and not chosen: it looked like a
