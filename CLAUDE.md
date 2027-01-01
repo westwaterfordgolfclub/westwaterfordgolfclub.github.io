@@ -157,6 +157,14 @@ How it works, and what is changed by hand, is in `README.md`.
   the Driving Range page over "See every shot", cut to a band with its words showing; not on Home's tile, which has words of its
   own. The Race to St Patrick's Day poster (`photos/race-st-patricks.webp`) is small on its card on Fixtures, as
   the Lions Club one is: `img` and `more` on an `ONNOW` line do this. A tap opens either large. Neither is in Photos.
+- Spaces for adverts (`hire()`; the owner, 1 Jan 2027): one pale card with a dashed gold edge, the swan, "Advertisement",
+  ADVERTISE HERE and "Contact 058 43216" (a tap rings it), on four pages, best first: Home under today's list, Fixtures under
+  Book A Tee Time, Club Notes under the top story, Green Fees under Book A Tee Time. Never more than one on a page, always
+  after the club's own button or story (on Fixtures it is last when nothing above it is on now), and not on the Driving Range
+  page, whose three main sponsors are there. A dark green one, as in the GAA app, was shown and not chosen: it looked like a
+  booking button. The class isn't called "ad", as ad blockers hide that. A sold advert keeps the "Advertisement" label: the
+  advertiser's own picture and link, no ad network. Green Fees has the Park Hotel's Play & Stay, so no rival hotel there.
+  GitHub allows adverts so long as they aren't what the site is mainly for: read its rules again before adding more.
 - `PROMO` (the owner, 31 Dec 2026): cards from posters the owner sends, in the Fixtures cards' style, under the booking button:
   the Sunday Carvery on The Albatross, Colin's offer on the Pro Shop page. A tap opens the poster large; not in Photos. Each goes
   after its `to`: the carvery with the winter hours (`WINTER_TO`), the offer on 31 January 2027, a stand-in. Colin's Christmas

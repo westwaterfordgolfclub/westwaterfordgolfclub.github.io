@@ -106,6 +106,8 @@ blockquote footer{margin-top:8px;font-size:17px;color:var(--soft);font-weight:40
 .gal .ph{flex:0 0 89%;aspect-ratio:16/9;scroll-snap-align:start}
 .gal .ph:only-child{flex-basis:100%}
 @media(min-width:620px){.gal .ph{flex-basis:66%;aspect-ratio:3/2}}
+/* a space for an advert (hire): its class isn't called "ad", as ad blockers hide that */
+.hire{display:flex;align-items:center;gap:16px;padding:13px 16px;border-radius:10px;background:#faf5ea;border:2px dashed var(--gold);color:var(--brown);text-decoration:none}.hire img{flex:none;width:auto;height:66px}.hire div{display:grid;gap:3px}.hire small{font-size:13px;line-height:1.1;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}.hire b{font-size:25px;line-height:1.05;font-weight:800;letter-spacing:.03em}.hire span{font-size:17px;line-height:1.2}.hire i{font-style:normal;font-weight:700;color:var(--golddeep);white-space:nowrap}.today+.hire{margin:14px 16px 12px}@media(max-width:359px){.hire{gap:13px}.hire b{font-size:22.5px}}
 .pg{padding:22px 16px 34px;display:grid;gap:26px}
 .pg>section{display:grid;gap:12px}
 h1 .tm{display:block;width:100%;max-width:340px;height:auto;margin:4px 0 5px}
@@ -606,6 +608,8 @@ const gal=(...ns)=>{const s=addSet(ns.map(n=>P[n]));return`<div class="gal">${ns
 const mail=(sub,body='')=>`mailto:${MAIL}?subject=${encodeURIComponent(sub)}${body?'&body='+encodeURIComponent(body):''}`;
 const call=(t='Call '+TELT)=>`<a class="btn line" href="${TEL}">${ic('tel')}${t}</a>`;
 const emailb=(t,sub,body)=>`<a class="btn line" href="${esc(mail(sub,body))}">${ic('mail')}${t}</a>`;
+// a space for an advert: one to a page, always after the club's own button or story
+const hire=()=>`<a class="hire" href="${TEL}" aria-label="Advertisement. Advertise here. Contact ${TELT}"><img src="icons/swan-gold.png" alt="" width="292" height="398"><div><small>Advertisement</small><b>ADVERTISE HERE</b><span>Contact <i>${TELT}</i></span></div></a>`;
 const bookb=(c='')=>`<button class="btn ${c}" data-book>${ic('flag')}Book A Tee Time</button>`;
 const ext=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
 const arw=n=>`<i class="go">${ic(n)}</i>`; // the arrow at the end of a line in a list: 'next' opens a page, 'out' leaves the app
@@ -638,6 +642,7 @@ home:{tab:'home',html(){
 <section class="today"><h2>${day(today(),{weekday:'long',day:'numeric',month:'long'})}</h2><div class="tl">
 <a href="#/range"><span class="tml">${TM}</span><b>Open Until 9pm</b></a><a href="#/food"><span>The Albatross Restaurant</span><b>${esc(caps(food()))}</b></a><a class="two" href="#/proshop"><span>Pro Shop &amp; Lessons</span><b>Book A Lesson</b><small>Colin O’Gorman, PGA Professional</small></a>
 ${onNow().map(x=>`<a href="#/fixtures"><span>${caps(x.t)}</span><b>${caps(x.home||x.until)}</b></a>`).join('')}${events('hm').map(e=>{const x=e.days.find(inRange);return`<a href="#/fixtures"><span>${caps(x?x.home:e.home)}</span><b>${caps(x?x.r:e.when)}</b></a>`}).join('')}</div></section>
+${hire()}
 <nav class="wall" aria-label="Sections">
 ${tile('membership','clubhouse-air','Membership',mb?.nw&&!(mb.y&&mb.y<thisYear())?`New members ${mb.nw} for year 1`:'Join the club',1)}
 ${tile('course','hills','Golf course','18 holes, par 73')}
@@ -663,7 +668,7 @@ photos:{tab:'photos',title:'Photos',html(){
   return`<section>${g==='all'?`<h2>${t}</h2>`:''}${k==='days'?alb.map(x=>`<${H} class="alb">${esc(x.t)}</${H}>${grid(x.a)}`).join('')+(days.length?`<${H} class="alb">From The Club Notes</${H}>${grid(days)}`:''):grid(PH.filter(x=>x[1]===k).map(x=>P[x[0]]))}</section>`}).join('')}</div><div style="height:24px"></div>`}},
 
 news:{tab:'news',title:'Club Notes',html(){
- return`<div class="pg">${notes.length?`${first(notes[0])}<div>${notes.slice(1).map(nrow).join('')}</div>`:'<p>The club notes show here once the app can reach the club website.</p>'}
+ return`<div class="pg">${notes.length?`${first(notes[0])}${hire()}<div>${notes.slice(1).map(nrow).join('')}</div>`:'<p>The club notes show here once the app can reach the club website.</p>'}
 ${off.posts&&noSig()?`<p class="note">No signal just now. These are the notes saved on this phone${D.at?' on '+day(D.at):''}.</p>`:''}<p>${ext(SITE+'club-news/','Older notes on the club website')}</p></div>`}},
 
 story:{tab:'news',title:'Club Notes',html(id){
@@ -704,7 +709,7 @@ course:{title:'Golf Course',html(){
 fees:{title:'Green Fees',html(){const f=read(8120);
  return`${gal('redflag','reeds','panorama','sun')}<div class="pg"><h1>Green Fees</h1>
 ${f?f.map((f,i,a)=>`<section><h2>${f.y} Rates</h2><table class="fee"><thead><tr><th></th><th scope="col">18 holes</th>${f.rows.some(r=>r.n)?'<th scope="col">9 holes</th>':''}<th scope="col">Society, over 16 people</th></tr></thead><tbody>${f.rows.map(r=>`<tr><th scope="row">${esc(r.d.replace(/Mon\W+Fri\.?/,'Mon to Fri').replace(/Sat\W+Sun\.?/,'Sat and Sun'))}</th><td>${esc(r.g)}</td>${f.rows.some(x=>x.n)?`<td>${esc(r.n)}</td>`:''}<td>${esc(r.s)}</td></tr>`).join('')}</tbody></table>${i===a.length-1?`<p class="note">Prices per person.${since(8120)}</p>`:''}</section>`).join(''):`<section>${call('Call for prices')}<p class="note">${since(8120)}</p></section>`}
-<section><p class="lead">Visitors are welcome all year round, with the timesheet open 7 days a week.</p>${bookb()}</section>
+<section><p class="lead">Visitors are welcome all year round, with the timesheet open 7 days a week.</p>${bookb()}</section>${hire()}
 <section><h2>Hire</h2><p>Club sets, trolleys and buggies are for hire from the Pro Shop. Please book 48 hours ahead.</p>${call()}</section>
 <section class="box"><h3>Play &amp; Stay</h3><p>Accommodation packages are available with the Park Hotel, Dungarvan.</p><a class="btn line" href="tel:+3535842899">${ic('tel')}Call the Park Hotel</a></section></div>`}},
 
@@ -753,7 +758,8 @@ fixtures:{tab:'fixtures',title:'Fixtures',html(){
   cards=[...onNow().map(x=>({on:1,to:x.to,h:`<article class="fc">${top(1,x.to===t&&/^Until/.test(x.until)?'Last day today':x.until)}<div class="fb"><div class="evh"><div><h2>${caps(x.t)}</h2><p class="pr"><span>Members <b>${x.p[0]}</b></span><span>Visitors <b>${x.p[1]}</b></span></p></div>${poster(x,x.t)}</div>${x.more?`<p class="mo">${x.more}</p>`:''}</div></article>`})),
    ...events('fx').map(e=>{const l=e.days[e.days.length-1].to,on=t>=e.days[0].from;return{on,ev:1,to:l,h:`<article class="fc ev">${top(on,!on?e.when:l===t?'Last day today':'Until '+day(l,{day:'numeric',month:'long'}))}<div class="fb"><div class="evh"><h2>${e.t}</h2>${poster(e,e.t)}</div><div class="fx">${e.days.filter(x=>x.to>=t).map(x=>`<div><b>${x.w}</b><strong>${x.t}</strong>${x.n?`<span>${x.n}</span>`:''}</div>`).join('')}</div><p class="mo">${e.d}</p><div class="acts2">${bookb().replace('Book A Tee Time','Book on BRS')}${call('Call the Pro Shop')}</div></div></article>`}})].sort((a,b)=>!!b.on-!!a.on||(a.to<b.to?-1:a.to>b.to?1:0));
  const w=week(),wk=w?`<article class="fc"><h2 class="cs wk"><b>This Week At The Club</b></h2><div class="fb">${[...new Set(w.L.map(x=>x.g))].map(g=>`<div class="wg">${g?`<h3>${g}</h3>`:''}${w.L.filter(x=>x.g===g).map(x=>`<p>${x.d?`<b>${esc(x.d)}</b>`:''}${esc(x.t)}</p>`).join('')}</div>`).join('')}<p class="note">From the <a href="#/story/${w.n.id}">club notes of ${day(w.n.date,{day:'numeric',month:'long'})}</a></p></div></article>`:'';
- return`<div class="pg"><section class="fcs">${cards.filter(x=>x.on).map(x=>x.h).join('')}${cards.some(x=>x.on)?'':wk}${cards.some(x=>x.on&&!x.ev)||!cards.length?bookb():''}${cards.some(x=>x.on)?wk:''}${cards.filter(x=>!x.on).map(x=>x.h).join('')}</section>
+ const on=!cards.length||wk||cards.some(x=>x.on); // something above the advert, so it's never first
+ return`<div class="pg"><section class="fcs">${cards.filter(x=>x.on).map(x=>x.h).join('')}${cards.some(x=>x.on)?'':wk}${cards.some(x=>x.on&&!x.ev)||!cards.length?bookb():''}${on?hire():''}${cards.some(x=>x.on)?wk:''}${cards.filter(x=>!x.on).map(x=>x.h).join('')}${on?'':hire()}</section>
 ${f.length?`<section><h2>${up.length||old?'Competitions '+yr:ny+' Fixtures'}</h2>${!any&&!old?`<p>The club’s ${ny} lists for gents and ladies will show here once they’re on the club website.</p>`:`<div class="seg" role="group" aria-label="Choose a list">${f.map((x,k)=>`<button data-fx="${k}" aria-pressed="${k===i}">${esc(x.name)}</button>`).join('')}</div>${!up.length?`<p>The ${yr} list has finished. The next one shows here once it’s on the club website.</p>`:''}`}
 ${show.map(e=>(e.mk!==mk?`<h3 style="margin-top:12px">${mk=e.mk}</h3>`:'')+`<div class="fx"><div><b>${esc(e.w)}</b>${esc(e.t)}</div></div>`).join('')}
 ${ev.length>up.length?`<button class="${any||old?'btn line':'lnk'}" data-old>${old?'Hide past dates':up.length?'Show past dates':`Show the ${yr} list`}</button>`:''}${any||old?`<p class="note">Dates can change.${since(49823)}</p>`:lost(49823)?`<p class="note">${lost(49823)}</p>`:''}</section>`:`<p>${ext(SITE+WEB[49823],'See the fixtures on the club website')}</p>`}</div>`}},
