@@ -151,6 +151,8 @@ How it works, and what is changed by hand, is in `README.md`.
   the app's own link (`#/story/900001`), as there is no page on the club website. Never use an id twice. The newest story is the
   large one, and shows only a wide band from the middle of its picture: `y` moves the band when that cuts off the picture's
   words (0 the top, 100 the foot; the club's New Year card has 8).
+  These posts have no list of links to their headings, as the website's notes do. The Captain's New Year message (1 Jan 2027, sent by
+  the owner) is one, with a course photo copied from `photos/`.
 - The Albatross set for Christmas (`videos/albatross-christmas.mp4`; the owner, 1 Jan 2027): on Bar & Restaurant under Parties &
   Gatherings, silent (it had music), shown by itself from October to January, when Christmas parties are booked and held.
 - Santa At The Christmas Scramble (Photos, `ALBUMS`; the owner, 1 Jan 2027): 19 photos lifted from the Santa video, 720 wide, cut above
