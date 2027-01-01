@@ -206,7 +206,7 @@ details p{padding:0 0 15px}
 .ev strong{display:block;font-size:22px;line-height:1.2;color:var(--brown)}.ev .fx span{display:block;font-size:17px}.ev p{margin:2px 0 14px}
 .ev .acts2{grid-template-columns:1fr 1fr}.ev .btn{padding:8px 6px}@media(max-width:479px){.ev .btn{font-size:17.5px}.ev .btn svg{display:none}}
 .play{width:100%;aspect-ratio:1.6;margin-bottom:0}.play img{object-position:50% 62%}
-.spon{display:grid;grid-template-columns:1fr 1fr;gap:14px}.spon>*{grid-column:span 2}.spon>.half{grid-column:span 1}.spon+h1{margin-top:20px}.spon a{display:block}.spon img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 0 0 1px var(--line),0 2px 8px #0000001f}@media(min-width:600px){.spon:has(a){grid-template-columns:repeat(4,1fr)}}
+[data-spon] .i{transform:rotate(90deg)}#spon:focus{outline:0}.spon{display:grid;grid-template-columns:1fr 1fr;gap:14px}.spon>*{grid-column:span 2}.spon>.half{grid-column:span 1}.spon+h1{margin-top:20px}.spon a{display:block}.spon img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 0 0 1px var(--line),0 2px 8px #0000001f}@media(min-width:600px){.spon:has(a){grid-template-columns:repeat(4,1fr)}}
 .box{background:var(--mist);padding:16px}
 
 /* tab bar */
@@ -753,11 +753,11 @@ ${f?f.map((f,i,a)=>`<section><h2>${f.y} Rates</h2><table class="fee"><thead><tr>
 <section class="box"><h3>Play &amp; Stay</h3><p>Accommodation packages are available with the Park Hotel, Dungarvan.</p><a class="btn line" href="tel:+3535842899">${ic('tel')}Call the Park Hotel</a></section></div>`}},
 
 range:{title:'Driving Range',html(){
- return`${gal('range','range-bays','range-dusk','range-screen','range-night')}<div class="pg"><section><h1><img class="tm" src="icons/trackman-range-grey.webp" alt="Trackman Range" width="1080" height="72"></h1><p class="lead">Open until 9pm every night, for members, visitors and anyone picking up a club for the first time.</p><div class="acts2">${call('Call for bucket prices')}<a class="btn line" href="${MAPS}" target="_blank" rel="noopener">${ic('pin')}Directions</a></div></section>
+ return`${gal('range','range-bays','range-dusk','range-screen','range-night')}<div class="pg"><section><h1><img class="tm" src="icons/trackman-range-grey.webp" alt="Trackman Range" width="1080" height="72"></h1><p class="lead">Open until 9pm every night, for members, visitors and anyone picking up a club for the first time.</p><div class="acts2">${call('Call for bucket prices')}<a class="btn line" href="${MAPS}" target="_blank" rel="noopener">${ic('pin')}Directions</a><button class="btn gold" data-spon>See Our Range Sponsors${ic('next')}</button></div></section>
 <section><button class="ph play" data-ph="${addSet([{s:'photos/range-play.webp',b:'photos/range-play.webp',c:'Play. Practice. Improve. Trackman on the driving range'}])}:0" aria-label="Play. Practice. Improve. Trackman on the driving range, enlarge"><img src="photos/range-play.webp" alt="" width="1080" height="1350" loading="lazy" decoding="async"></button><h2>See Every Shot</h2><p>Trackman is the radar used on the world’s top tours. After each shot it shows you:</p><ul class="ticks"><li>Ball speed and club speed</li><li>Carry distance</li><li>Launch angle</li><li>Spin</li></ul><p>The free TrackMan app saves your numbers.</p></section>
 <section><h2>Play Adare Manor From The Bay</h2><p>Play long and short game challenges, or a virtual round at Adare Manor, the 2027 Ryder Cup venue, for the price of a bucket of balls. It suits a night out with friends or a children’s party too.</p></section>
 <section class="box"><h3>Lessons On The Range</h3><p>PGA Professional Colin O’Gorman coaches beginners and experienced players.</p><a class="btn" href="#/proshop">Lessons and the Pro Shop</a></section>
-<section><h2>Our Range Sponsors</h2><p>Thank you to the local businesses supporting our driving range. Tap a sign to read more.</p><div class="spon">${SPONSORS.map(s=>`<a${s.half?' class="half"':''} href="#/sponsor/${s.id}"><img src="photos/sponsors/${s.id}.webp" alt="${s.n}" ${s.half?'width="720" height="638"':'width="1080" height="440"'} loading="lazy" decoding="async"></a>`).join('')}${SPONSORS.filter(s=>s.half).length%2?hire(' half'):''}</div></section></div>`}},
+<section><h2 id="spon" tabindex="-1">Our Range Sponsors</h2><p>Thank you to the local businesses supporting our driving range. Tap a sign to read more.</p><div class="spon">${SPONSORS.map(s=>`<a${s.half?' class="half"':''} href="#/sponsor/${s.id}"><img src="photos/sponsors/${s.id}.webp" alt="${s.n}" ${s.half?'width="720" height="638"':'width="1080" height="440"'} loading="lazy" decoding="async"></a>`).join('')}${SPONSORS.filter(s=>s.half).length%2?hire(' half'):''}</div></section></div>`}},
 
 sponsor:{title:'Driving Range Sponsor',html(id){
  const s=SPONSORS.find(x=>x.id===id);if(!s)return`<div class="pg"><p><a href="#/range">Our driving range and its sponsors</a></p></div>`;
@@ -921,6 +921,7 @@ document.addEventListener('click',e=>{
  if(x=q('[data-vid]')){const v=document.createElement('video');v.controls=v.playsInline=true;v.className='vp';v.src=x.dataset.vid;x.replaceWith(v);v.onloadedmetadata=()=>v.scrollIntoView({block:'center'});v.focus({preventScroll:true});v.play()?.catch(()=>{});return}
  if(x=q('[data-ph]')){if(!$('lb').showModal)return;const v=x.dataset.ph,i=v.indexOf(':');return openPh(+v.slice(0,i),v.slice(i+1))}
  if(q('[data-back]')){if(depth>0)history.back();else{fwd=true;history.replaceState({d:0},'','#/');go()}return}
+ if(q('[data-spon]')){x=$('spon');x.focus({preventScroll:true});x.scrollIntoView({behavior:calm()});return}
  if(x=q('[data-g]')){PAGES.photos.g=x.dataset.g;draw();scrollTo(0,0);const b=$('main').querySelector(`[data-g="${x.dataset.g}"]`);b.scrollIntoView({inline:'center',block:'nearest'});b.focus({preventScroll:true});return}
  if(x=q('[data-fx]')){PAGES.fixtures.i=+x.dataset.fx;return draw(true)}
  if(x=q('[data-md]')){const k=x.dataset.md,o=PAGES.fixtures.op,b=$('md-'+k);o[k]=!o[k];b.hidden=!o[k];x.setAttribute('aria-expanded',!!o[k]);return}
