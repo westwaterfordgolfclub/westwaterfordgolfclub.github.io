@@ -207,6 +207,7 @@ How it works, and what is changed by hand, is in `README.md`.
   the same three by group size (`SOCIETY`; the club website gives only the one for 17 to 28) and the website's weekend price, which
   stays as it is (the owner). If the website's Monday to Friday price or year changes, its own prices show in place of these.
   No "Club website updated" line on this page or Green Fees (the owner).
+  Green Fees has no society prices, only a "Society Rates" button to this page (the owner), so they are in one place.
 - `PROMO` (the owner, 31 Dec 2026): cards from posters the owner sends, in the Fixtures cards' style, under the booking button:
   the Sunday Carvery on The Albatross, Colin's offer on the Pro Shop page. A tap opens the poster large; not in Photos. Each goes
   after its `to`: the carvery with the winter hours (`WINTER_TO`), the offer on 31 January 2027, a stand-in. Colin's Christmas
