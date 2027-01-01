@@ -154,6 +154,9 @@ How it works, and what is changed by hand, is in `README.md`.
   These posts have no list of links to their headings, as the website's notes do. The Captain's New Year message (1 Jan 2027, sent by
   the owner) is one, with a course photo copied from `photos/`, set closer together
   (`tight`; the owner found it very long).
+- New notes (the owner, 1 Jan 2027): a note posted in the last 7 days has a green NEW beside its date, on Notes and Home, until it
+  is opened on that phone (by the day it was posted, not the day in its title). A dot on Notes in the bar says there is one not yet
+  seen; it goes when the list is opened. Kept on the phone only (`ww-notes`): nothing about who read what goes anywhere.
 - The Albatross set for Christmas (`videos/albatross-christmas.mp4`; the owner, 1 Jan 2027): on Bar & Restaurant under Parties &
   Gatherings, silent (it had music), shown by itself from October to January, when Christmas parties are booked and held.
 - Santa At The Christmas Scramble (Photos, `ALBUMS`; the owner, 1 Jan 2027): 19 photos lifted from the Santa video, 720 wide, cut above

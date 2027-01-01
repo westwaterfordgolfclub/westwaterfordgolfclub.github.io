@@ -169,6 +169,7 @@ details p{padding:0 0 15px}
 .n1 img{width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:14px}
 .when{color:var(--golddeep);font-weight:700;font-size:17px}
 .n1 h2{margin:3px 0 8px;font-size:28px}
+.new{display:inline-block;vertical-align:2px;margin-left:5px;padding:4px 7px 3px;border-radius:5px;background:var(--green);color:#fff;font-size:12px;font-weight:800;font-style:normal;line-height:1;letter-spacing:.06em;text-transform:uppercase}
 .nrow{display:flex;gap:14px;padding:15px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}
 .nrow div{flex:1}.nrow h3{margin-top:2px;line-height:1.18}
 .nrow img{width:92px;height:92px;object-fit:cover;flex:none}.nrow>span{flex:none;position:relative}.pv::after{content:"";position:absolute;right:5px;bottom:5px;width:26px;height:26px;border-radius:50%;background:var(--green);box-shadow:0 0 0 2px #fff}.pv::before{content:"";position:absolute;z-index:1;right:10px;bottom:12px;border:solid #0000;border-width:6px 0 6px 10px;border-left-color:#fff}
@@ -214,6 +215,7 @@ details p{padding:0 0 15px}
 .tabs a,.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:100%;border:0;background:none;color:var(--soft);text-decoration:none;font-size:14.5px;font-weight:700;line-height:1}
 .tabs [aria-current]{color:var(--green);position:relative}.tabs a:not(.mid)[aria-current]::before{content:'';position:absolute;z-index:-1;left:4px;right:4px;top:calc(50% - 27px);height:54px;border-radius:8px;background:#e6ede4;box-shadow:inset 0 -3px 0 var(--gold)}
 .tabs .mid{height:54px;margin:0 4px;border-radius:8px;background:var(--green);color:#fff;font-size:15.5px;font-weight:800}.tabs .mid[aria-current]{color:#fff;box-shadow:inset 0 4px 0 var(--gold)}
+.tabs .dot{position:relative}.tabs .dot::after{content:'';position:absolute;left:calc(50% + 8px);top:calc(50% - 23px);width:12px;height:12px;border-radius:50%;background:#c8501e;border:2px solid var(--paper)}
 .tabs.tight a,.tabs.tight button{font-size:12px}.tabs.tight svg{width:20px;height:20px}.tabs.tight .mid{font-size:13px;margin:0 2px}.tabs.tight a:not(.mid)[aria-current]::before{left:2px;right:2px}
 
 /* pop-ups */
@@ -469,7 +471,7 @@ function readNotes(){
  const rd=p=>{try{if(!goodPost(p))return null;const b=clean(p.content.rendered),title=plain(p.title.rendered),m=/(\d{1,2})(?:st|nd|rd|th)?[\s.\-]*([A-Za-z]{3,9})[\s.\-]*(20\d\d)/.exec(title),mi=m?MON.indexOf(m[2].slice(0,3).toLowerCase()):-1;
   const pd=p.date.slice(0,10),td=mi>=0?iso(+m[3],mi,+m[1]):pd,date=Date.parse(td)-Date.parse(pd)>3*864e5||Date.parse(pd)-Date.parse(td)>20*864e5?pd:td,hs=[...b.querySelectorAll('h2')].map(h=>h.textContent.trim().replace(/[:.]$/,'')).filter(h=>!DULL.test(h));
   const im=[...b.querySelectorAll('img')],imgs=im.filter(i=>!i.dataset.nd).map(i=>i.src),days=im.filter(i=>!i.dataset.nd).map(i=>({u:i.src,r:i.width&&i.height?i.width/i.height:1}));
-  return{id:p.id,date,link:String(p.link).startsWith(SITE)?p.link:SITE,head:(mi<0&&!/^\W*$|\bnotes?\W*$/i.test(title)&&!DULL.test(title)&&title)||hs[0]||cut(b.textContent.replace(/\s+/g,' ').trim())||'Club notes',wk:weekList(b.cloneNode(true)),also:[...new Set(hs.slice(1))],imgs,days}}catch{return null}};
+  return{id:p.id,date,pd,link:String(p.link).startsWith(SITE)?p.link:SITE,head:(mi<0&&!/^\W*$|\bnotes?\W*$/i.test(title)&&!DULL.test(title)&&title)||hs[0]||cut(b.textContent.replace(/\s+/g,' ').trim())||'Club notes',wk:weekList(b.cloneNode(true)),also:[...new Set(hs.slice(1))],imgs,days}}catch{return null}};
  notes=D.posts.map(rd).filter(Boolean);own=OWNP.map(rd).filter(Boolean).map(n=>({...n,days:[],wk:[],own:1,y:OWN.find(o=>o.id===n.id).y,vid:OWN.find(o=>o.id===n.id).vid,tight:OWN.find(o=>o.id===n.id).tight,link:new URL('./#/story/'+n.id,location.href).href})); // days: these are cards and posters, so they stay out of Photos
  for(const o of [...own].reverse()){const i=notes.findIndex(n=>n.date<=o.date);if(i>=0)notes.splice(i,0,o)}}
 const API=SITE+'wp-json/wp/v2/';
@@ -640,8 +642,13 @@ const pcard=x=>`<div class="evh"><div><h2>${x.t.replace(/\S+-\S+/g,'<span class=
 const onNow=()=>ONNOW.filter(inRange);
 const TM='<img class="tm" src="icons/trackman-range.webp" alt="Trackman Range" width="900" height="60">'; // Trackman's logo, the orange and white one for dark backgrounds, with RANGE added in the same lettering
 const tile=(h,p,t,s,w)=>`<a class="tile${w?' w':''}" href="#/${h}"><img src="${w?P[p].b:P[p].s}" alt="" loading="lazy" decoding="async">${t===TM?t:`<b>${caps(t)}</b>`}<span>${esc(caps(s))}</span></a>`;
-const nrow=n=>`<a class="nrow" href="#/story/${n.id}"><div><span class="when">${day(n.date)}</span><h3>${esc(n.head)}</h3></div>${n.imgs[0]?`<span class="${n.vid?'pv':''}"><img src="${esc(small(n.imgs[0]))}" alt="" loading="lazy"></span>`:''}</a>`;
-const first=n=>`<a class="n1" href="#/story/${n.id}">${n.imgs[0]?`<img src="${esc(n.imgs[0])}" alt=""${n.y>=0?` style="object-position:50% ${n.y}%"`:''}>`:''}<span class="when">${day(n.date)}</span><h2>${esc(n.head)}</h2></a>`;
+// New notes: posted in the last 7 days and not opened on this phone. The label stays until the note is read; the dot on Notes in the bar, until the list is looked at. Kept on the phone only (ww-notes: r read, s seen on the list).
+const NS=(v=>{const a=x=>Array.isArray(x)?x.filter(Number.isInteger):[];return{r:a(v?.r),s:a(v?.s)}})(store.get('ww-notes'));
+const nadd=(k,ids)=>{const a=ids.filter(i=>!NS[k].includes(i));if(a.length){NS[k]=[...NS[k],...a].slice(-80);store.set('ww-notes',NS)}},
+ isNew=n=>{const d=(Date.parse(today())-Date.parse(n.pd))/864e5;return d<7&&!NS.r.includes(n.id)},newb=n=>isNew(n)?' <i class="new">New</i>':'',
+ dot=()=>{const a=document.querySelector('.tabs [data-t=news]'),on=notes.some(n=>isNew(n)&&!NS.s.includes(n.id));a.classList.toggle('dot',on);on?a.setAttribute('aria-label','Notes, new notes to read'):a.removeAttribute('aria-label')};
+const nrow=n=>`<a class="nrow" href="#/story/${n.id}"><div><span class="when">${day(n.date)}${newb(n)}</span><h3>${esc(n.head)}</h3></div>${n.imgs[0]?`<span class="${n.vid?'pv':''}"><img src="${esc(small(n.imgs[0]))}" alt="" loading="lazy"></span>`:''}</a>`;
+const first=n=>`<a class="n1" href="#/story/${n.id}">${n.imgs[0]?`<img src="${esc(n.imgs[0])}" alt=""${n.y>=0?` style="object-position:50% ${n.y}%"`:''}>`:''}<span class="when">${day(n.date)}${newb(n)}</span><h2>${esc(n.head)}</h2></a>`;
 const SOC=[['https://www.facebook.com/wwgolfclub/','Facebook'],['https://www.instagram.com/west_waterford_golf_club','Instagram'],['https://twitter.com/westwaterfordgc','X (Twitter)','X'],[SITE,'Club Website','Website']];
 const social=()=>`<div class="list">${SOC.map(([u,t])=>ext(u,t+arw('out'))).join('')}</div>`;
 
@@ -680,6 +687,7 @@ photos:{tab:'photos',title:'Photos',html(){
   return`<section>${g==='all'?`<h2>${t}</h2>`:''}${k==='days'?alb.map(x=>`<${H} class="alb">${esc(x.t)}</${H}>${grid(x.a)}`).join('')+(days.length?`<${H} class="alb">From The Club Notes</${H}>${grid(days)}`:''):grid(PH.filter(x=>x[1]===k).map(x=>P[x[0]]))}</section>`}).join('')}</div><div style="height:24px"></div>`}},
 
 news:{tab:'news',title:'Club Notes',html(){
+ after=()=>nadd('s',notes.map(n=>n.id));
  return`<div class="pg">${notes.length?`${first(notes[0])}${hire()}<div>${notes.slice(1).map(nrow).join('')}</div>`:'<p>The club notes show here once the app can reach the club website.</p>'}
 ${off.posts&&noSig()?`<p class="note">No signal just now. These are the notes saved on this phone${D.at?' on '+day(D.at):''}.</p>`:''}<p>${ext(SITE+'club-news/','Older notes on the club website')}</p></div>`}},
 
@@ -687,7 +695,7 @@ story:{tab:'news',title:'Club Notes',html(id){
  const p=[...D.posts,...OWNP].find(x=>String(x.id)===id),n=[...notes,...own].find(x=>String(x.id)===id);
  if(!ready&&!n)return'<div class="pg"><p>Opening the notes…</p></div>';
  if(!p||!n)return`<div class="pg"><h1>These notes aren’t on this phone</h1><p>${ext(SITE+'club-news/','Read the notes on the club website')}</p></div>`;
- after=()=>{const T=$('txt'),b=clean(p.content.rendered);T.append(...b.childNodes);const nm=h=>h.textContent.trim().replace(/[:.]$/,''),h0=[...T.children].find(h=>h.nodeName!=='H2'||!DULL.test(nm(h)));if(h0?.nodeName==='H2'&&nm(h0)===n.head)h0.remove();const hs=[...T.querySelectorAll('h2')].filter(h=>!DULL.test(h.textContent.trim()));
+ after=()=>{nadd('r',[n.id]);const T=$('txt'),b=clean(p.content.rendered);T.append(...b.childNodes);const nm=h=>h.textContent.trim().replace(/[:.]$/,''),h0=[...T.children].find(h=>h.nodeName!=='H2'||!DULL.test(nm(h)));if(h0?.nodeName==='H2'&&nm(h0)===n.head)h0.remove();const hs=[...T.querySelectorAll('h2')].filter(h=>!DULL.test(h.textContent.trim()));
   if(hs.length>2&&!n.own){const c=$('toc');c.hidden=false;hs.forEach(h=>{const k=document.createElement('button');h.tabIndex=-1;k.textContent=h.textContent;k.onclick=()=>{h.focus({preventScroll:true});h.scrollIntoView({behavior:calm()})};c.append(k)})}
   const im=[...T.querySelectorAll('img')],s=addSet(im.map(i=>({s:i.src,b:i.src,c:'Club notes, '+day(n.date)})));im.forEach((i,k)=>{const a=i.closest('a');if(a&&!a.textContent.trim())a.replaceWith(...a.childNodes);const q=document.createElement('button');q.className='ph';q.dataset.ph=s+':'+k;q.setAttribute('aria-label',(i.alt||'Photo')+', enlarge');i.replaceWith(q);q.append(i)});if(n.vid){const v=document.createElement('button'),q=T.querySelector('.ph');v.className='vid';v.dataset.vid=n.vid;v.innerHTML='<b>Watch The Video</b>';if(q){v.prepend(q.firstChild);q.remove()}T.prepend(v)}};
  return`<article class="story${n.tight?' tight':''}"><span class="when">${day(n.date)}</span><h1>${esc(n.head)}</h1><nav class="toc" id="toc" aria-label="In these notes" hidden></nav><div class="txt" id="txt"></div>
@@ -822,7 +830,7 @@ function draw(keep){
  $('bar').hidden=k==='home';
  const T=['photos','fixtures','news','more'].includes(k)?'h1':'b'; // these four have no heading of their own under the bar
  $('bar').innerHTML=k==='home'?'':`<div><button class="bk" data-back aria-label="Back">${ic('back')}</button><${T}>${pg.title}</${T}><a href="#/" aria-label="Home"><img src="${window.PREVIEW?window.PREVIEW.gold:'icons/swan-gold.png'}" alt="" width="28" height="38"></a></div>`;
- M.innerHTML=pg.html(a);after?.();tip();peek();watchAds();
+ M.innerHTML=pg.html(a);after?.();dot();tip();peek();watchAds();
  for(const i of all('img'))i.addEventListener('error',()=>{if(i.className==='tm'||i.closest('.gi'))return i.replaceWith(i.closest('.tile')?Object.assign(document.createElement('b'),{textContent:i.alt}):i.alt);dead.add(i.src);(i.closest('.ph')||i).remove()},{once:true});
  for(const t of document.querySelectorAll('[data-t]'))t.dataset.t===pg.tab?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current');
  document.title=(pg.title?pg.title+' | ':'')+'West Waterford Golf Club';
