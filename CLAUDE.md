@@ -208,7 +208,7 @@ How it works, and what is changed by hand, is in `README.md`.
 - The More page (the owner, 31 Dec 2026: the old list was over two screens long) fits on one screen with
   the app added, on phones from the iPhone SE (375 x 647 inside the app) and 360 x 668 up: keep it so (the owner, 1 Jan 2027).
   The seven rows share the height the phone has (`--row`, 45 to 56px); only very old phones (360 x 568) scroll a little. Two
-  buttons to a row, four in each of Play, Visit and Members, then Golf Ireland across the full width, and Facebook, Instagram,
+  buttons to a row, four in each of Play and Visit, six in Members (Code Of Conduct and Golf Ireland share the last row), and Facebook, Instagram,
   X and Website on one line with no heading (it took the room; screen readers still hear "Follow The Club"). Photos, Fixtures and Club notes aren't on it, as they're in the bar below; no hours or par either (on
   Home). Each button has a photo behind it, fading into the green under the words (the owner's idea; a small photo at the side
   was offered and not chosen); Members' Login has the swan. The second value after a photo's name in `L()` places it.
@@ -217,7 +217,12 @@ How it works, and what is changed by hand, is in `README.md`.
   "Handicap & Scores". It opens the app's page in the phone's store (Google Play or the App Store, the links on
   golfireland.ie/my-golf-app; that page itself on a computer), where Open is: Golf Ireland has set up no link that opens the
   app straight away (looked for 1 Jan 2027). Handicaps and scores stay behind its own login. Not on Home, which is full enough.
-  If the logo can't load, its name shows in words, as for Trackman's.
+  If the logo can't load, its name shows in words, as for Trackman's. On More it is half the width, with only the logo to be
+  seen (screen readers still hear "Handicap & Scores").
+- Code Of Conduct (`PAGES.conduct`, `#/conduct`; the owner, 1 Jan 2027): for members and visitors, written fresh for the club on
+  the same subjects as another club's code, never in its words. Seven headings that open with a tap, all on the first screen; a button
+  on More, Membership and Green Fees. Live while the club officers review the app: they have still to approve the wording, above
+  all Dress, the last section (it must match the club's constitution) and the Children's Officer. Change it only as they say.
 - Home's two buttons have pictures too (the owner, 31 Dec 2026): the golfer in Book A Tee Time, which stays gold (in green it
   faded into the page), and the swan on Members' Login. That swan, there and on the More page, is `icons/swan-pale.png`, the
   pale gold of Home's hours, at 43px (39px on More on the smallest phones): the darker gold at 38px looked muddled to the owner. It shrinks before the words touch it.
