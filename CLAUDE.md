@@ -71,9 +71,9 @@ How it works, and what is changed by hand, is in `README.md`.
   Pro Shop tile "Colin O'Gorman" has the second line to himself, under "PGA Professional" (the owner).
 - Page headings have a capital on each word, small words too, and "&" for "and", which keeps them shorter: "Club Notes",
   "Contact & Directions" (the owner, 31 Dec 2026). That is the bar at the top of each page, the page's own name under it,
-  and Club Notes and Find Us on Home. The buttons on More, Home's two buttons, the booking box's title and the Pro Shop
-  line in Home's list are in the same style, so each says the same as what it opens. Not the headings inside a page
-  ("Winter hours") or the headlines of notes.
+  and Club Notes and Find Us on Home. The buttons on More, every Book A Tee Time and Members' Login button, the booking
+  box's title and the Pro Shop line in Home's list are in the same style, so each says the same as what it opens.
+  Not the headings inside a page ("Winter hours") or the headlines of notes.
 - Today's list shows every day: the driving range, the restaurant, and Pro Shop & Lessons with "Colin O'Gorman, PGA
   Professional" small underneath and "Book A Lesson" level with the middle of the two lines; then the competitions on now
   (`ONNOW`; `home` is a shorter wording for this list). The club website gives no opening hours for the Pro Shop: they go
@@ -116,12 +116,12 @@ How it works, and what is changed by hand, is in `README.md`.
   of the evening photo.
 - Fixtures page (the owner, 31 Dec 2026: "it just doesn't stand out what's on"; the Lions Club weekend, a week away, filled the
   first screen and what was on was in small print below it). A card each, green "On Now" first (the one ending soonest on top),
-  then Book a tee time, then gold "Coming Up". Each says when: "Until 1 January", "Last day today" on its last day, "7 to 10
+  then Book A Tee Time, then gold "Coming Up". Each says when: "Until 1 January", "Last day today" on its last day, "7 to 10
   January". `ONNOW` has `p`, the members' and visitors' prices, and `until`; only an `until` starting "Until" gets "Last day
   today" (the Race's exact last day isn't known, so it reads "Play any day"). While the club website has no list with games to
   come, one line says next year's lists will show, with "Show the 2026 list" as a link: no Gents and Ladies buttons over nothing.
   They come back by themselves with the new list.
-- "This Week at the Club" on Fixtures (the owner, 31 Dec 2026), under Book a tee time and over Coming Up: read by the app from
+- "This Week at the Club" on Fixtures (the owner, 31 Dec 2026), under Book A Tee Time and over Coming Up: read by the app from
   the newest club notes, nothing typed in. Each note since July 2026 ends with a heading "This week's events:" and short lists
   under Mixed, Ladies and Gents: `weekList()` reads them, `week()` picks what still counts. The club's own words, with the days
   lifted out in gold. A line goes after its last day; one with no days, or days that don't fit the note's date (typed by hand:
@@ -163,12 +163,12 @@ How it works, and what is changed by hand, is in `README.md`.
   the app added: keep it so. Two buttons to a row, four in each of Play, Visit and Members, and the four "Follow the club"
   links on one line. Photos, Fixtures and Club notes aren't on it, as they're in the bar below; no hours or par either (on
   Home). Each button has a photo behind it, fading into the green under the words (the owner's idea; a small photo at the side
-  was offered and not chosen); Members' login has the swan. The second value after a photo's name in `L()` places it.
+  was offered and not chosen); Members' Login has the swan. The second value after a photo's name in `L()` places it.
 - Home's two buttons have pictures too (the owner, 31 Dec 2026): the golfer in Book A Tee Time, which stays gold (in green it
   faded into the page), and the swan on Members' Login. That swan, there and on the More page, is `icons/swan-pale.png`, the
   pale gold of Home's hours, at 43px: the darker gold at 38px looked muddled to the owner. It shrinks before the words touch it.
 - First-time login box (the owner, 31 Dec 2026): BRS doesn't keep members logged in, and nothing here can change that, but
-  a phone that saved the password fills it in (it does on the owner's). So the first tap on Members' login, wherever it is
+  a phone that saved the password fills it in (it does on the owner's). So the first tap on Members' Login, wherever it is
   (`LOGIN`: Home, More, the Members' area, the booking box), opens `openLogin()`: log in, tap Save, and what to do next time.
   Once its button is tapped (`ww-login`) the login goes straight to BRS; closed any other way, it shows again. Plain words for
   people who aren't techie: "fingerprint, face or PIN", not "biometric". The app never sees a password. "Membership number" is
@@ -181,10 +181,10 @@ How it works, and what is changed by hand, is in `README.md`.
   Files are `photos/{id}-01.webp` (1500 wide) with a small `-s` (760 wide). Names go on only when the owner gives them.
 - A phone set to bigger text gets smaller words in the bottom bar (`fit()`).
 - Lists (More, Members' area, Follow the club): every line ends in an arrow (`arw()`), a plain one for a page in the app,
-  an up-and-out one for a line that leaves it (Facebook, Instagram, X, the club website, Members' login). The word
+  an up-and-out one for a line that leaves it (Facebook, Instagram, X, the club website, Members' Login). The word
   "Open" that those lines had read like "Course Open" (the owner, 30 Dec 2026).
 - Inside pages: the photo strip at the top is 16:9 on phones (4:3 before), so the page's own words start higher. Green
-  fees gives its title, then the prices, then the welcome line and Book a tee time: the prices show without scrolling
+  fees gives its title, then the prices, then the welcome line and Book A Tee Time: the prices show without scrolling
   on a small phone (the owner, 30 Dec 2026).
 - `redraw()` keeps the reader's place (scroll, open questions, galleries) and waits until a pop-up is closed. Not on Home
   with the booking or login box open: Home is drawn again behind it, so "Course Open" can't stay readable there after
