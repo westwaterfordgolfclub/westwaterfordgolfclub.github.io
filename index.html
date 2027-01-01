@@ -367,7 +367,8 @@ const PH=[
 ];
 const GROUPS=[['course','The Course'],['club','Clubhouse'],['range','<img class="tm" src="icons/trackman-range-grey.webp" alt="Trackman Range" width="1080" height="72" decoding="sync">'],['shop','Pro Shop'],['days','Club Days']]; // the grey logo on the pale tab and as the heading, the white one on the tab when it's chosen
 // photos the club sent of one day, kept for good (photos in the notes go when the notes do), first under Club days. id: the names of its photos (photos/{id}-01.webp, and a small -s). post: the notes that tell of the day; skip: their copy of a photo that's in the album
-const ALBUMS=[{id:'captains-2026',t:'Past Captains & Presidents Day 2026',n:10,w:1500,h:1117,first:923,post:50201,skip:/img_7717_2/i,c:{2:'Prize-giving',3:'Prize-giving',4:'Prize-giving',5:'Prize-giving'}}];
+const ALBUMS=[{id:'santa-2026',t:'Santa At The Christmas Scramble',n:19,w:720,hs:[502,840,1006,1006,750,818,801,792,741,1006,779,741,797,1006,791,795,791,768,809],post:900007,skip:/^$/,c:{}},
+ {id:'captains-2026',t:'Past Captains & Presidents Day 2026',n:10,w:1500,h:1117,first:923,post:50201,skip:/img_7717_2/i,c:{2:'Prize-giving',3:'Prize-giving',4:'Prize-giving',5:'Prize-giving'}}];
 
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -668,7 +669,7 @@ ${notes[0]?`<section class="sec"><div class="shead"><h2>Club Notes</h2><a href="
 <section class="sec end"><div class="shead"><h2>Find Us</h2></div><p>Coolcormuck Valley, Dungarvan, Co. Waterford, X35 YP77</p><div class="acts2" style="margin-top:14px"><a class="btn" href="${MAPS}" target="_blank" rel="noopener">${ic('pin')}Directions</a>${call()}${emailb('Email the club','Enquiry')}</div></section>`}},
 
 photos:{tab:'photos',title:'Photos',html(){
- const alb=ALBUMS.map(a=>({t:a.t,a:Array.from({length:a.n},(_,i)=>{const u=`photos/${a.id}-${String(i+1).padStart(2,'0')}`;return{s:u+'-s.webp',b:u+'.webp',r:a.w/(i?a.h:a.first),c:a.t+(a.c[i+1]?': '+a.c[i+1]:''),story:notes.some(n=>n.id===a.post)?a.post:0,go:'Read about it'}})}));
+ const alb=ALBUMS.map(a=>({t:a.t,a:Array.from({length:a.n},(_,i)=>{const u=`photos/${a.id}-${String(i+1).padStart(2,'0')}`;return{s:u+'-s.webp',b:u+'.webp',r:a.w/(a.hs?a.hs[i]:i?a.h:a.first),c:a.t+(a.c[i+1]?': '+a.c[i+1]:''),story:notes.some(n=>n.id===a.post)?a.post:0,go:'Read about it'}})}));
  const days=notes.flatMap(n=>n.days.filter(x=>!ALBUMS.some(a=>a.post===n.id&&a.skip.test(x.u))).map(x=>({s:small(x.u),b:x.u,r:x.r,c:'Club notes, '+day(n.date),story:n.id}))),g=PAGES.photos.g||'all';
  const have=GROUPS;after=()=>{const c=$('main').querySelector('.chips'),b=c.querySelector('[aria-pressed=true]');if(b&&b.offsetLeft+b.offsetWidth>c.clientWidth)c.scrollLeft=b.offsetLeft-(c.clientWidth-b.offsetWidth)/2};
  return`<div class="chips" role="group" aria-label="Choose photos">${[['all','All'],...have].map(([k,t])=>`<button data-g="${k}" aria-pressed="${k===g}">${k===g?t.replace('-grey',''):t}</button>`).join('')}</div><div class="pics">${have.filter(([k])=>g==='all'||g===k).map(([k,t])=>{
