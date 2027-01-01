@@ -151,6 +151,10 @@ How it works, and what is changed by hand, is in `README.md`.
   the app's own link (`#/story/900001`), as there is no page on the club website. Never use an id twice. The newest story is the
   large one, and shows only a wide band from the middle of its picture: `y` moves the band when that cuts off the picture's
   words (0 the top, 100 the foot; the club's New Year card has 8).
+- Videos (the owner, 1 Jan 2027): a post in `OWN` with `vid` shows its first picture with "Watch The Video"; a tap plays it there
+  (`videos/`, MP4, H.264, 720 wide; about 5 MB for a minute and a half). It loads only when tapped, `sw.js` leaves `/videos/` to the
+  network (phones ask for a video in pieces), and `redraw()` waits while one is on the page. No music: songs added on Facebook
+  are cleared for Facebook only, so the Santa video's was taken off. No Facebook or YouTube player in the page (tracking).
 - The driving range's main sponsors (`SPONSORS`; the owner, 31 Dec 2026): at the foot of the Driving Range page, A to Z, as the
   club calls each "a main sponsor"; not on Home. Each is its real sign at the range, cut out of a photo and straightened
   (`photos/sponsors/{id}.webp`, 1080 x 440). A tap opens its page (`#/sponsor/{id}`): the club's own words from Facebook, less

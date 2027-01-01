@@ -1,6 +1,6 @@
 // Keeps the app opening with no signal: its files are stored on the phone after the first visit.
 // Change VERSION whenever new files are published.
-const VERSION = 'ww-v69';
+const VERSION = 'ww-v70';
 const PHOTOS = 'ww-photos-2'; // photos are kept as they are looked at, the newest 160
 const FILES = ['./', 'index.html', 'manifest.webmanifest',
   'fonts/alegreya-sans-latin-400-normal.woff2', 'fonts/alegreya-sans-latin-500-normal.woff2',
@@ -16,6 +16,7 @@ const HOME = new URL('./', self.registration.scope).pathname;
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin || !url.pathname.startsWith(HOME)) return;
+  if (url.pathname.includes('/videos/')) return; // straight from the site: phones ask for a video in pieces, and it's too big to keep
   if (req.mode === 'navigate') {
     if (url.pathname !== HOME && url.pathname !== HOME + 'index.html') return;
     const saved = () => caches.match('index.html');
