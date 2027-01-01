@@ -185,14 +185,22 @@ How it works, and what is changed by hand, is in `README.md`.
   `tn` is a closer cut for the small picture, `m` a second photo after a tap. The Ryder Cup poster first sent had the 2025
   badge, so the owner sent two photos with the 2027 one: never put the 2025 badge up. The words name no item, as what's
   in the photos may not all be in stock.
-- The More page (the owner, 31 Dec 2026: the old list was over two screens long) fits on one screen of a 360 x 697 phone with
-  the app added: keep it so. Two buttons to a row, four in each of Play, Visit and Members, and the four "Follow the club"
-  links on one line. Photos, Fixtures and Club notes aren't on it, as they're in the bar below; no hours or par either (on
+- The More page (the owner, 31 Dec 2026: the old list was over two screens long) fits on one screen with
+  the app added, on phones from the iPhone SE (375 x 647 inside the app) and 360 x 668 up: keep it so (the owner, 1 Jan 2027).
+  The seven rows share the height the phone has (`--row`, 45 to 56px); only very old phones (360 x 568) scroll a little. Two
+  buttons to a row, four in each of Play, Visit and Members, then Golf Ireland across the full width, and Facebook, Instagram,
+  X and Website on one line with no heading (it took the room; screen readers still hear "Follow The Club"). Photos, Fixtures and Club notes aren't on it, as they're in the bar below; no hours or par either (on
   Home). Each button has a photo behind it, fading into the green under the words (the owner's idea; a small photo at the side
   was offered and not chosen); Members' Login has the swan. The second value after a photo's name in `L()` places it.
+- Golf Ireland app (`golfIreland()`; the owner, 1 Jan 2027): a button on More and in the Members' Area with Golf Ireland's own
+  white logo on its own dark blue (#00313f), cut from the owner's screenshot of their app (`icons/golf-ireland.webp`), and
+  "Handicap & Scores". It opens the app's page in the phone's store (Google Play or the App Store, the links on
+  golfireland.ie/my-golf-app; that page itself on a computer), where Open is: Golf Ireland has set up no link that opens the
+  app straight away (looked for 1 Jan 2027). Handicaps and scores stay behind its own login. Not on Home, which is full enough.
+  If the logo can't load, its name shows in words, as for Trackman's.
 - Home's two buttons have pictures too (the owner, 31 Dec 2026): the golfer in Book A Tee Time, which stays gold (in green it
   faded into the page), and the swan on Members' Login. That swan, there and on the More page, is `icons/swan-pale.png`, the
-  pale gold of Home's hours, at 43px: the darker gold at 38px looked muddled to the owner. It shrinks before the words touch it.
+  pale gold of Home's hours, at 43px (39px on More on the smallest phones): the darker gold at 38px looked muddled to the owner. It shrinks before the words touch it.
 - First-time login box (the owner, 31 Dec 2026): BRS doesn't keep members logged in, and nothing here can change that, but
   a phone that saved the password fills it in (it does on the owner's). So the first tap on Members' Login, wherever it is
   (`LOGIN`: Home, More, the Members' area, the booking box), opens `openLogin()`: log in, tap Save, and what to do next time.
