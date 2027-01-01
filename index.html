@@ -371,6 +371,10 @@ const PH=[
  ["range-screen","range","Choose a course to play on the Trackman screen",1200,1500],
  ["range-dusk","range","The range at dusk",1125,1500],
  ["range-night","range","Floodlit until 9pm",1125,1500],
+ ["sign-ashleigh","range","Ashleigh Farms, range sponsor",1500,1125],
+ ["sign-cleanzone","range","Cleanzone Technology, range sponsor",1500,1125],
+ ["sign-dungarvan","range","Dungarvan Transport, range sponsor",1500,1125],
+ ["sign-kereen","range","Kereen Building Services, range sponsor",1500,1125],
  ["shop","shop","In the Pro Shop",1023,1366],
  ["shop-clubs","shop","Clubs and clothing",1077,1436],
  ["shop-ping","shop","Shoes, bags and clothing",920,1226],
@@ -690,7 +694,7 @@ photos:{tab:'photos',title:'Photos',html(){
  const days=notes.flatMap(n=>n.days.filter(x=>!ALBUMS.some(a=>a.post===n.id&&a.skip.test(x.u))).map(x=>({s:small(x.u),b:x.u,r:x.r,c:'Club notes, '+day(n.date),story:n.id}))),g=PAGES.photos.g||'all';
  const have=GROUPS;after=()=>{const c=$('main').querySelector('.chips'),b=c.querySelector('[aria-pressed=true]');if(b&&b.offsetLeft+b.offsetWidth>c.clientWidth)c.scrollLeft=b.offsetLeft-(c.clientWidth-b.offsetWidth)/2};
  return`<div class="chips" role="group" aria-label="Choose photos">${[['all','All'],...have].map(([k,t])=>`<button data-g="${k}" aria-pressed="${k===g}">${k===g?t.replace('-grey',''):t}</button>`).join('')}</div><div class="pics">${have.filter(([k])=>g==='all'||g===k).map(([k,t])=>{
-  const grid=a=>{const s=addSet(a);return`<div class="just">${a.map((p,i)=>p.n?pic(p.n,s).replace('class="ph"',i%5===0&&p.r>1.1?'class="ph big"':'class="ph"'):`<button class="ph${i%5===0&&p.r>1.1?' big':''}" data-ph="${s}:${i}" style="--r:${p.r.toFixed(3)}" aria-label="${esc(p.c)}, enlarge"><img src="${esc(p.s)}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>`},H=g==='all'?'h3':'h2';
+  const grid=a=>{const s=addSet(a);return`<div class="just">${a.map((p,i)=>p.n?pic(p.n,s).replace('class="ph"',i%5===0&&p.r>1.1&&!/^sign-/.test(p.n)?'class="ph big"':'class="ph"'):`<button class="ph${i%5===0&&p.r>1.1?' big':''}" data-ph="${s}:${i}" style="--r:${p.r.toFixed(3)}" aria-label="${esc(p.c)}, enlarge"><img src="${esc(p.s)}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>`},H=g==='all'?'h3':'h2';
   return`<section>${g==='all'?`<h2>${t}</h2>`:''}${k==='days'?alb.map(x=>`<${H} class="alb">${esc(x.t)}</${H}>${grid(x.a)}`).join('')+(days.length?`<${H} class="alb">From The Club Notes</${H}>${grid(days)}`:''):grid(PH.filter(x=>x[1]===k).map(x=>P[x[0]]))}</section>`}).join('')}</div><div style="height:24px"></div>`}},
 
 news:{tab:'news',title:'Club Notes',html(){
@@ -753,7 +757,7 @@ ${f?f.map((f,i,a)=>`<section><h2>${f.y} Rates</h2><table class="fee"><thead><tr>
 <section class="box"><h3>Play &amp; Stay</h3><p>Accommodation packages are available with the Park Hotel, Dungarvan.</p><a class="btn line" href="tel:+3535842899">${ic('tel')}Call the Park Hotel</a></section></div>`}},
 
 range:{title:'Driving Range',html(){
- return`${gal('range','range-bays','range-dusk','range-screen','range-night')}<div class="pg"><section><h1><img class="tm" src="icons/trackman-range-grey.webp" alt="Trackman Range" width="1080" height="72"></h1><p class="lead">Open until 9pm every night, for members, visitors and anyone picking up a club for the first time.</p><div class="acts2"><button class="btn gold" data-spon>See Our Range Sponsors${ic('next')}</button><a class="btn line" href="${MAPS}" target="_blank" rel="noopener">${ic('pin')}Directions</a></div></section>
+ return`${gal('range','range-bays','range-dusk','range-screen','range-night','sign-ashleigh','sign-cleanzone','sign-dungarvan','sign-kereen')}<div class="pg"><section><h1><img class="tm" src="icons/trackman-range-grey.webp" alt="Trackman Range" width="1080" height="72"></h1><p class="lead">Open until 9pm every night, for members, visitors and anyone picking up a club for the first time.</p><div class="acts2"><button class="btn gold" data-spon>See Our Range Sponsors${ic('next')}</button><a class="btn line" href="${MAPS}" target="_blank" rel="noopener">${ic('pin')}Directions</a></div></section>
 <section><button class="ph play" data-ph="${addSet([{s:'photos/range-play.webp',b:'photos/range-play.webp',c:'Play. Practice. Improve. Trackman on the driving range'}])}:0" aria-label="Play. Practice. Improve. Trackman on the driving range, enlarge"><img src="photos/range-play.webp" alt="" width="1080" height="1350" loading="lazy" decoding="async"></button><h2>See Every Shot</h2><p>Trackman is the radar used on the world’s top tours. After each shot it shows you:</p><ul class="ticks"><li>Ball speed and club speed</li><li>Carry distance</li><li>Launch angle</li><li>Spin</li></ul><p>The free TrackMan app saves your numbers.</p></section>
 <section><h2>Play Adare Manor From The Bay</h2><p>Play long and short game challenges, or a virtual round at Adare Manor, the 2027 Ryder Cup venue, for the price of a bucket of balls. It suits a night out with friends or a children’s party too.</p></section>
 <section class="box"><h3>Lessons On The Range</h3><p>PGA Professional Colin O’Gorman coaches beginners and experienced players.</p><a class="btn" href="#/proshop">Lessons and the Pro Shop</a></section>
