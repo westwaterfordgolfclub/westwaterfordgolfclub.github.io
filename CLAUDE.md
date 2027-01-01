@@ -173,7 +173,9 @@ How it works, and what is changed by hand, is in `README.md`.
   club calls each "a main sponsor"; not on Home. Each is its real sign at the range, cut out of a photo and straightened
   (`photos/sponsors/{id}.webp`, 1080 x 440). A tap opens its page (`#/sponsor/{id}`): the club's own words from Facebook, less
   emojis and hashtags, a button to its website (the address in the post) and a photo (`{id}-bay.webp`). More are on the way from
-  the owner: add each to `SPONSORS` in its place, with its two pictures.
+  the owner: add each to `SPONSORS` in its place, with its two pictures. Kereen (the owner, 1 Jan 2027) has a half-size sign, so it is
+  shown half the width (`half:1`, 720 x 638) and comes after all the main ones, whatever its name; the next half-size one goes
+  beside it. So the heading is "Our Range Sponsors", no longer "Our Main Sponsors".
 - Two pictures from the club's Facebook page (the owner, 31 Dec 2026). "Play. Practice. Improve." (`photos/range-play.webp`) is on
   the Driving Range page over "See every shot", cut to a band with its words showing; not on Home's tile, which has words of its
   own. The Race to St Patrick's Day poster (`photos/race-st-patricks.webp`) is small on its card on Fixtures, as
@@ -183,7 +185,7 @@ How it works, and what is changed by hand, is in `README.md`.
   four pages, best first: Home under today's list, Fixtures under
   Book A Tee Time, Club Notes under the top story, Green Fees under Book A Tee Time. Never more than one on a page, always
   after the club's own button or story, and not on the Driving Range
-  page, whose three main sponsors are there. A dark green one, as in the GAA app, was shown and not chosen: it looked like a
+  page, whose sponsors are there. A dark green one, as in the GAA app, was shown and not chosen: it looked like a
   booking button. The class isn't called "ad", as ad blockers hide that. A sold advert keeps the "Advertisement" label: the
   advertiser's own picture and link, no ad network. Green Fees has the Park Hotel's Play & Stay, so no rival hotel there.
   GitHub allows adverts so long as they aren't what the site is mainly for: read its rules again before adding more.
