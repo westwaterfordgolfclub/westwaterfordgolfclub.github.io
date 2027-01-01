@@ -96,7 +96,9 @@ How it works, and what is changed by hand, is in `README.md`.
   (`icons/trackman-range-grey.webp`, made the same way from the owner's orange and grey file). `icons/trackman.webp` is the
   logo alone, as the owner sent it: not used now. On Photos it is the driving range's tab, 172px wide (grey on the pale tab,
   white on the green one when it's chosen), and the heading over those photos under All, in grey (the owner, 1 Jan 2027;
-  the words, and TRACKMAN alone, were shown and not chosen).
+  the words, and TRACKMAN alone, were shown and not chosen). On More it is the driving range's button, on two lines
+  (`icons/trackman-range-2.webp`, RANGE moved under TRACKMAN; the owner, 1 Jan 2027: on one line the letters were too
+  small), 120px wide, and the green reaches further across that photo so the last letters stay clear of the pale roof.
 - The tiles' titles on Home are in capitals (the owner, 31 Dec 2026), to match TRACKMAN RANGE; the small lines under them
   keep a capital on each word. They are a little smaller than before, and smaller again on phones under 360px wide, so
   "Members' Area" stays on one line and no title takes three: check a new title at 320 and 360px.
