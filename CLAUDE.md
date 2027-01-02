@@ -322,7 +322,7 @@ How it works, and what is changed by hand, is in `README.md`.
 - `LIVE`: the club's own Firebase project `west-waterford-golf-club` (Realtime Database, europe-west1; free plan), apart
   from Munster GAA's. The web key is public by design. One record, `/course`: `s` open or shut, `n` note (80 letters at
   most), `t` server time, and `u` the time people see (`06:30`, Irish time), only sent when it was set by hand. Rules:
-  anyone reads `/course`; only a signed-in login writes it, checked field by field; nothing but it, `/board` and `/log` (both below) can be read or written.
+  anyone reads `/course`; only a signed-in login writes it, checked field by field; nothing but it, `/board`, `/log` and `/pics` (all below) can be read or written.
   The owner added the rule for `u` in the Firebase console on 31 Dec 2026; without it the database refuses a time set by hand. Logins are made by the owner in the Firebase console, one for each person; sign-up is
   switched off and must stay off (checked 30 Dec 2026: any login can change the status).
 - The login is kept in the phone's storage for the app's address (`ww-auth`): when the app moves to its final address,
@@ -332,7 +332,7 @@ How it works, and what is changed by hand, is in `README.md`.
 
 - So staff can change the app when the owner isn't available (the owner's idea, 2 Jan 2027). Ten taps, then the same login
   as Course Status; anyone with a login can do all three (the owner): Course Status, Notice On Home, Fixtures Cards. Not
-  counted, and not linked anywhere. Words and dates only, no photos, so nobody can break the app.
+  counted, and not linked anywhere. Words, dates and one poster a card (below), so nobody can break the app.
 - Notice: a headline, a few words and a last day (two months at most). It shows on Home above today's list until then.
 - Cards: staff add their own (12 at most), and change or hide the app's own (`ONNOW`, `EVENTS`). A card's key is made from
   its title `t` (`bKey`): change that title and a change or a "hide" made by staff no longer applies to it. A changed card
@@ -352,6 +352,12 @@ How it works, and what is changed by hand, is in `README.md`.
   If the line is refused, a course change is sent without it: a Closed must always get through.
 - `/board` is read when the app opens or comes back, and every half minute on Home and Fixtures. Saved, so it shows with no signal.
 
+- Posters (the owner's wish, 2 Jan 2027): staff can put one picture on a card. `shrink()` draws it again on their phone, 1080
+  wide at most and about 300 KB (which also drops where a photo was taken), and it's sent in the same go as the card, to
+  `/pics/{name}`: on the free plan (Firebase's own file storage needs the paid one), and apart from `/board`, which every phone
+  reads each half minute. A picture never changes under its name, so each phone fetches it once and keeps it (`club-posters`, a
+  store `sw.js` leaves alone). One no card uses, nor Undo would bring back, is deleted at the next save. Anyone can read a
+  poster by its name; only a login adds one. `i:'none'` on a card: staff took the app's own poster off.
 - From the code check of 2 Jan 2027: before an Open is sent, `newClosed()` reads the record again, and stops once if somebody has
   set Closed since the page was opened (a second tap sends it; a Closed is never held up). A card of the app's own that staff
   end early goes to Hidden at the next save, or clearing it out would bring the app's own back. What's typed stays if the
