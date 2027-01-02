@@ -352,6 +352,11 @@ How it works, and what is changed by hand, is in `README.md`.
   If the line is refused, a course change is sent without it: a Closed must always get through.
 - `/board` is read when the app opens or comes back, and every half minute on Home and Fixtures. Saved, so it shows with no signal.
 
+- From the code check of 2 Jan 2027: before an Open is sent, `newClosed()` reads the record again, and stops once if somebody has
+  set Closed since the page was opened (a second tap sends it; a Closed is never held up). A card of the app's own that staff
+  end early goes to Hidden at the next save, or clearing it out would bring the app's own back. What's typed stays if the
+  login has ended, and signing out can't be undone by a renewal on its way.
+
 ## Waiting on the club
 
 - A Course Status page on the club website, and who updates it each morning.
