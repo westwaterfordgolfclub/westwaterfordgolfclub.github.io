@@ -131,10 +131,11 @@ How it works, and what is changed by hand, is in `README.md`.
   today" (the Race's exact last day isn't known, so it reads "Play any day"). While the club website has no list with games to
   come, one line says next year's lists will show, with "Show the 2026 list" as a link: no Gents and Ladies buttons over nothing.
   They come back by themselves with the new list.
-- Fixtures' first screen (the owner, 1 Jan 2027: the advert must show on it, as it is easier to sell there): two short cards (On Now
-  first, then Coming Up), Book A Tee Time, then the advert, all without scrolling. The rest of each card (the Race's line; the Lions
-  Club's days, price and buttons) opens with "More Details" (`op` keeps it open when the page is drawn again). Any third card and
-  This Week At The Club go under the advert. `gone` on an `ONNOW` line takes it away before its last day.
+- Fixtures' first screen (the owner, 1 Jan 2027: the advert must show on it, as it is easier to sell there): up to three slim cards (`.fl`;
+  the owner, 2 Jan 2027: the page had got very long), On Now first, then Coming Up, each with its green or gold banner (the owner
+  likes these: a plain list without them was turned down), Book A Tee Time, then the advert, all without scrolling. The rest of each card (the Race's line; the Lions
+  Club's days, price and buttons) opens with "More Details" (`op` keeps it open when the page is drawn again). Any after the third, and
+  This Week At The Club, go under the advert. An event shows its short name (`home`) here. `gone` on an `ONNOW` line takes it away before its last day.
 - "This Week At The Club" on Fixtures (the owner, 31 Dec 2026), under the advert: read by the app from
   the newest club notes, nothing typed in. Each note since July 2026 ends with a heading "This week's events:" and short lists
   under Mixed, Ladies and Gents: `weekList()` reads them, `week()` picks what still counts. The club's own words, with the days
