@@ -216,6 +216,7 @@ details p{padding:0 0 15px}
 #dsh{display:grid;gap:14px}#dsh>*{margin:0}#dsh h1{font-size:29px}#dsh form{display:grid;gap:8px}#dsh label,#dsh .dl{display:block;font-weight:700;color:var(--brown);margin:0 0 5px}#dsh input,#dsh textarea{width:100%;min-width:0;height:50px;padding:8px 12px;border:1.5px solid #8b8273;border-radius:6px;background:#fff;color:var(--ink);font:inherit;font-size:18px;-webkit-appearance:none;appearance:none;text-align:left}#dsh textarea{height:auto;line-height:1.35;resize:vertical}#dsh .two2>div{min-width:0}#dsh input[type=date]{padding:8px 8px;font-size:16.5px}#dsh .hint{color:var(--soft)}#dsh .btn[disabled],#dsh [data-db][disabled]{opacity:.6}#dto{margin-top:8px}
 .di{display:flex;align-items:center;gap:14px;padding:14px;border-radius:10px;box-shadow:0 0 0 1px var(--line),0 2px 8px #0000001a;color:var(--ink);text-decoration:none}.di div{flex:1;min-width:0}.di b{display:block;font-size:20px;line-height:1.2;color:var(--brown)}.di span{font-size:16.5px;color:var(--soft);overflow-wrap:anywhere}.di>i{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--mist);color:var(--green)}.di>i svg{width:24px;height:24px}.di>svg{flex:none;width:20px;height:20px;color:var(--golddeep)}
 .dseg{display:flex;gap:6px}.dseg button{flex:1;min-height:46px;padding:4px;border:0;border-radius:6px;background:var(--mist);font:inherit;font-size:16.5px;font-weight:700;color:var(--brown)}.dseg [aria-pressed=true]{background:var(--green);color:#fff}.dlook{border-top:1px solid var(--line);padding-top:12px}.dlook p{margin:0 0 10px}.dlook .cap{font-size:15px;font-weight:700;color:var(--soft);margin:0 0 8px}.dok{background:#e6f2ea;color:#1c5c37;font-weight:700;padding:10px 14px;border-radius:8px}
+.dlook .btn{display:flex;width:fit-content}.dlook .btn+.btn{margin-top:10px}#dby{display:block;min-height:1.4em;font-size:16px;color:var(--soft);overflow-wrap:anywhere}#dlg h2{font-size:20px;margin:0 0 8px}#dlg div+h2{margin-top:14px}#dlg .rc{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}.rc>i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--mist);color:var(--green)}.rc>i svg{width:23px;height:23px}.rc b{display:block;font-size:18px;line-height:1.25;color:var(--brown)}.rc span{display:block;font-size:16px;line-height:1.35;color:var(--soft);overflow-wrap:anywhere}
 .dc{border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 2px 8px #0000001a}.dc .cs{padding:3px 14px;font-size:16px;margin:0}.dc .cs b{font-size:16.5px}.bd{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 14px}.bd strong{flex:1;min-width:0;font-size:18.5px;line-height:1.2;color:var(--brown);overflow-wrap:anywhere}.pr b.f{margin-left:0}.bd .pr{font-weight:500;margin-top:4px}.bd a,.bd button{flex:none;min-height:44px;display:flex;align-items:center;border:1.5px solid var(--green);background:#fff;color:var(--green);border-radius:6px;padding:4px 10px;font:inherit;font-weight:700;font-size:16px;text-decoration:none}#dsh .dd{margin:0;padding:0 14px 12px;font-size:17px;overflow-wrap:anywhere}
 
 /* tab bar */
@@ -591,9 +592,14 @@ async function token(fresh){
  const [r,d]=await post('https://securetoken.googleapis.com/v1/token?key='+LIVE.key,{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(a.refresh)});
  if(!r.ok){if([400,401,403].includes(r.status)){setAuth(null);throw Error('Sign in again to change this.')}throw Error('Couldn’t get through. Try again in a minute.')}
  setAuth({id:d.id_token,refresh:d.refresh_token,exp:Date.now()+(+d.expires_in||3600)*1e3});return d.id_token}
+/* Recent Changes: each change is sent together with a line in /log saying what it was and whose login made it (the rules check the email against the
+   login's own), so both are saved or neither. Only staff who are signed in can read /log: the emails are never in the records everyone reads */
+const mailOf=T=>{try{return JSON.parse(atob(T.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).email||''}catch{return''}};
+async function both(k,v,T,e){const id=Date.now().toString(36)+Math.random().toString(36).slice(2,8),[r,d]=await post(LIVE.db+'/.json?auth='+T,{method:'PATCH',body:JSON.stringify({[k]:v,['log/'+id]:{t:{'.sv':'timestamp'},e:mailOf(T),k:e.k,l:e.l.slice(0,60),...e.d&&{d:e.d.slice(0,100)}}})});return[r,d?.[k]]}
 async function putCourse(v){ // v: {s,n}, with u (06:30) if the time was set by hand, or null to take it down
- const send=async f=>post(LIVE.db+'/course.json?auth='+await token(f),v?{method:'PUT',body:JSON.stringify({...v,t:{'.sv':'timestamp'}})}:{method:'DELETE'});
- let [r,d]=await send();if(r.status===401)[r,d]=await send(true);
+ const e={k:'c',l:!v?'Course Status Taken Down':v.s==='open'?'Course Set To Open':'Course Set To Closed',d:v?[v.n,v.u&&'Time shown: '+h12(v.u)].filter(Boolean).join('. '):''},val=v?{...v,t:{'.sv':'timestamp'}}:null;
+ let [r,d]=await both('course',val,await token(),e);if(r.status===401)[r,d]=await both('course',val,await token(true),e);
+ if(r.status===401)[r,d]=await post(LIVE.db+'/course.json?auth='+await token(),v?{method:'PUT',body:JSON.stringify(val)}:{method:'DELETE'}); // the list must never stop a Closed getting through: sent without it
  if(!r.ok)throw Error(r.status===401||r.status===403?v?.u?'That time couldn’t be saved. Try again with the time left as it is now.':'This login isn’t allowed to change it.':'Couldn’t put it in just now. Try again in a minute.');
  cPut++;C.app=v?{...v,t:typeof d?.t==='number'?d.t:Date.now()}:null;cOff.app=false;store.set('ww-course',C)}
 const said=s=>`Course ${s.open?'Open':'Closed'}`,longDay=()=>day(today(),{weekday:'long',day:'numeric',month:'long'});
@@ -625,7 +631,7 @@ async function run(b,fn,t,keep){if(ST.busy)return;ST.busy=true;ST.msg='';b.disab
 function stTap(b){const v=b.dataset.st,a=C.app;if(ST.busy)return;
  if(v==='open'||v==='shut'){ST.pick=v;for(const x of $('stp').querySelectorAll('.stb button'))x.setAttribute('aria-pressed',x.dataset.st===v);$('stp').querySelector('.err[role]')?.remove();return}
  if(v==='edit'){ST.time=course().held?a.u:'';ST.edit=true;ST.pick=a.s;ST.note=a.n;return drawStatus(true)}
- if(v==='out'){setAuth(null);Object.assign(ST,{pick:'',note:'',time:'',edit:false});return drawStatus(true)}
+ if(v==='out'){setAuth(null);LG=null;Object.assign(ST,{pick:'',note:'',time:'',edit:false});return drawStatus(true)}
  if(v==='clear')return run(b,async()=>{await putCourse(null);Object.assign(ST,{pick:'',note:'',time:'',edit:false})},'Taking it down…');
  if(v==='put'){if(!ST.pick){ST.msg='Tap Open or Closed first.';drawStatus(true);ST.msg='';return}
   if(stBad())return $('stt').focus();
@@ -642,12 +648,12 @@ let bMemo=['',null];const board=()=>{const s=BR?.s||'';if(bMemo[0]!==s||!bMemo[1
 const bSet=r=>{const was=JSON.stringify(BR),f=bRec(r);BR=f;store.set(BKEY,f);return was!==JSON.stringify(f)},bDraw=()=>{const k=route()[0];if(cur===null)return;if(k==='home'||k==='fixtures')redraw();else if(k==='dash'&&!DB.f&&!DB.busy)drawDash(route()[1])};
 async function readBoard(wait=6e4){ // a phone that can't get it keeps what it has saved: each notice and card has its own last day
  if(bBusy||!LIVE.db||Date.now()-bAt<wait)return;bBusy=true;const put=bPut;try{const r=await get(LIVE.db+'/board.json',12e3);bAt=Date.now();if(put===bPut&&bSet(r))bDraw()}catch{bAt=Date.now()-Math.max(0,wait-3e4)}bBusy=false}
-async function saveBoard(fn,l){ // fn: what to change, given the board as it is now (read again first, so nobody else's change is lost)
+async function saveBoard(fn,l,e){ // e: its line in Recent Changes; fn: what to change, given the board as it is now (read again first, so nobody else's change is lost)
  for(let i=0;;i++){const T=await token(i>0),[g,was]=await post(LIVE.db+'/board.json',{});if(!g.ok)throw Error('Couldn’t get through. Try again in a minute.');
   const b=bRec(was)||{r:0,s:'{}'},now=bClean(b.s),next=fn(structuredClone(now),b),live=builtIn().map(x=>x.key);
   next.c=next.c.filter(c=>c.to>=today());next.x=next.x.filter(k=>live.includes(k)||next.c.some(c=>c.id===k));if(next.n&&next.n.to<today())next.n=null;
   const rec={r:b.r+1,l:bTxt(l,80),s:JSON.stringify(next),p:JSON.stringify(now)};
-  const [r,d]=await post(LIVE.db+'/board.json?auth='+T,{method:'PUT',body:JSON.stringify({...rec,t:{'.sv':'timestamp'}})});
+  const [r,d]=await both('board',{...rec,t:{'.sv':'timestamp'}},T,e);
   if(r.ok){bPut++;bAt=Date.now();bSet({...rec,t:typeof d?.t==='number'?d.t:Date.now()});return}
   if(i>0||![401,403].includes(r.status))throw Error([401,403].includes(r.status)?'Couldn’t save that. Sign out on this phone, sign in again and try once more.':'Couldn’t put it in just now. Try again in a minute.')}} // refused once: the login was old, or someone else got in first
 /* the cards on Fixtures: the app's own (ONNOW, EVENTS), as staff changed them, and the ones staff added */
@@ -663,6 +669,16 @@ const bPr=c=>[c.at,c.p].filter(Boolean).map(x=>`<span>${esc(x).replace(/(€\d[\
 const notice=(n=bNotice())=>n?`<div class="ntc" role="note"><b>${esc(caps(n.h))}</b>${n.w?`<p>${esc(n.w)}</p>`:''}</div>`:'';
 const bHome=()=>bCards().filter(c=>c.on||c.o&&(c.o.e?c.o.e.hm<=today():true)).map(c=>`<a href="#/fixtures"><span>${esc(caps(c.t))}</span><b>${esc(caps(c.at||c.when))}</b></a>`).join(''); // on Home's list: the staff's own on their days, a changed one whenever the app's was there
 
+/* Recent Changes: the newest 50, read when the menu or the list is opened. Never kept on the phone */
+let LG=null,lBad=false,lBusy=false;
+async function readLog(){if(!auth()||lBusy)return;lBusy=true;lBad=false;
+ try{const q=T=>post(LIVE.db+'/log.json?orderBy=%22t%22&limitToLast=50&auth='+T,{});let [r,d]=await q(await token());if(r.status===401)[r,d]=await q(await token(true));if(!r.ok)throw 0;
+  LG=Object.values(d&&typeof d==='object'?d:{}).filter(x=>x&&x.t>0&&typeof x.l==='string'&&typeof x.e==='string').sort((a,b)=>b.t-a.t)}catch{lBad=true}lBusy=false;if(!auth())LG=null;drawLog()}
+function drawLog(){const by=$('dby'),L=$('dlg');if(by){const x=LG?.find(x=>x.t===BR?.t);by.textContent=x?'by '+x.e:''}if(!L)return;let was='',h='';const T=today(),Y=plus(T,-1);
+ for(const x of LG||[]){const at=new Date(x.t),d=ymd(at);if(d!==was){h+=`${was?'</div>':''}<h2>${d===T?'Today':d===Y?'Yesterday':day(d,{weekday:'long',...dm}).replace(',','')}</h2><div>`;was=d}
+  h+=`<div class="rc"><i>${ic({c:'flag',n:'say',f:'cal'}[x.k]||'back')}</i><div><b>${esc(x.l)}</b>${typeof x.d==='string'&&x.d?`<span>${esc(x.d)}</span>`:''}<span>${clock(at)}, ${esc(x.e)}</span></div></div>`}
+ L.innerHTML=(h?h+'</div>':lBad?'':LG?'<p>No changes yet.</p>':'<p class="hint">Getting the list…</p>')+(lBad?'<p class="err" role="alert">Couldn’t get the list just now. Check your signal and try again.</p><button class="btn line" data-db="log">Try Again</button>':'')}
+
 /* the dashboard's own pages: the menu, notice, cards, and card-{id} (card-new to add one) */
 const dWhen=t=>{const d=new Date(t),y=ymd(d);return(y===today()?'today':day(y,dm))+' at '+clock(d)};
 function drawDash(a='',focus){
@@ -673,6 +689,7 @@ function drawDash(a='',focus){
  else if(a==='notice'){const n=bNotice(),v=DB.f||(DB.f={h:n?.h||'',w:n?.w||'',to:n?.to||today()}),T=today(),tm=plus(T,1),pick=v.pick??(v.to!==T&&v.to!==tm);v.pick=pick;
   h=`<h1>${n?'Change The Notice':'Put Up A Notice'}</h1>${f('dh','Headline',v.h,'maxlength="60" placeholder="Sunday’s Competition Is Off"')}${area('dw','A few words, if you like',v.w,200)}<div role="group" aria-labelledby="dtl"><p class="dl" id="dtl">Take it down after</p><div class="dseg">${[[T,'Today'],[tm,'Tomorrow'],['','Pick a day']].map(([d,l])=>`<button data-db="to" data-v="${d}" aria-pressed="${d?!pick&&v.to===d:pick}">${l}</button>`).join('')}</div>${pick?`<input id="dto" type="date" aria-label="Last day" min="${T}" max="${plus(T,60)}" value="${v.to}">`:''}</div><div class="dlook"><p class="cap">How it will look</p><div id="dpv"></div></div>${err}<button class="btn" data-db="nput">Put It Live</button>${n?'<button class="btn line" data-db="nclear">Take It Down Now</button>':''}`;
   live=()=>$('dpv').innerHTML=v.h.trim()?notice({h:bTxt(v.h,60),w:bTxt(v.w,200)}):'<p class="hint">Type a headline to see it here.</p>'}
+ else if(a==='log'){h='<h1>Recent Changes</h1><div id="dlg"></div>';live=drawLog}
  else if(a==='cards'){const L=[...bCards().map(c=>({key:c.id,on:c.on,when:c.when,t:caps(c.t),to:c.to,mine:1})),...builtIn().filter(x=>!bGone(x.x.t)).map(x=>({...x,on:today()>=x.from}))].sort((p,q)=>!!q.on-!!p.on||(p.to<q.to?-1:p.to>q.to?1:0)),H=b.x.map(k=>b.c.find(c=>c.id===k&&c.to>=today())||builtIn().find(x=>x.key===k)).filter(Boolean);
   h=`<h1>Fixtures Cards</h1>${ok}<p class="hint">These show at the top of Fixtures.</p>${L.map(c=>`<div class="dc"><p class="cs ${c.on?'ok':'up'}"><b><i></i>${c.on?'On Now':'Coming Up'}</b><span>${esc(c.when)}</span></p><div class="bd"><strong>${esc(c.t)}</strong><a href="#/dash/card-${c.key}" aria-label="Change ${esc(c.t)}">Change</a><button data-db="hide" data-v="${c.key}" aria-label="Hide ${esc(c.t)}">Hide</button></div></div>`).join('')||'<p>No cards are showing.</p>'}${err}<a class="btn" href="#/dash/card-new">Add A Card</a>${H.length?`<h2>Hidden</h2>${H.map(c=>`<div class="dc"><div class="bd"><strong>${esc(caps(c.t))}</strong><button data-db="show" data-v="${c.id||c.key}" aria-label="Show ${esc(c.t)} again">Show Again</button></div></div>`).join('')}`:''}`}
  else if(/^card-/.test(a)){const k=a.slice(5),c=b.c.find(x=>x.id===k),o=builtIn().find(x=>x.key===k),s=c||o;
@@ -681,9 +698,9 @@ function drawDash(a='',focus){
    h=`<h1>${s?'Change This Card':'Add A Card'}</h1>${f('dt','What’s on',v.t,'maxlength="60"')}<div class="two2">${f('dfrom','First day',v.from,`type="date" min="${plus(today(),-365)}"`)}${f('dlast','Last day',v.to,`type="date" min="${today()}"`)}${f('dat','Time',v.at,'maxlength="40" placeholder="11am"')}${f('dp','Price',v.p,'maxlength="40" placeholder="Entry €10"')}</div>${area('dd','Details, if you like',v.d,300)}<div class="dlook"><p class="cap">How it will look</p><div id="dpv" class="fxp"></div></div>${err}<button class="btn" data-db="cput" data-v="${k}">Put It Live</button>${c?`<button class="btn line" data-db="cback" data-v="${k}">${o?'Put It Back As It Was':'Take It Down Now'}</button>`:''}`;
    live=()=>{const z=v.from&&v.to>=v.from,on=z&&today()>=v.from;$('dpv').innerHTML=v.t.trim()?`<div class="dc"><p class="cs ${on?'ok':'up'}"><b><i></i>${on?'On Now':'Coming Up'}</b><span>${z?on?v.to===today()?'Today':'Until '+day(v.to,dm):bWhen(v.from,v.to):'Pick the days'}</span></p><div class="bd"><strong>${esc(caps(bTxt(v.t,60)))}${v.at||v.p?`<span class="pr">${bPr(v)}</span>`:''}</strong></div>${v.d.trim()?`<p class="dd">${esc(bTxt(v.d,300))}</p>`:''}</div>`:'<p class="hint">Type what’s on to see it here.</p>'}}}
  else{const n=bNotice(),{s}=course(),k=bCards().length+builtIn().filter(x=>!bGone(x.x.t)).length;
-  h=`<h1>What Would You Like To Change?</h1>${ok}${go('status','flag','Course Status',s?`${s.open?'Open':'Closed'}${s.at?', updated '+s.at:''}`:'No answer yet today')}${go('dash/notice','say','Notice On Home',n?`Up now: ${esc(caps(n.h))}`:'Nothing up at the moment')}${go('dash/cards','cal','Fixtures Cards',k===1?'1 showing':k+' showing')}${err}${BR?.l?`<div class="dlook"><p class="cap">Last change</p><p>${esc(BR.l)}, ${dWhen(BR.t)}</p>${BR.p?'<button class="btn line" data-db="undo">Undo Last Change</button>':''}</div>`:''}<button class="lnk" data-db="out">Sign out on this phone</button>`}
+  h=`<h1>What Would You Like To Change?</h1>${ok}${go('status','flag','Course Status',s?`${s.open?'Open':'Closed'}${s.at?', updated '+s.at:''}`:'No answer yet today')}${go('dash/notice','say','Notice On Home',n?`Up now: ${esc(caps(n.h))}`:'Nothing up at the moment')}${go('dash/cards','cal','Fixtures Cards',k===1?'1 showing':k+' showing')}${err}<div class="dlook">${BR?.l?`<p class="cap">Last change</p><p>${esc(BR.l)}, ${dWhen(BR.t)}<span id="dby"></span></p>${BR.p?'<button class="btn line" data-db="undo">Undo Last Change</button>':''}`:''}<a class="btn line" href="#/dash/log">See Recent Changes</a></div><button class="lnk" data-db="out">Sign out on this phone</button>`;live=drawLog}
  B.innerHTML=h;DB.msg=DB.ok='';live?.();
- const S=$('dsin');if(S)S.onsubmit=e=>{e.preventDefault();dRun(S.querySelector('.btn'),()=>signIn($('dsem').value.trim(),$('dspw').value),'Signing in…')};
+ const S=$('dsin');if(S)S.onsubmit=e=>{e.preventDefault();dRun(S.querySelector('.btn'),async()=>{await signIn($('dsem').value.trim(),$('dspw').value);readLog()},'Signing in…')};
  for(const [id,k] of[['dh','h'],['dw','w'],['dto','to'],['dt','t'],['dfrom','from'],['dlast','to'],['dat','at'],['dp','p'],['dd','d']]){const i=$(id);if(i)i.oninput=()=>{DB.f[k]=i.value;if(id==='dfrom'&&i.value&&(!DB.f.to||DB.f.to<i.value)){DB.f.to=i.value;$('dlast').value=i.value}B.querySelector('.err')?.remove();live()}}
  if(focus){const x=B.querySelector('h1');x.tabIndex=-1;x.focus({preventScroll:true});scrollTo(0,0)}}
 async function dRun(b,fn,t,ok,to){ // on a failure nothing is drawn again, so what was typed stays
@@ -693,16 +710,17 @@ async function dRun(b,fn,t,ok,to){ // on a failure nothing is drawn again, so wh
 const dErr=(b,m)=>{$('dsh').querySelector('.err')?.remove();b.insertAdjacentHTML('beforebegin',`<p class="err" role="alert">${esc(m)}</p>`)};
 function dTap(b){const a=b.dataset.db,k=b.dataset.v,v=DB.f,T=today();if(DB.busy)return;
  const named=k=>caps((board().c.find(c=>c.id===k)||builtIn().find(x=>x.key===k)||{t:'Card'}).t);
- if(a==='out'){setAuth(null);Object.assign(ST,{pick:'',note:'',time:'',edit:false});return drawDash('',true)}
+ if(a==='out'){setAuth(null);LG=null;Object.assign(ST,{pick:'',note:'',time:'',edit:false});return drawDash('',true)}
  if(a==='to'){v.pick=!k;if(k)v.to=k;drawDash('notice');return k?$('dsh').querySelector('[aria-pressed=true]').focus():$('dto').focus()}
- if(a==='undo'){const r=BR.r;return dRun(b,()=>saveBoard((n,was)=>{if(was.r!==r)throw Error('Somebody has just made another change. Go back and look again.');return bClean(was.p)},'Undone: '+BR.l.replace(/^Undone: /,'')),'Undoing…','Undone.')}
- if(a==='nput'){if(!bTxt(v.h,60))return dErr(b,'Type a headline first.');if(!bDay(v.to)||v.to<T)return dErr(b,'Pick the last day, today or later.');if(v.to>plus(T,60))return dErr(b,'Pick a last day within the next two months.');const n={h:bTxt(v.h,60),w:bTxt(v.w,200),to:v.to};return dRun(b,()=>saveBoard(o=>({...o,n}),'Notice put up'),'Putting it live…','The notice is live on Home.','#/dash')}
- if(a==='nclear')return dRun(b,()=>saveBoard(o=>({...o,n:null}),'Notice taken down'),'Taking it down…','The notice is down.','#/dash');
- if(a==='hide'||a==='show')return dRun(b,()=>saveBoard(o=>({...o,x:[...o.x.filter(y=>y!==k),...a==='hide'?[k]:[]]}),named(k)+(a==='hide'?' hidden':' shown again')),a==='hide'?'Hiding…':'Showing…',named(k)+(a==='hide'?' is hidden.':' is showing again.'));
- if(a==='cback')return dRun(b,()=>saveBoard(o=>({...o,c:o.c.filter(c=>c.id!==k),x:o.x.filter(y=>y!==k)}),named(k)+(builtIn().some(x=>x.key===k)?' put back':' taken down')),'One moment…','Done.','#/dash/cards');
+ if(a==='log'){lBad=false;LG=null;drawLog();return readLog()}
+ if(a==='undo'){const r=BR.r;return dRun(b,()=>saveBoard((n,was)=>{if(was.r!==r)throw Error('Somebody has just made another change. Go back and look again.');return bClean(was.p)},'Undone: '+BR.l.replace(/^Undone: /,''),{k:'u',l:'Change Undone',d:BR.l}),'Undoing…','Undone.')}
+ if(a==='nput'){if(!bTxt(v.h,60))return dErr(b,'Type a headline first.');if(!bDay(v.to)||v.to<T)return dErr(b,'Pick the last day, today or later.');if(v.to>plus(T,60))return dErr(b,'Pick a last day within the next two months.');const n={h:bTxt(v.h,60),w:bTxt(v.w,200),to:v.to};return dRun(b,()=>saveBoard(o=>({...o,n}),bNotice()?'Notice changed':'Notice put up',{k:'n',l:bNotice()?'Notice Changed':'Notice Put Up',d:caps(n.h)}),'Putting it live…','The notice is live on Home.','#/dash')}
+ if(a==='nclear')return dRun(b,()=>saveBoard(o=>({...o,n:null}),'Notice taken down',{k:'n',l:'Notice Taken Down',d:caps(bNotice()?.h||'')}),'Taking it down…','The notice is down.','#/dash');
+ if(a==='hide'||a==='show')return dRun(b,()=>saveBoard(o=>({...o,x:[...o.x.filter(y=>y!==k),...a==='hide'?[k]:[]]}),named(k)+(a==='hide'?' hidden':' shown again'),{k:'f',l:a==='hide'?'Card Hidden':'Card Shown Again',d:named(k)}),a==='hide'?'Hiding…':'Showing…',named(k)+(a==='hide'?' is hidden.':' is showing again.'));
+ if(a==='cback')return dRun(b,()=>saveBoard(o=>({...o,c:o.c.filter(c=>c.id!==k),x:o.x.filter(y=>y!==k)}),named(k)+(builtIn().some(x=>x.key===k)?' put back':' taken down'),{k:'f',l:builtIn().some(x=>x.key===k)?'Card Put Back As It Was':'Card Taken Down',d:named(k)}),'One moment…','Done.','#/dash/cards');
  if(a==='cput'){if(!bTxt(v.t,60))return dErr(b,'Type what’s on first.');if(!bDay(v.from)||!bDay(v.to))return dErr(b,'Pick the first day and the last day.');if(v.to<v.from)return dErr(b,'The last day is before the first day.');if(v.to<T)return dErr(b,'The last day has already passed.');
   const nw=k==='new',id=nw?'s-'+Date.now().toString(36):k,c={id,t:bTxt(v.t,60),from:v.from,to:v.to,at:bTxt(v.at,40),p:bTxt(v.p,40),d:bTxt(v.d,300)};
-  return dRun(b,()=>saveBoard(o=>{if(nw&&o.c.length>=12)throw Error('There are 12 added cards already. Take one down first.');const i=o.c.findIndex(y=>y.id===id);i<0?o.c.push(c):o.c[i]=c;return o},caps(c.t)+(nw?' added':' changed')),'Putting it live…',caps(c.t)+' is live on Fixtures.','#/dash/cards')}}
+  return dRun(b,()=>saveBoard(o=>{if(nw&&o.c.length>=12)throw Error('There are 12 added cards already. Take one down first.');const i=o.c.findIndex(y=>y.id===id);i<0?o.c.push(c):o.c[i]=c;return o},caps(c.t)+(nw?' added':' changed'),{k:'f',l:nw?'Card Added':'Card Changed',d:caps(c.t)}),'Putting it live…',caps(c.t)+' is live on Fixtures.','#/dash/cards')}}
 let taps=0,tapAt=0; // ten taps on the photo at the top of Home (or the swan at the top of another page, which goes Home on the first) open it
 
 /* show what's new, or a new day, keeping the reader's place: once a photo or the booking box is closed */
@@ -898,7 +916,7 @@ ${f.length?`<section><h2>${up.length||old?'Competitions '+yr:ny+' Fixtures'}</h2
 ${show.map(e=>(e.mk!==mk?`<h3 style="margin-top:12px">${mk=e.mk}</h3>`:'')+`<div class="fx"><div><b>${esc(e.w)}</b>${esc(e.t)}</div></div>`).join('')}
 ${ev.length>up.length?`<button class="${any||old?'btn line':'lnk'}" data-old>${old?'Hide past dates':up.length?'Show past dates':`Show the ${yr} list`}</button>`:''}${any||old?`<p class="note">Dates can change.${since(49823)}</p>`:lost(49823)?`<p class="note">${lost(49823)}</p>`:''}</section>`:`<p>${ext(SITE+WEB[49823],'See the fixtures on the club website')}</p>`}</div>`}},
 
-dash:{title:'Club Dashboard',html(a){after=()=>{DB.f=null;drawDash(a,true);readBoard(2e3)};return'<div class="pg"><section id="dsh"></section></div>'}},
+dash:{title:'Club Dashboard',html(a){after=()=>{DB.f=null;drawDash(a,true);readBoard(2e3);if(!a||a==='log')readLog()};return'<div class="pg"><section id="dsh"></section></div>'}},
 
 status:{title:'Course Status',html(){after=()=>{if(!ST.msg&&!ST.busy)Object.assign(ST,{edit:false,pick:'',note:'',time:''});drawStatus(true);ST.msg='';readCourse(2e3)};return'<div class="pg"><section id="stp"></section></div>'}},
 

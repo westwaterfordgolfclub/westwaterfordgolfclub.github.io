@@ -322,7 +322,7 @@ How it works, and what is changed by hand, is in `README.md`.
 - `LIVE`: the club's own Firebase project `west-waterford-golf-club` (Realtime Database, europe-west1; free plan), apart
   from Munster GAA's. The web key is public by design. One record, `/course`: `s` open or shut, `n` note (80 letters at
   most), `t` server time, and `u` the time people see (`06:30`, Irish time), only sent when it was set by hand. Rules:
-  anyone reads `/course`; only a signed-in login writes it, checked field by field; nothing but it and `/board` (below) can be read or written.
+  anyone reads `/course`; only a signed-in login writes it, checked field by field; nothing but it, `/board` and `/log` (both below) can be read or written.
   The owner added the rule for `u` in the Firebase console on 31 Dec 2026; without it the database refuses a time set by hand. Logins are made by the owner in the Firebase console, one for each person; sign-up is
   switched off and must stay off (checked 30 Dec 2026: any login can change the status).
 - The login is kept in the phone's storage for the app's address (`ww-auth`): when the app moves to its final address,
@@ -344,7 +344,13 @@ How it works, and what is changed by hand, is in `README.md`.
   and `p` the one before, for Undo (one step; never for Course Status, as an old "Open" is the worst mistake). `s` and `p`
   are text, checked field by field when read (`bClean`), so a bad record is ignored and the app always opens. Old notices and
   cards are cleared out at the next save. Anyone reads it; only a login writes it, and it can't be deleted.
-- Read when the app opens or comes back, and every half minute on Home and Fixtures. Saved, so it shows with no signal.
+- Recent Changes (`#/dash/log`; the owner's wish, 2 Jan 2027: which login made a change): each change, Course Status too, is
+  sent in one go with a line in `/log` (`both()`, a PATCH at the top of the database), so both are saved or neither. A line: `t`
+  server time, `e` the login's email (the rules check it against the login's own, so it can't be made up), `k` c course, n
+  notice, f card, u undo, `l` what was done, `d` the words. Lines can only be added. Only signed-in staff can read `/log`:
+  never put an email in `/course` or `/board`, which everyone can read. The newest 50 show, and none are kept on the phone.
+  If the line is refused, a course change is sent without it: a Closed must always get through.
+- `/board` is read when the app opens or comes back, and every half minute on Home and Fixtures. Saved, so it shows with no signal.
 
 ## Waiting on the club
 
