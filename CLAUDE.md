@@ -146,7 +146,8 @@ How it works, and what is changed by hand, is in `README.md`.
   the day's competition. They go by themselves after the last day. On Fixtures the days and competitions come first, with
   the poster small beside the title (`photos/`; a tap opens it large), so it all shows without scrolling (the owner: a big
   poster hid the details). Booking (the owner): the buttons Book on BRS and Call the Pro Shop, side by side.
-  `pz` on a day: something else on then (the club's prize presentation, 10 January 2027), its words and the note it opens.
+  The prize presentation (10 January 2027) has a card of its own (the owner: as a line inside the Lions Club card it was missed):
+  `at` its time, `won` the winners, `post` the note with all the results. No booking buttons, and no line on Home (no `hm`).
 - Club notes, on News and Home (the latest three), show the date and title only, not the other headings (the owner,
   30 Dec 2026).
 - Posts from the club's Facebook page that never went on the club website (`OWN`; the owner, 31 Dec 2026): typed in by hand, each
